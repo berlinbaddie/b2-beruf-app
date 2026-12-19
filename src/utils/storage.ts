@@ -3,11 +3,14 @@ import seedGrammar from '../data/grammar.json';
 import seedRedemittel from '../data/redemittel.json';
 import seedVerbsPrepositions from '../data/verbsPrepositions.json';
 import seedSynonymsAntonyms from '../data/synonymsAntonyms.json';
+import seedNomenVerb from '../data/nomenVerbVerbindungen.json';
 import { ALL_CHAPTER_NUMBERS } from '../data/chapters';
 import type {
   ArticleType,
   GrammarTopic,
+  HabitData,
   ImportSummary,
+  NomenVerbItem,
   PartOfSpeech,
   RedemittelCategory,
   StudyContent,
@@ -20,6 +23,7 @@ import type {
 const CUSTOM_CONTENT_KEY = 'b2_beruf_custom_content_v1';
 const PROGRESS_KEY = 'b2_beruf_progress_v1';
 const SELECTED_CHAPTERS_KEY = 'b2_beruf_selected_chapters_v1';
+const HABIT_KEY = 'b2_beruf_habit_v1';
 
 export const DEFAULT_SELECTED_CHAPTERS: number[] = [1, 2, 3];
 
@@ -29,6 +33,7 @@ export const EMPTY_CONTENT: StudyContent = {
   redemittel: [],
   verbsPrepositions: [],
   synonymsAntonyms: [],
+  nomenVerbVerbindungen: [],
 };
 
 export const EMPTY_PROGRESS: StudyProgress = {
@@ -39,7 +44,20 @@ export const EMPTY_PROGRESS: StudyProgress = {
   verbsSolved: [],
   synonymsSolved: [],
   antonymsSolved: [],
+  nvvSolved: [],
 };
+
+export const EMPTY_HABIT: HabitData = {
+  days: {},
+  dailyWordGoal: 10,
+};
+
+export function getLocalDateKey(date: Date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
 export function getSeedContent(): StudyContent {
   return {
@@ -48,6 +66,155 @@ export function getSeedContent(): StudyContent {
     redemittel: seedRedemittel as RedemittelCategory[],
     verbsPrepositions: seedVerbsPrepositions as VerbPrepositionItem[],
     synonymsAntonyms: seedSynonymsAntonyms as SynonymAntonymPair[],
+    nomenVerbVerbindungen: seedNomenVerb as NomenVerbItem[],
+  };
+}
+
+export function loadHabitData(): HabitData {
+  try {
+    const raw = localStorage.getItem(HABIT_KEY);
+    if (!raw) return { ...EMPTY_HABIT, days: {} };
+    const parsed = JSON.parse(raw) as Partial<HabitData>;
+    return {
+      days:
+        parsed.days && typeof parsed.days === 'object' ? { ...parsed.days } : {},
+      dailyWordGoal:
+        typeof parsed.dailyWordGoal === 'number' && parsed.dailyWordGoal >= 1
+          ? Math.min(200, Math.floor(parsed.dailyWordGoal))
+          : 10,
+    };
+  } catch {
+    return { ...EMPTY_HABIT, days: {} };
+  }
+}
+
+export function saveHabitData(habit: HabitData): void {
+  localStorage.setItem(HABIT_KEY, JSON.stringify(habit));
+}
+
+export function recordAppOpened(habit: HabitData): HabitData {
+  const today = getLocalDateKey();
+  const existing = habit.days[today];
+  if (existing && existing.opened) return habit;
+  return {
+    ...habit,
+    days: {
+      ...habit.days,
+      [today]: {
+        opened: true,
+        actions: existing?.actions ?? 0,
+        wordsPracticed: existing?.wordsPracticed ?? 0,
+      },
+    },
+  };
+}
+
+export function recordPracticeActivity(
+  habit: HabitData,
+  isWordAction = false
+): HabitData {
+  const today = getLocalDateKey();
+  const existing = habit.days[today] || {
+    opened: true,
+    actions: 0,
+    wordsPracticed: 0,
+  };
+  return {
+    ...habit,
+    days: {
+      ...habit.days,
+      [today]: {
+        opened: true,
+        actions: existing.actions + 1,
+        wordsPracticed: existing.wordsPracticed + (isWordAction ? 1 : 0),
+      },
+    },
+  };
+}
+
+export function computeHabitStats(habit: HabitData): {
+  currentStreak: number;
+  bestStreak: number;
+  totalPracticedDays: number;
+  weekPracticedCount: number;
+  todayActions: number;
+  todayWords: number;
+  last14Days: {
+    dateKey: string;
+    dayLabel: string;
+    dayNum: number;
+    opened: boolean;
+    practiced: boolean;
+    actions: number;
+    isToday: boolean;
+  }[];
+} {
+  const today = new Date();
+  const todayKey = getLocalDateKey(today);
+
+  const isPracticedDay = (key: string) => (habit.days[key]?.actions ?? 0) > 0;
+
+  // Build last 14 days array (oldest -> today)
+  const dayNames = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  const last14Days = [];
+  for (let offset = 13; offset >= 0; offset--) {
+    const dt = new Date(today);
+    dt.setDate(today.getDate() - offset);
+    const key = getLocalDateKey(dt);
+    const entry = habit.days[key];
+    last14Days.push({
+      dateKey: key,
+      dayLabel: dayNames[dt.getDay()],
+      dayNum: dt.getDate(),
+      opened: Boolean(entry?.opened),
+      practiced: (entry?.actions ?? 0) > 0,
+      actions: entry?.actions ?? 0,
+      isToday: key === todayKey,
+    });
+  }
+
+  // Current streak (consecutive practiced days ending today or yesterday)
+  let currentStreak = 0;
+  const cursor = new Date(today);
+  if (!isPracticedDay(todayKey)) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  while (isPracticedDay(getLocalDateKey(cursor))) {
+    currentStreak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  // Best streak across all recorded practiced days
+  const practicedKeys = Object.keys(habit.days)
+    .filter((k) => isPracticedDay(k))
+    .sort();
+  let bestStreak = 0;
+  let running = 0;
+  let prevTime: number | null = null;
+  for (const key of practicedKeys) {
+    const [y, m, d] = key.split('-').map(Number);
+    const t = new Date(y, m - 1, d).getTime();
+    if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) {
+      running += 1;
+    } else {
+      running = 1;
+    }
+    if (running > bestStreak) bestStreak = running;
+    prevTime = t;
+  }
+
+  const weekPracticedCount = last14Days
+    .slice(-7)
+    .filter((d) => d.practiced).length;
+
+  return {
+    currentStreak,
+    bestStreak,
+    totalPracticedDays: practicedKeys.length,
+    weekPracticedCount,
+    todayActions: habit.days[todayKey]?.actions ?? 0,
+    todayWords: habit.days[todayKey]?.wordsPracticed ?? 0,
+    last14Days,
   };
 }
 
@@ -102,6 +269,9 @@ export function filterContentByChapters(
     synonymsAntonyms: content.synonymsAntonyms.filter((p) =>
       matchesChapter(p.chapter)
     ),
+    nomenVerbVerbindungen: content.nomenVerbVerbindungen.filter((n) =>
+      matchesChapter(n.chapter)
+    ),
   };
 }
 
@@ -119,6 +289,9 @@ export function loadCustomContent(): StudyContent {
         : [],
       synonymsAntonyms: Array.isArray(parsed.synonymsAntonyms)
         ? parsed.synonymsAntonyms
+        : [],
+      nomenVerbVerbindungen: Array.isArray(parsed.nomenVerbVerbindungen)
+        ? parsed.nomenVerbVerbindungen
         : [],
     };
   } catch {
@@ -147,6 +320,7 @@ export function loadProgress(): StudyProgress {
       verbsSolved: Array.isArray(parsed.verbsSolved) ? parsed.verbsSolved : [],
       synonymsSolved: Array.isArray(parsed.synonymsSolved) ? parsed.synonymsSolved : [],
       antonymsSolved: Array.isArray(parsed.antonymsSolved) ? parsed.antonymsSolved : [],
+      nvvSolved: Array.isArray(parsed.nvvSolved) ? parsed.nvvSolved : [],
     };
   } catch {
     return { ...EMPTY_PROGRESS };
@@ -358,12 +532,24 @@ export function mergeStudyContent(
     }
   }
 
+  const nvvMap = new Map<string, NomenVerbItem>();
+  for (const item of [
+    ...seed.nomenVerbVerbindungen,
+    ...custom.nomenVerbVerbindungen,
+  ]) {
+    const key = item.phrase.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!nvvMap.has(key)) {
+      nvvMap.set(key, item);
+    }
+  }
+
   return {
     vocabulary: Array.from(vocabMap.values()),
     grammar: grammarList,
     redemittel: redemittelList,
     verbsPrepositions: Array.from(verbMap.values()),
     synonymsAntonyms: Array.from(synMap.values()),
+    nomenVerbVerbindungen: Array.from(nvvMap.values()),
   };
 }
 
@@ -373,7 +559,6 @@ export function importJsonBatch(
   currentCustom: StudyContent,
   defaultBatchId: string
 ): { nextCustom: StudyContent; summary: ImportSummary } {
-  // Strip optional markdown ```json fences if pasted straight from Gemini
   const cleanedText = jsonText
     .trim()
     .replace(/^```(?:json)?\s*/i, '')
@@ -394,6 +579,8 @@ export function importJsonBatch(
     verbsSkipped: 0,
     synonymsAdded: 0,
     synonymsSkipped: 0,
+    nvvAdded: 0,
+    nvvSkipped: 0,
   };
 
   const nextCustom: StudyContent = {
@@ -410,6 +597,7 @@ export function importJsonBatch(
     })),
     verbsPrepositions: [...currentCustom.verbsPrepositions],
     synonymsAntonyms: [...currentCustom.synonymsAntonyms],
+    nomenVerbVerbindungen: [...currentCustom.nomenVerbVerbindungen],
   };
 
   const payload: Record<string, unknown> = Array.isArray(parsed)
@@ -653,6 +841,40 @@ export function importJsonBatch(
     }
   }
 
+  if (Array.isArray(payload.nomenVerbVerbindungen)) {
+    const existingKeys = new Set(
+      mergedBefore.nomenVerbVerbindungen.map((n) =>
+        n.phrase.trim().toLowerCase().replace(/\s+/g, ' ')
+      )
+    );
+    for (const rawNvv of payload.nomenVerbVerbindungen) {
+      if (typeof rawNvv !== 'object' || rawNvv === null) continue;
+      const n = rawNvv as Partial<NomenVerbItem>;
+      if (!n.phrase || !n.nounPart || !n.verbPart) continue;
+      const key = n.phrase.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (existingKeys.has(key)) {
+        summary.nvvSkipped += 1;
+      } else {
+        existingKeys.add(key);
+        nextCustom.nomenVerbVerbindungen.push({
+          id: n.id || makeId('nvv'),
+          phrase: n.phrase.trim(),
+          nounPart: n.nounPart.trim(),
+          verbPart: n.verbPart.trim(),
+          distractorVerbs: Array.isArray(n.distractorVerbs)
+            ? n.distractorVerbs
+            : undefined,
+          simpleEquivalent: n.simpleEquivalent?.trim() || '',
+          meaningEn: n.meaningEn?.trim() || '',
+          examples: Array.isArray(n.examples) ? n.examples : [],
+          tipEn: n.tipEn?.trim(),
+          chapter: parseChapterNumber(n.chapter),
+        });
+        summary.nvvAdded += 1;
+      }
+    }
+  }
+
   return { nextCustom, summary };
 }
 
@@ -662,12 +884,14 @@ export interface BackupPayload {
   progress: StudyProgress;
   customContent: StudyContent;
   selectedChapters?: number[];
+  habit?: HabitData;
 }
 
 export function createBackupPayload(
   progress: StudyProgress,
   customContent: StudyContent,
-  selectedChapters: number[]
+  selectedChapters: number[],
+  habit: HabitData
 ): BackupPayload {
   return {
     version: 1,
@@ -675,6 +899,7 @@ export function createBackupPayload(
     progress,
     customContent,
     selectedChapters,
+    habit,
   };
 }
 
@@ -699,6 +924,12 @@ export function parseBackupPayload(jsonText: string): BackupPayload {
     selectedChapters: Array.isArray(parsed.selectedChapters)
       ? parsed.selectedChapters
       : undefined,
+    habit: parsed.habit
+      ? {
+          days: parsed.habit.days || {},
+          dailyWordGoal: parsed.habit.dailyWordGoal || 10,
+        }
+      : undefined,
   };
 }
 
@@ -716,29 +947,24 @@ export const GEMINI_JSON_TEMPLATE = `{
       "batchId": "Kapitel 3 - Meine Notizen"
     }
   ],
-  "verbsPrepositions": [
+  "nomenVerbVerbindungen": [
     {
-      "verb": "sich einigen",
-      "meaningEn": "to agree on",
-      "preposition": "auf",
-      "grammaticalCase": "Akkusativ",
-      "distractorPrepositions": ["über", "mit", "an"],
-      "sentenceWithBlank": "Wir konnten uns ___ einen neuen Liefertermin einigen.",
-      "fullSentence": "Wir konnten uns auf einen neuen Liefertermin einigen.",
-      "translationEn": "We were able to agree on a new delivery date."
-    }
-  ],
-  "synonymsAntonyms": [
-    {
-      "mode": "synonym",
-      "wordA": "erledigen",
-      "wordB": "bearbeiten",
-      "meaningEn": "to complete / process (a task)"
+      "phrase": "einen Vorschlag machen",
+      "nounPart": "einen Vorschlag",
+      "verbPart": "machen",
+      "distractorVerbs": ["stellen", "treffen", "nehmen"],
+      "simpleEquivalent": "vorschlagen",
+      "meaningEn": "to make a suggestion",
+      "examples": [
+        { "de": "Darf ich einen praktischen Vorschlag für den Schichtplan machen?", "en": "May I make a practical suggestion for the shift schedule?" },
+        { "de": "Im Meeting hat sie einen überzeugenden Vorschlag gemacht.", "en": "In the meeting she made a convincing suggestion." },
+        { "de": "Wir freuen uns immer, wenn neue Mitarbeitende eigene Vorschläge machen.", "en": "We are always glad when new employees make their own suggestions." }
+      ]
     }
   ]
 }`;
 
-export const GEMINI_PHOTO_PROMPT = `Extract the key German B2 Beruf vocabulary, grammar quiz items, verbs with prepositions, and synonym/antonym pairs from the attached photo(s) of my class notes or worksheet.
+export const GEMINI_PHOTO_PROMPT = `Extract the key German B2 Beruf vocabulary, grammar quiz items, verbs with prepositions, Nomen-Verb-Verbindungen, and synonym/antonym pairs from the attached photo(s) of my class notes or worksheet.
 
 Return ONLY valid JSON (no extra commentary) matching this exact schema:
 {
@@ -751,11 +977,26 @@ Return ONLY valid JSON (no extra commentary) matching this exact schema:
       "meaning": "application, formal request",
       "example": "Simple original B1-B2 German workplace sentence.",
       "exampleTranslation": "English translation of the example sentence.",
-      "praeteritum": "(for verbs only, e.g. reichte ein)",
-      "perfekt": "(for verbs only, e.g. hat eingereicht)",
+      "praeteritum": "(for verbs only)",
+      "perfekt": "(for verbs only)",
       "prepositionCase": "(if relevant, e.g. auf + Akkusativ)",
       "tip": "Short English tip for tricky collocations.",
       "batchId": "My Class Notes - YYYY-MM-DD"
+    }
+  ],
+  "nomenVerbVerbindungen": [
+    {
+      "phrase": "einen Antrag stellen",
+      "nounPart": "einen Antrag",
+      "verbPart": "stellen",
+      "distractorVerbs": ["machen", "treffen", "geben"],
+      "simpleEquivalent": "beantragen",
+      "meaningEn": "to submit an application",
+      "examples": [
+        { "de": "Example 1 in German.", "en": "English translation 1." },
+        { "de": "Example 2 in German.", "en": "English translation 2." },
+        { "de": "Example 3 in German.", "en": "English translation 3." }
+      ]
     }
   ],
   "verbsPrepositions": [
@@ -767,8 +1008,7 @@ Return ONLY valid JSON (no extra commentary) matching this exact schema:
       "distractorPrepositions": ["für", "an", "über"],
       "sentenceWithBlank": "Ich bewerbe mich ___ eine Stelle.",
       "fullSentence": "Ich bewerbe mich um eine Stelle.",
-      "translationEn": "I am applying for a position.",
-      "tipEn": "Short grammar note in English."
+      "translationEn": "I am applying for a position."
     }
   ],
   "synonymsAntonyms": [
@@ -783,5 +1023,6 @@ Return ONLY valid JSON (no extra commentary) matching this exact schema:
 
 Rules:
 - For nouns, ALWAYS put the article ("der", "die", "das", or "die (Pl.)") in "article" and omit it from "word".
+- For Nomen-Verb-Verbindungen, include 3 original workplace examples per combination.
 - Keep all meanings, tips, and translations in clear English.
 - Omit any top-level array if the image has no items for that category.`;

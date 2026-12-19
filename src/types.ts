@@ -110,12 +110,31 @@ export interface SynonymAntonymPair {
   chapter?: number;
 }
 
+export interface NvvExample {
+  de: string;
+  en: string;
+}
+
+export interface NomenVerbItem {
+  id: string;
+  phrase: string;
+  nounPart: string;
+  verbPart: string;
+  distractorVerbs?: string[];
+  simpleEquivalent: string;
+  meaningEn: string;
+  examples: NvvExample[];
+  tipEn?: string;
+  chapter?: number;
+}
+
 export interface StudyContent {
   vocabulary: VocabularyItem[];
   grammar: GrammarTopic[];
   redemittel: RedemittelCategory[];
   verbsPrepositions: VerbPrepositionItem[];
   synonymsAntonyms: SynonymAntonymPair[];
+  nomenVerbVerbindungen: NomenVerbItem[];
 }
 
 export interface StudyProgress {
@@ -126,6 +145,18 @@ export interface StudyProgress {
   verbsSolved: string[];
   synonymsSolved: string[];
   antonymsSolved: string[];
+  nvvSolved: string[];
+}
+
+export interface DailyHabitEntry {
+  opened: boolean;
+  actions: number;
+  wordsPracticed: number;
+}
+
+export interface HabitData {
+  days: Record<string, DailyHabitEntry>;
+  dailyWordGoal: number;
 }
 
 export type AppView =
@@ -135,7 +166,8 @@ export type AppView =
   | 'grammatik'
   | 'redemittel'
   | 'verben'
-  | 'synonyme';
+  | 'synonyme'
+  | 'nvv';
 
 export interface ImportSummary {
   vocabularyAdded: number;
@@ -148,4 +180,6 @@ export interface ImportSummary {
   verbsSkipped: number;
   synonymsAdded: number;
   synonymsSkipped: number;
+  nvvAdded: number;
+  nvvSkipped: number;
 }

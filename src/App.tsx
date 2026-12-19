@@ -1,16 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookMarked, Settings } from 'lucide-react';
-import type { AppView, StudyContent, StudyProgress } from './types';
+import type { AppView, HabitData, StudyContent, StudyProgress } from './types';
 import {
   EMPTY_CONTENT,
   EMPTY_PROGRESS,
+  computeHabitStats,
   filterContentByChapters,
   getSeedContent,
   loadCustomContent,
+  loadHabitData,
   loadProgress,
   loadSelectedChapters,
   mergeStudyContent,
+  recordAppOpened,
+  recordPracticeActivity,
   saveCustomContent,
+  saveHabitData,
   saveProgress,
   saveSelectedChapters,
 } from './utils/storage';
@@ -22,6 +27,7 @@ import { GrammatikLabView } from './components/GrammatikLabView';
 import { RedemittelLabView } from './components/RedemittelLabView';
 import { VerbenPrepositionenView } from './components/VerbenPrepositionenView';
 import { SynonymeAntonymeView } from './components/SynonymeAntonymeView';
+import { NomenVerbView } from './components/NomenVerbView';
 import { SettingsModal } from './components/SettingsModal';
 import { ChapterPickerModal } from './components/ChapterPicker';
 
@@ -33,6 +39,7 @@ const VIEW_LABELS: Record<AppView, string> = {
   redemittel: 'Redemittel-Lab',
   verben: 'Verben & Präpositionen',
   synonyme: 'Synonyme & Antonyme',
+  nvv: 'Nomen-Verb-Verbindungen',
 };
 
 export function App() {
@@ -43,6 +50,9 @@ export function App() {
   const [progress, setProgress] = useState<StudyProgress>(() => loadProgress());
   const [selectedChapters, setSelectedChapters] = useState<number[]>(() =>
     loadSelectedChapters()
+  );
+  const [habit, setHabit] = useState<HabitData>(() =>
+    recordAppOpened(loadHabitData())
   );
   const [view, setView] = useState<AppView>('home');
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -58,6 +68,16 @@ export function App() {
     [fullContent, selectedChapters]
   );
 
+  const habitStats = useMemo(() => computeHabitStats(habit), [habit]);
+
+  const allVocabularyMasteredCount = useMemo(
+    () =>
+      fullContent.vocabulary.filter((v) =>
+        progress.vocabMastered.includes(v.id)
+      ).length,
+    [fullContent.vocabulary, progress.vocabMastered]
+  );
+
   useEffect(() => {
     saveCustomContent(customContent);
   }, [customContent]);
@@ -70,12 +90,21 @@ export function App() {
     saveSelectedChapters(selectedChapters);
   }, [selectedChapters]);
 
+  useEffect(() => {
+    saveHabitData(habit);
+  }, [habit]);
+
+  const logPractice = (isWordAction = false) => {
+    setHabit((prev) => recordPracticeActivity(prev, isWordAction));
+  };
+
   const navigate = (nextView: AppView) => {
     setView(nextView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleMarkVocabKnown = (id: string) => {
+    logPractice(true);
     setProgress((prev) => ({
       ...prev,
       vocabMastered: prev.vocabMastered.includes(id)
@@ -86,6 +115,7 @@ export function App() {
   };
 
   const handleMarkVocabUnknown = (id: string) => {
+    logPractice(true);
     setProgress((prev) => ({
       ...prev,
       vocabMastered: prev.vocabMastered.filter((x) => x !== id),
@@ -95,7 +125,19 @@ export function App() {
     }));
   };
 
+  const handleToggleWordDone = (id: string, currentlyDone: boolean) => {
+    if (currentlyDone) {
+      setProgress((prev) => ({
+        ...prev,
+        vocabMastered: prev.vocabMastered.filter((x) => x !== id),
+      }));
+    } else {
+      handleMarkVocabKnown(id);
+    }
+  };
+
   const handleSolveGrammar = (questionId: string) => {
+    logPractice(false);
     setProgress((prev) => ({
       ...prev,
       grammarSolved: prev.grammarSolved.includes(questionId)
@@ -105,6 +147,7 @@ export function App() {
   };
 
   const handleSolveRedemittel = (exerciseId: string) => {
+    logPractice(false);
     setProgress((prev) => ({
       ...prev,
       redemittelSolved: prev.redemittelSolved.includes(exerciseId)
@@ -114,6 +157,7 @@ export function App() {
   };
 
   const handleSolveVerb = (id: string) => {
+    logPractice(false);
     setProgress((prev) => ({
       ...prev,
       verbsSolved: prev.verbsSolved.includes(id)
@@ -126,6 +170,7 @@ export function App() {
     mode: 'synonym' | 'antonym',
     pairId: string
   ) => {
+    logPractice(false);
     setProgress((prev) => {
       if (mode === 'synonym') {
         return {
@@ -144,6 +189,23 @@ export function App() {
     });
   };
 
+  const handleSolveNvv = (id: string) => {
+    logPractice(false);
+    setProgress((prev) => ({
+      ...prev,
+      nvvSolved: prev.nvvSolved.includes(id)
+        ? prev.nvvSolved
+        : [...prev.nvvSolved, id],
+    }));
+  };
+
+  const handleUnsolveNvv = (id: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      nvvSolved: prev.nvvSolved.filter((x) => x !== id),
+    }));
+  };
+
   const handleResetCategory = (category: ResettableCategory) => {
     setProgress((prev) => {
       switch (category) {
@@ -157,6 +219,8 @@ export function App() {
           return { ...prev, verbsSolved: [] };
         case 'synonyme':
           return { ...prev, synonymsSolved: [], antonymsSolved: [] };
+        case 'nvv':
+          return { ...prev, nvvSolved: [] };
       }
     });
   };
@@ -240,7 +304,10 @@ export function App() {
         {view === 'home' && (
           <HomeDashboard
             content={activeContent}
+            allVocabularyCount={fullContent.vocabulary.length}
+            allVocabularyMasteredCount={allVocabularyMasteredCount}
             progress={progress}
+            habit={habit}
             selectedChapters={selectedChapters}
             onChangeChapters={setSelectedChapters}
             onNavigate={navigate}
@@ -266,6 +333,12 @@ export function App() {
             allVocabulary={fullContent.vocabulary}
             selectedChapters={selectedChapters}
             masteredIds={progress.vocabMastered}
+            dailyWordGoal={habit.dailyWordGoal}
+            todayWordsPracticed={habitStats.todayWords}
+            onChangeDailyWordGoal={(goal) =>
+              setHabit((prev) => ({ ...prev, dailyWordGoal: goal }))
+            }
+            onToggleWordDone={handleToggleWordDone}
           />
         )}
 
@@ -305,6 +378,16 @@ export function App() {
             onResetProgress={handleResetSynAntMode}
           />
         )}
+
+        {view === 'nvv' && (
+          <NomenVerbView
+            items={activeContent.nomenVerbVerbindungen}
+            solvedIds={progress.nvvSolved}
+            onSolveItem={handleSolveNvv}
+            onUnsolveItem={handleUnsolveNvv}
+            onResetProgress={() => handleResetCategory('nvv')}
+          />
+        )}
       </main>
 
       {/* Chapter Filter Modal (accessible from header anywhere) */}
@@ -323,12 +406,16 @@ export function App() {
         customContent={customContent}
         progress={progress}
         selectedChapters={selectedChapters}
+        habit={habit}
         onApplyCustomContent={setCustomContent}
-        onRestoreBackup={(nextProgress, nextCustom, nextChapters) => {
+        onRestoreBackup={(nextProgress, nextCustom, nextChapters, nextHabit) => {
           setProgress(nextProgress);
           setCustomContent(nextCustom);
           if (nextChapters && nextChapters.length > 0) {
             setSelectedChapters(nextChapters);
+          }
+          if (nextHabit) {
+            setHabit(recordAppOpened(nextHabit));
           }
         }}
         onClearCustomContent={() => setCustomContent({ ...EMPTY_CONTENT })}

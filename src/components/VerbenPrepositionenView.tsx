@@ -166,9 +166,16 @@ export function VerbenPrepositionenView({
       {/* Interactive Mini-Game Card */}
       <section className="rounded-3xl bg-white border-2 border-rose-300 p-5 sm:p-6 shadow-sm space-y-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
-            Verb {safeIndex + 1} / {items.length}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+              Verb {safeIndex + 1} / {items.length}
+            </span>
+            {activeItem.chapter && (
+              <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 text-xs font-extrabold">
+                K{activeItem.chapter}
+              </span>
+            )}
+          </div>
           {solvedIds.includes(activeItem.id) && (
             <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
               ✓ Solved

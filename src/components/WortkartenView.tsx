@@ -296,6 +296,11 @@ export function WortkartenView({
             {/* Card Top Row */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 flex-wrap">
+                {activeCard.chapter && (
+                  <span className="px-2 py-1 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold">
+                    K{activeCard.chapter}
+                  </span>
+                )}
                 <span className="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
                   {activeCard.partOfSpeech}
                 </span>

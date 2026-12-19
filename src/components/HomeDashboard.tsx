@@ -6,12 +6,14 @@ import {
   MessageSquareQuote,
   Link2,
   ArrowLeftRight,
+  Layers2,
   RotateCcw,
   ChevronRight,
   Sparkles,
 } from 'lucide-react';
-import type { AppView, StudyContent, StudyProgress } from '../types';
+import type { AppView, HabitData, StudyContent, StudyProgress } from '../types';
 import { ChapterPickerCard } from './ChapterPicker';
+import { HabitTrackerCard } from './HabitTrackerCard';
 import { formatSelectedChaptersLabel } from '../data/chapters';
 
 export type ResettableCategory =
@@ -19,11 +21,15 @@ export type ResettableCategory =
   | 'grammatik'
   | 'redemittel'
   | 'verben'
-  | 'synonyme';
+  | 'synonyme'
+  | 'nvv';
 
 interface HomeDashboardProps {
   content: StudyContent;
+  allVocabularyCount: number;
+  allVocabularyMasteredCount: number;
   progress: StudyProgress;
+  habit: HabitData;
   selectedChapters: number[];
   onChangeChapters: (next: number[]) => void;
   onNavigate: (view: AppView) => void;
@@ -49,7 +55,10 @@ interface DashboardCardConfig {
 
 export function HomeDashboard({
   content,
+  allVocabularyCount,
+  allVocabularyMasteredCount,
   progress,
+  habit,
   selectedChapters,
   onChangeChapters,
   onNavigate,
@@ -85,6 +94,11 @@ export function HomeDashboard({
       : progress.antonymsSolved.includes(p.id)
   ).length;
 
+  const totalNvv = content.nomenVerbVerbindungen.length;
+  const nvvSolvedCount = content.nomenVerbVerbindungen.filter((n) =>
+    progress.nvvSolved.includes(n.id)
+  ).length;
+
   const uniqueBatches = Array.from(new Set(content.vocabulary.map((v) => v.batchId)));
 
   const totalAllItems =
@@ -92,13 +106,15 @@ export function HomeDashboard({
     allGrammarQuestions.length +
     allRedemittelExercises.length +
     totalVerbs +
-    totalSynAnt;
+    totalSynAnt +
+    totalNvv;
   const totalAllSolved =
     vocabMasteredCount +
     grammarSolvedCount +
     redemittelSolvedCount +
     verbsSolvedCount +
-    synAntSolvedCount;
+    synAntSolvedCount +
+    nvvSolvedCount;
   const overallPercent =
     totalAllItems > 0 ? Math.round((totalAllSolved / totalAllItems) * 100) : 0;
 
@@ -121,11 +137,11 @@ export function HomeDashboard({
     {
       id: 'wortliste',
       title: 'Wortliste',
-      subtitle: `${uniqueBatches.length} ${uniqueBatches.length === 1 ? 'batch' : 'batches'} · Export to Word (.docx)`,
-      badgeText: '.docx Export',
+      subtitle: `${allVocabularyMasteredCount}/${allVocabularyCount} total words · ${uniqueBatches.length} active ${uniqueBatches.length === 1 ? 'batch' : 'batches'} · .docx`,
+      badgeText: `${allVocabularyMasteredCount}/${allVocabularyCount} Total`,
       solved: vocabMasteredCount,
       total: totalVocab,
-      unitLabel: 'words learned',
+      unitLabel: 'in active chapters',
       borderClass: 'border-blue-400 hover:border-blue-500',
       accentBarClass: 'bg-blue-500',
       iconBgClass: 'bg-blue-50 text-blue-700 border-blue-200',
@@ -192,6 +208,21 @@ export function HomeDashboard({
       progressFillClass: 'bg-cyan-500',
       icon: <ArrowLeftRight className="w-6 h-6" />,
     },
+    {
+      id: 'nvv',
+      resetKey: 'nvv',
+      title: 'Nomen-Verb-Verbindungen',
+      subtitle: 'Aspekte B2 Anhang · 3 examples per combination + quiz',
+      badgeText: '3 Examples Each',
+      solved: nvvSolvedCount,
+      total: totalNvv,
+      unitLabel: 'learned',
+      borderClass: 'border-teal-400 hover:border-teal-500',
+      accentBarClass: 'bg-teal-500',
+      iconBgClass: 'bg-teal-50 text-teal-700 border-teal-200',
+      progressFillClass: 'bg-teal-500',
+      icon: <Layers2 className="w-6 h-6" />,
+    },
   ];
 
   const handleResetClick = (
@@ -256,6 +287,9 @@ export function HomeDashboard({
         selectedChapters={selectedChapters}
         onChangeChapters={onChangeChapters}
       />
+
+      {/* Daily Habit & Consistency Tracker */}
+      <HabitTrackerCard habit={habit} />
 
       {/* 6 Colorful Category Navigation Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">

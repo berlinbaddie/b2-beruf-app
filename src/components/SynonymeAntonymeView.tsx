@@ -354,6 +354,17 @@ export function SynonymeAntonymeView({
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   )}
                   <span>{pair.wordA}</span>
+                  {pair.chapter && (
+                    <span
+                      className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      K{pair.chapter}
+                    </span>
+                  )}
                 </button>
               );
             })}

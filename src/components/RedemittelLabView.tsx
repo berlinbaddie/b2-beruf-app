@@ -189,9 +189,16 @@ export function RedemittelLabView({
         activeExercise ? (
         <section className="rounded-3xl bg-white border-2 border-amber-300 p-5 sm:p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700">
-              Exercise {safeExIdx + 1} / {activeCategory.exercises.length}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700">
+                Exercise {safeExIdx + 1} / {activeCategory.exercises.length}
+              </span>
+              {activeExercise.chapter && (
+                <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">
+                  K{activeExercise.chapter}
+                </span>
+              )}
+            </div>
             {solvedIds.includes(activeExercise.id) && (
               <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
                 ✓ Solved

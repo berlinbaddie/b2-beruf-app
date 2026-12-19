@@ -11,7 +11,12 @@ import {
   Trash2,
   Camera,
 } from 'lucide-react';
-import type { ImportSummary, StudyContent, StudyProgress } from '../types';
+import type {
+  HabitData,
+  ImportSummary,
+  StudyContent,
+  StudyProgress,
+} from '../types';
 import {
   GEMINI_JSON_TEMPLATE,
   GEMINI_PHOTO_PROMPT,
@@ -27,11 +32,13 @@ interface SettingsModalProps {
   customContent: StudyContent;
   progress: StudyProgress;
   selectedChapters: number[];
+  habit: HabitData;
   onApplyCustomContent: (nextCustom: StudyContent) => void;
   onRestoreBackup: (
     nextProgress: StudyProgress,
     nextCustom: StudyContent,
-    nextChapters?: number[]
+    nextChapters?: number[],
+    nextHabit?: HabitData
   ) => void;
   onClearCustomContent: () => void;
   onResetAllProgress: () => void;
@@ -44,6 +51,7 @@ export function SettingsModal({
   customContent,
   progress,
   selectedChapters,
+  habit,
   onApplyCustomContent,
   onRestoreBackup,
   onClearCustomContent,
@@ -118,7 +126,12 @@ export function SettingsModal({
   };
 
   const handleDownloadBackup = () => {
-    const payload = createBackupPayload(progress, customContent, selectedChapters);
+    const payload = createBackupPayload(
+      progress,
+      customContent,
+      selectedChapters,
+      habit
+    );
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
     });
@@ -143,7 +156,8 @@ export function SettingsModal({
       onRestoreBackup(
         parsed.progress,
         parsed.customContent,
-        parsed.selectedChapters
+        parsed.selectedChapters,
+        parsed.habit
       );
       setBackupPaste('');
       setBackupMessage({
@@ -176,14 +190,16 @@ export function SettingsModal({
       importSummary.grammarAdded +
       importSummary.redemittelAdded +
       importSummary.verbsAdded +
-      importSummary.synonymsAdded
+      importSummary.synonymsAdded +
+      importSummary.nvvAdded
     : 0;
   const totalSkipped = importSummary
     ? importSummary.vocabularySkipped +
       importSummary.grammarSkipped +
       importSummary.redemittelSkipped +
       importSummary.verbsSkipped +
-      importSummary.synonymsSkipped
+      importSummary.synonymsSkipped +
+      importSummary.nvvSkipped
     : 0;
 
   const customCounts = {
@@ -195,6 +211,7 @@ export function SettingsModal({
     ),
     verbs: customContent.verbsPrepositions.length,
     syn: customContent.synonymsAntonyms.length,
+    nvv: customContent.nomenVerbVerbindungen.length,
   };
 
   return (
@@ -384,6 +401,11 @@ export function SettingsModal({
                       {importSummary.synonymsSkipped > 0 &&
                         `(${importSummary.synonymsSkipped} dup)`}
                     </div>
+                    <div className="bg-white rounded-xl p-2 border border-emerald-200">
+                      Nomen-Verb: +{importSummary.nvvAdded}{' '}
+                      {importSummary.nvvSkipped > 0 &&
+                        `(${importSummary.nvvSkipped} dup)`}
+                    </div>
                   </div>
                 </div>
               )}
@@ -410,7 +432,8 @@ export function SettingsModal({
                   <strong>
                     {customCounts.vocab} custom words, {customCounts.grammar}{' '}
                     grammar Qs, {customCounts.redemittel} Redemittel,{' '}
-                    {customCounts.verbs} verbs, and {customCounts.syn} pairs
+                    {customCounts.verbs} verbs, {customCounts.syn} pairs, and{' '}
+                    {customCounts.nvv} Nomen-Verb items (plus your habit streak)
                   </strong>
                   .
                 </p>
