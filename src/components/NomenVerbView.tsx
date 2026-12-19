@@ -8,9 +8,11 @@ import {
   BookOpen,
   Gamepad2,
   Lightbulb,
+  Search,
 } from 'lucide-react';
 import type { NomenVerbItem } from '../types';
 import { speakGerman } from '../utils/speech';
+import { formatSelectedChaptersLabel } from '../data/chapters';
 
 const FALLBACK_VERBS = [
   'stellen',
@@ -27,6 +29,8 @@ const FALLBACK_VERBS = [
 
 interface NomenVerbViewProps {
   items: NomenVerbItem[];
+  allItems: NomenVerbItem[];
+  selectedChapters: number[];
   solvedIds: string[];
   onSolveItem: (id: string) => void;
   onUnsolveItem: (id: string) => void;
@@ -35,22 +39,46 @@ interface NomenVerbViewProps {
 
 export function NomenVerbView({
   items,
+  allItems,
+  selectedChapters,
   solvedIds,
   onSolveItem,
   onUnsolveItem,
   onResetProgress,
 }: NomenVerbViewProps) {
   const [mode, setMode] = useState<'study' | 'quiz'>('study');
+  const [scope, setScope] = useState<'active' | 'all'>('active');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'todo' | 'done'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedVerb, setSelectedVerb] = useState<string | null>(null);
 
-  const solvedCount = items.filter((i) => solvedIds.includes(i.id)).length;
-  const percent =
-    items.length > 0 ? Math.round((solvedCount / items.length) * 100) : 0;
+  const scopedItems = scope === 'all' ? allItems : items;
+  const activeLabel = formatSelectedChaptersLabel(selectedChapters);
 
+  const visibleItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return scopedItems.filter((item) => {
+      const done = solvedIds.includes(item.id);
+      if (statusFilter === 'done' && !done) return false;
+      if (statusFilter === 'todo' && done) return false;
+      if (!q) return true;
+      return (
+        item.phrase.toLowerCase().includes(q) ||
+        item.meaningEn.toLowerCase().includes(q) ||
+        item.simpleEquivalent.toLowerCase().includes(q)
+      );
+    });
+  }, [scopedItems, statusFilter, searchQuery, solvedIds]);
+
+  const solvedCount = scopedItems.filter((i) => solvedIds.includes(i.id)).length;
+  const percent =
+    scopedItems.length > 0 ? Math.round((solvedCount / scopedItems.length) * 100) : 0;
+
+  const quizPool = visibleItems.length > 0 ? visibleItems : scopedItems;
   const safeQuizIdx =
-    items.length > 0 ? Math.min(quizIndex, items.length - 1) : 0;
-  const activeQuizItem = items[safeQuizIdx];
+    quizPool.length > 0 ? Math.min(quizIndex, quizPool.length - 1) : 0;
+  const activeQuizItem = quizPool[safeQuizIdx];
 
   const verbOptions = useMemo(() => {
     if (!activeQuizItem) return [];
@@ -87,7 +115,7 @@ export function NomenVerbView({
               Nomen-Verb-Verbindungen
             </h1>
             <p className="text-sm text-slate-600">
-              {solvedCount} / {items.length} mastered ({percent}%) · 3 workplace
+              {solvedCount} / {scopedItems.length} mastered ({percent}%) · 3 workplace
               examples per combination
             </p>
           </div>
@@ -111,6 +139,69 @@ export function NomenVerbView({
           />
         </div>
 
+        {/* Scope Toggle: Active Chapters vs Full Anhang List */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button
+              type="button"
+              onClick={() => {
+                setScope('active');
+                setQuizIndex(0);
+                setSelectedVerb(null);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                scope === 'active'
+                  ? 'bg-white text-teal-800 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              {activeLabel} ({items.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setScope('all');
+                setQuizIndex(0);
+                setSelectedVerb(null);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                scope === 'all'
+                  ? 'bg-white text-teal-800 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              All NVV ({allItems.length})
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                { key: 'all', label: `All (${scopedItems.length})` },
+                { key: 'todo', label: `To Learn (${scopedItems.length - solvedCount})` },
+                { key: 'done', label: `Learned (${solvedCount})` },
+              ] as const
+            ).map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(f.key);
+                  setQuizIndex(0);
+                  setSelectedVerb(null);
+                }}
+                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  statusFilter === f.key
+                    ? 'bg-teal-600 text-white border-teal-600'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Mode Switcher */}
         <div className="grid grid-cols-2 gap-2.5">
           <button
@@ -123,7 +214,7 @@ export function NomenVerbView({
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            Study All ({items.length})
+            Study All ({visibleItems.length})
           </button>
           <button
             type="button"
@@ -138,19 +229,33 @@ export function NomenVerbView({
             }`}
           >
             <Gamepad2 className="w-4 h-4" />
-            Verb Quiz
+            Verb Quiz ({quizPool.length})
           </button>
         </div>
       </section>
 
-      {items.length === 0 ? (
+      {/* Search bar */}
+      {mode === 'study' && (
+        <div className="relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search Nomen-Verb-Verbindungen (e.g. Antrag, treffen, decision)..."
+            className="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-teal-500 focus:outline-none text-sm font-medium bg-white"
+          />
+        </div>
+      )}
+
+      {visibleItems.length === 0 && mode === 'study' ? (
         <div className="rounded-3xl bg-white border-2 border-slate-200 p-8 text-center text-sm font-semibold text-slate-600">
-          No Nomen-Verb-Verbindungen in your currently selected chapters.
+          No Nomen-Verb-Verbindungen match your filter. Try clearing search or switching to All NVV.
         </div>
       ) : mode === 'study' ? (
         /* Study Cards — each with 3 rich examples */
         <div className="space-y-4">
-          {items.map((item) => {
+          {visibleItems.map((item) => {
             const isSolved = solvedIds.includes(item.id);
             return (
               <article
@@ -263,7 +368,7 @@ export function NomenVerbView({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                  Item {safeQuizIdx + 1} / {items.length}
+                  Item {safeQuizIdx + 1} / {quizPool.length}
                 </span>
                 {activeQuizItem.chapter && (
                   <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold">
@@ -395,7 +500,7 @@ export function NomenVerbView({
                     type="button"
                     onClick={() => {
                       setSelectedVerb(null);
-                      setQuizIndex((prev) => (prev + 1) % items.length);
+                      setQuizIndex((prev) => (prev + 1) % quizPool.length);
                     }}
                     className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
                   >

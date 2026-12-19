@@ -5,8 +5,8 @@
     "mode": "synonym",
     "wordA": "die Tätigkeit",
     "wordB": "die Aufgabe",
-    "meaningEn": "work activity / task / duty",
-    "exampleDe": "Zu meinen täglichen Tätigkeiten / Aufgaben gehört die Kundenberatung."
+    "meaningEn": "work activity / task",
+    "exampleDe": "Zu meinen täglichen Tätigkeiten / Aufgaben gehört die Beratung."
   },
   {
     "id": "syn-k1-2",
@@ -14,8 +14,35 @@
     "mode": "synonym",
     "wordA": "die Kompetenz",
     "wordB": "die Fähigkeit",
-    "meaningEn": "competence / skill / capability",
+    "meaningEn": "competence / skill",
     "exampleDe": "Soziale Kompetenzen / Fähigkeiten sind im Beruf sehr gefragt."
+  },
+  {
+    "id": "syn-k1-3",
+    "chapter": 1,
+    "mode": "synonym",
+    "wordA": "erforderlich",
+    "wordB": "notwendig",
+    "meaningEn": "required / necessary",
+    "exampleDe": "Für den Antrag sind beglaubigte Kopien erforderlich / notwendig."
+  },
+  {
+    "id": "syn-k1-4",
+    "chapter": 1,
+    "mode": "synonym",
+    "wordA": "der Nachweis",
+    "wordB": "die Bescheinigung",
+    "meaningEn": "official proof / certificate",
+    "exampleDe": "Bitte legen Sie einen Nachweis / eine Bescheinigung über Ihren Kurs vor."
+  },
+  {
+    "id": "syn-k1-5",
+    "chapter": 1,
+    "mode": "synonym",
+    "wordA": "zuständig",
+    "wordB": "verantwortlich",
+    "meaningEn": "responsible / in charge",
+    "exampleDe": "Welche Behörde ist für die Anerkennung zuständig / verantwortlich?"
   },
   {
     "id": "ant-k1-1",
@@ -33,7 +60,34 @@
     "wordA": "arbeitslos",
     "wordB": "berufstätig",
     "meaningEn": "unemployed ↔ employed / working",
-    "exampleDe": "Nach der Weiterbildung war er nicht mehr arbeitslos, sondern wieder berufstätig."
+    "exampleDe": "Nach dem Kurs war er nicht mehr arbeitslos, sondern wieder berufstätig."
+  },
+  {
+    "id": "ant-k1-3",
+    "chapter": 1,
+    "mode": "antonym",
+    "wordA": "zuverlässig",
+    "wordB": "unzuverlässig",
+    "meaningEn": "reliable ↔ unreliable",
+    "exampleDe": "Arbeitgeber suchen zuverlässige statt unzuverlässige Fachkräfte."
+  },
+  {
+    "id": "ant-k1-4",
+    "chapter": 1,
+    "mode": "antonym",
+    "wordA": "pendeln",
+    "wordB": "umziehen",
+    "meaningEn": "to commute ↔ to relocate/move house",
+    "exampleDe": "Statt täglich weit zu pendeln, entschied sie sich umzuziehen."
+  },
+  {
+    "id": "ant-k1-5",
+    "chapter": 1,
+    "mode": "antonym",
+    "wordA": "anerkannt",
+    "wordB": "nicht anerkannt",
+    "meaningEn": "officially recognized ↔ unrecognized",
+    "exampleDe": "Der Abschluss ist nun vollständig anerkannt statt nicht anerkannt."
   },
   {
     "id": "syn-k2-1",
@@ -41,8 +95,8 @@
     "mode": "synonym",
     "wordA": "einreichen",
     "wordB": "abgeben",
-    "meaningEn": "to submit / hand in (documents)",
-    "exampleDe": "Bitte reichen Sie den Antrag ein / geben Sie den Antrag ab."
+    "meaningEn": "to submit / hand in",
+    "exampleDe": "Bitte reichen Sie Ihre Unterlagen ein / geben Sie sie ab."
   },
   {
     "id": "syn-k2-2",
@@ -50,8 +104,35 @@
     "mode": "synonym",
     "wordA": "die Stellenanzeige",
     "wordB": "die Stellenausschreibung",
-    "meaningEn": "job advertisement / job posting",
-    "exampleDe": "Ich habe Ihre Stellenanzeige / Stellenausschreibung mit großem Interesse gelesen."
+    "meaningEn": "job posting / job ad",
+    "exampleDe": "Ich habe Ihre Stellenanzeige / Stellenausschreibung online entdeckt."
+  },
+  {
+    "id": "syn-k2-3",
+    "chapter": 2,
+    "mode": "synonym",
+    "wordA": "das Anschreiben",
+    "wordB": "das Bewerbungsschreiben",
+    "meaningEn": "cover letter",
+    "exampleDe": "Im Anschreiben / Bewerbungsschreiben begründen Sie Ihre Motivation."
+  },
+  {
+    "id": "syn-k2-4",
+    "chapter": 2,
+    "mode": "synonym",
+    "wordA": "verschieben",
+    "wordB": "verlegen",
+    "meaningEn": "to postpone / reschedule",
+    "exampleDe": "Könnten wir den Termin auf Freitag verschieben / verlegen?"
+  },
+  {
+    "id": "syn-k2-5",
+    "chapter": 2,
+    "mode": "synonym",
+    "wordA": "der Auszubildende",
+    "wordB": "der Azubi",
+    "meaningEn": "apprentice / trainee",
+    "exampleDe": "Unser Betrieb betreut zehn Auszubildende / Azubis."
   },
   {
     "id": "ant-k2-1",
@@ -60,7 +141,7 @@
     "wordA": "zusagen",
     "wordB": "absagen",
     "meaningEn": "to accept / confirm ↔ to cancel / decline",
-    "exampleDe": "Sie musste den Termin leider absagen, statt zuzusagen."
+    "exampleDe": "Sie musste den Termin leider absagen statt zuzusagen."
   },
   {
     "id": "ant-k2-2",
@@ -68,8 +149,35 @@
     "mode": "antonym",
     "wordA": "befristet",
     "wordB": "unbefristet",
-    "meaningEn": "fixed-term (contract) ↔ permanent / open-ended",
-    "exampleDe": "Nach einem Jahr wurde der befristete Vertrag unbefristet verlängert."
+    "meaningEn": "fixed-term ↔ permanent / open-ended",
+    "exampleDe": "Der befristete Vertrag wurde nach einem Jahr unbefristet verlängert."
+  },
+  {
+    "id": "ant-k2-3",
+    "chapter": 2,
+    "mode": "antonym",
+    "wordA": "die Stärke",
+    "wordB": "die Schwäche",
+    "meaningEn": "strength ↔ weakness",
+    "exampleDe": "Im Gespräch nennen Bewerber ihre Stärken und gehen ehrlich mit Schwächen um."
+  },
+  {
+    "id": "ant-k2-4",
+    "chapter": 2,
+    "mode": "antonym",
+    "wordA": "vollständig",
+    "wordB": "unvollständig",
+    "meaningEn": "complete ↔ incomplete",
+    "exampleDe": "Bitte senden Sie vollständige und keine unvollständigen Unterlagen."
+  },
+  {
+    "id": "ant-k2-5",
+    "chapter": 2,
+    "mode": "antonym",
+    "wordA": "praxisnah",
+    "wordB": "theoretisch",
+    "meaningEn": "practical / hands-on ↔ theoretical",
+    "exampleDe": "Die duale Ausbildung ist sehr praxisnah und nicht nur theoretisch."
   },
   {
     "id": "syn-k3-1",
@@ -77,8 +185,8 @@
     "mode": "synonym",
     "wordA": "der Betrieb",
     "wordB": "das Unternehmen",
-    "meaningEn": "company / business / firm",
-    "exampleDe": "In unserem Betrieb / Unternehmen arbeiten rund 200 Personen."
+    "meaningEn": "company / firm",
+    "exampleDe": "In unserem Betrieb / Unternehmen arbeiten rund 250 Menschen."
   },
   {
     "id": "syn-k3-2",
@@ -87,7 +195,34 @@
     "wordA": "erledigen",
     "wordB": "bearbeiten",
     "meaningEn": "to complete / process (a task)",
-    "exampleDe": "Ich erledige / bearbeite den Arbeitsauftrag noch heute Vormittag."
+    "exampleDe": "Ich erledige / bearbeite den Arbeitsauftrag noch heute."
+  },
+  {
+    "id": "syn-k3-3",
+    "chapter": 3,
+    "mode": "synonym",
+    "wordA": "der Vorgesetzte",
+    "wordB": "die Führungskraft",
+    "meaningEn": "supervisor / manager",
+    "exampleDe": "Bitte informieren Sie Ihre Vorgesetzte / Führungskraft rechtzeitig."
+  },
+  {
+    "id": "syn-k3-4",
+    "chapter": 3,
+    "mode": "synonym",
+    "wordA": "weiterleiten",
+    "wordB": "weitergeben",
+    "meaningEn": "to forward / pass on",
+    "exampleDe": "Ich leite Ihre Anfrage weiter / gebe sie an den Vertrieb weiter."
+  },
+  {
+    "id": "syn-k3-5",
+    "chapter": 3,
+    "mode": "synonym",
+    "wordA": "die Einarbeitung",
+    "wordB": "die Einführung",
+    "meaningEn": "onboarding / induction",
+    "exampleDe": "Eine gute Einarbeitung / Einführung erleichtert den Start enorm."
   },
   {
     "id": "ant-k3-1",
@@ -95,8 +230,8 @@
     "mode": "antonym",
     "wordA": "duzen",
     "wordB": "siezen",
-    "meaningEn": "to address informally ('du') ↔ to address formally ('Sie')",
-    "exampleDe": "Im Team duzen wir uns, aber Kunden siezen wir grundsätzlich."
+    "meaningEn": "informal 'du' ↔ formal 'Sie'",
+    "exampleDe": "Im Team duzen wir uns, aber Geschäftskunden siezen wir."
   },
   {
     "id": "ant-k3-2",
@@ -105,7 +240,34 @@
     "wordA": "erfahren",
     "wordB": "unerfahren",
     "meaningEn": "experienced ↔ inexperienced",
-    "exampleDe": "Eine erfahrene Kollegin unterstützt neue, noch unerfahrene Mitarbeitende."
+    "exampleDe": "Erfahrene Kollegen unterstützen neue, noch unerfahrene Teammitglieder."
+  },
+  {
+    "id": "ant-k3-3",
+    "chapter": 3,
+    "mode": "antonym",
+    "wordA": "flexibel",
+    "wordB": "starr",
+    "meaningEn": "flexible ↔ rigid",
+    "exampleDe": "Gleitzeit ist flexibel, während feste Schichtzeiten eher starr sind."
+  },
+  {
+    "id": "ant-k3-4",
+    "chapter": 3,
+    "mode": "antonym",
+    "wordA": "selbstständig",
+    "wordB": "unselbstständig",
+    "meaningEn": "independent ↔ dependent (needing constant guidance)",
+    "exampleDe": "Nach der Einarbeitung arbeitet sie selbstständig statt unselbstständig."
+  },
+  {
+    "id": "ant-k3-5",
+    "chapter": 3,
+    "mode": "antonym",
+    "wordA": "vertraut",
+    "wordB": "fremd",
+    "meaningEn": "familiar ↔ unfamiliar",
+    "exampleDe": "Nach vier Wochen waren mir alle Abläufe vertraut und nicht mehr fremd."
   },
   {
     "id": "syn-k4-1",
@@ -114,7 +276,7 @@
     "wordA": "die Besprechung",
     "wordB": "das Meeting",
     "meaningEn": "meeting / briefing",
-    "exampleDe": "Die Besprechung / Das Meeting beginnt pünktlich um 9 Uhr."
+    "exampleDe": "Die wöchentliche Besprechung / Das Meeting dauert 45 Minuten."
   },
   {
     "id": "syn-k4-2",
@@ -126,13 +288,40 @@
     "exampleDe": "Wir haben einen Termin für die Übergabe vereinbart / abgemacht."
   },
   {
+    "id": "syn-k4-3",
+    "chapter": 4,
+    "mode": "synonym",
+    "wordA": "die Einigung",
+    "wordB": "der Kompromiss",
+    "meaningEn": "agreement / compromise",
+    "exampleDe": "Nach längerer Diskussion erreichten wir eine Einigung / einen Kompromiss."
+  },
+  {
+    "id": "syn-k4-4",
+    "chapter": 4,
+    "mode": "synonym",
+    "wordA": "festhalten",
+    "wordB": "notieren",
+    "meaningEn": "to record / write down",
+    "exampleDe": "Alle Beschlüsse werden im Protokoll festgehalten / notiert."
+  },
+  {
+    "id": "syn-k4-5",
+    "chapter": 4,
+    "mode": "synonym",
+    "wordA": "abstimmen",
+    "wordB": "koordinieren",
+    "meaningEn": "to align / coordinate",
+    "exampleDe": "Wir stimmen die Termine ab / koordinieren die Termine im Team."
+  },
+  {
     "id": "ant-k4-1",
     "chapter": 4,
     "mode": "antonym",
     "wordA": "zustimmen",
     "wordB": "widersprechen",
     "meaningEn": "to agree ↔ to disagree / contradict",
-    "exampleDe": "Mehrere Kollegen stimmten dem Vorschlag zu, nur einer widersprach."
+    "exampleDe": "Die Mehrheit stimmte dem Plan zu, nur ein Kollege widersprach."
   },
   {
     "id": "ant-k4-2",
@@ -140,8 +329,35 @@
     "mode": "antonym",
     "wordA": "sachlich",
     "wordB": "unsachlich",
-    "meaningEn": "objective / matter-of-fact ↔ unobjective / overly emotional",
-    "exampleDe": "In Konfliktgesprächen sollte man stets sachlich bleiben und nicht unsachlich werden."
+    "meaningEn": "objective ↔ unobjective / emotional",
+    "exampleDe": "In Konfliktgesprächen sollte man sachlich bleiben und nicht unsachlich werden."
+  },
+  {
+    "id": "ant-k4-3",
+    "chapter": 4,
+    "mode": "antonym",
+    "wordA": "konstruktiv",
+    "wordB": "destruktiv",
+    "meaningEn": "constructive ↔ destructive",
+    "exampleDe": "Wir wünschen uns konstruktive statt destruktive Kritik."
+  },
+  {
+    "id": "ant-k4-4",
+    "chapter": 4,
+    "mode": "antonym",
+    "wordA": "transparent",
+    "wordB": "intransparent",
+    "meaningEn": "transparent ↔ opaque / unclear",
+    "exampleDe": "Eine transparente Aufgabenverteilung ist besser als intransparente Absprachen."
+  },
+  {
+    "id": "ant-k4-5",
+    "chapter": 4,
+    "mode": "antonym",
+    "wordA": "einig",
+    "wordB": "uneinig",
+    "meaningEn": "in agreement ↔ in disagreement",
+    "exampleDe": "Am Ende waren wir uns einig, obwohl wir anfangs uneinig waren."
   },
   {
     "id": "syn-k5-1",
@@ -150,7 +366,7 @@
     "wordA": "herstellen",
     "wordB": "produzieren",
     "meaningEn": "to manufacture / produce",
-    "exampleDe": "Das Werk stellt hochwertige Komponenten her / produziert hochwertige Komponenten."
+    "exampleDe": "Das Werk stellt Präzisionsteile her / produziert Präzisionsteile."
   },
   {
     "id": "syn-k5-2",
@@ -159,7 +375,34 @@
     "wordA": "die Dienstreise",
     "wordB": "die Geschäftsreise",
     "meaningEn": "business trip",
-    "exampleDe": "Nächste Woche bin ich für drei Tage auf Dienstreise / Geschäftsreise."
+    "exampleDe": "Nächste Woche bin ich für zwei Tage auf Dienstreise / Geschäftsreise."
+  },
+  {
+    "id": "syn-k5-3",
+    "chapter": 5,
+    "mode": "synonym",
+    "wordA": "der Beleg",
+    "wordB": "die Quittung",
+    "meaningEn": "receipt / voucher",
+    "exampleDe": "Bitte reichen Sie jeden Beleg / jede Quittung in der Buchhaltung ein."
+  },
+  {
+    "id": "syn-k5-4",
+    "chapter": 5,
+    "mode": "synonym",
+    "wordA": "umschreiben",
+    "wordB": "erklären",
+    "meaningEn": "to paraphrase / explain",
+    "exampleDe": "Fehlende Fachbegriffe kann man auf Deutsch umschreiben / erklären."
+  },
+  {
+    "id": "syn-k5-5",
+    "chapter": 5,
+    "mode": "synonym",
+    "wordA": "der Hauptsitz",
+    "wordB": "die Zentrale",
+    "meaningEn": "headquarters / head office",
+    "exampleDe": "Unser Hauptsitz / Unsere Zentrale befindet sich in Frankfurt."
   },
   {
     "id": "ant-k5-1",
@@ -168,7 +411,7 @@
     "wordA": "der Vorteil",
     "wordB": "der Nachteil",
     "meaningEn": "advantage ↔ disadvantage",
-    "exampleDe": "Bei der Präsentation nennen wir offen die Vorteile und mögliche Nachteile."
+    "exampleDe": "In der Präsentation vergleichen wir offen Vorteile und Nachteile."
   },
   {
     "id": "ant-k5-2",
@@ -177,7 +420,34 @@
     "wordA": "der Anstieg",
     "wordB": "der Rückgang",
     "meaningEn": "increase / rise ↔ decline / drop",
-    "exampleDe": "Im letzten Jahr gab es einen starken Anstieg statt eines Rückgangs der Verkaufszahlen."
+    "exampleDe": "Wir verzeichneten einen starken Anstieg statt eines Rückgangs."
+  },
+  {
+    "id": "ant-k5-3",
+    "chapter": 5,
+    "mode": "antonym",
+    "wordA": "nachhaltig",
+    "wordB": "kurzfristig",
+    "meaningEn": "sustainable / long-term ↔ short-term",
+    "exampleDe": "Das Unternehmen plant nachhaltig statt nur kurzfristig."
+  },
+  {
+    "id": "ant-k5-4",
+    "chapter": 5,
+    "mode": "antonym",
+    "wordA": "regional",
+    "wordB": "international",
+    "meaningEn": "regional / local ↔ international",
+    "exampleDe": "Die Firma startete regional und liefert heute international."
+  },
+  {
+    "id": "ant-k5-5",
+    "chapter": 5,
+    "mode": "antonym",
+    "wordA": "kompliziert",
+    "wordB": "benutzerfreundlich",
+    "meaningEn": "complicated ↔ user-friendly",
+    "exampleDe": "Die neue App ist benutzerfreundlich und überhaupt nicht kompliziert."
   },
   {
     "id": "syn-k6-1",
@@ -185,8 +455,8 @@
     "mode": "synonym",
     "wordA": "beheben",
     "wordB": "beseitigen",
-    "meaningEn": "to fix / eliminate (a fault or problem)",
-    "exampleDe": "Der Techniker konnte die Störung rasch beheben / beseitigen."
+    "meaningEn": "to fix / eliminate (a fault)",
+    "exampleDe": "Der IT-Support konnte die Störung rasch beheben / beseitigen."
   },
   {
     "id": "syn-k6-2",
@@ -194,8 +464,35 @@
     "mode": "synonym",
     "wordA": "der Defekt",
     "wordB": "der Mangel",
-    "meaningEn": "defect / fault / flaw",
-    "exampleDe": "Bitte melden Sie jeden Defekt / Mangel sofort an die Technikabteilung."
+    "meaningEn": "defect / flaw",
+    "exampleDe": "Bitte melden Sie jeden Defekt / Mangel direkt an die Technik."
+  },
+  {
+    "id": "syn-k6-3",
+    "chapter": 6,
+    "mode": "synonym",
+    "wordA": "das Anliegen",
+    "wordB": "die Anfrage",
+    "meaningEn": "concern / request / inquiry",
+    "exampleDe": "Schildern Sie mir bitte kurz Ihr Anliegen / Ihre Anfrage."
+  },
+  {
+    "id": "syn-k6-4",
+    "chapter": 6,
+    "mode": "synonym",
+    "wordA": "ausrichten",
+    "wordB": "weitergeben",
+    "meaningEn": "to pass on (a message)",
+    "exampleDe": "Ich richte Herrn Klein Ihre Nachricht aus / gebe sie weiter."
+  },
+  {
+    "id": "syn-k6-5",
+    "chapter": 6,
+    "mode": "synonym",
+    "wordA": "die Störung",
+    "wordB": "der Ausfall",
+    "meaningEn": "disruption / outage",
+    "exampleDe": "Wegen einer Störung / eines Ausfalls war das WLAN kurz weg."
   },
   {
     "id": "ant-k6-1",
@@ -203,8 +500,8 @@
     "mode": "antonym",
     "wordA": "erreichbar",
     "wordB": "unerreichbar",
-    "meaningEn": "reachable / available ↔ unreachable",
-    "exampleDe": "Während der Störung war die Hotline leider unerreichbar statt erreichbar."
+    "meaningEn": "reachable ↔ unreachable",
+    "exampleDe": "Während der Wartung war die Hotline unerreichbar statt erreichbar."
   },
   {
     "id": "ant-k6-2",
@@ -213,7 +510,34 @@
     "wordA": "defekt",
     "wordB": "funktionsfähig",
     "meaningEn": "broken / defective ↔ functional / working",
-    "exampleDe": "Nach der Reparatur ist der Drucker wieder funktionsfähig und nicht mehr defekt."
+    "exampleDe": "Nach der Reparatur ist das Gerät wieder funktionsfähig statt defekt."
+  },
+  {
+    "id": "ant-k6-3",
+    "chapter": 6,
+    "mode": "antonym",
+    "wordA": "höflich",
+    "wordB": "unhöflich",
+    "meaningEn": "polite ↔ impolite / rude",
+    "exampleDe": "Am Telefon bleiben wir stets höflich und niemals unhöflich."
+  },
+  {
+    "id": "ant-k6-4",
+    "chapter": 6,
+    "mode": "antonym",
+    "wordA": "stabil",
+    "wordB": "instabil",
+    "meaningEn": "stable ↔ unstable (connection)",
+    "exampleDe": "Mit Netzwerkkabel ist die Verbindung stabil statt instabil."
+  },
+  {
+    "id": "ant-k6-5",
+    "chapter": 6,
+    "mode": "antonym",
+    "wordA": "deutlich",
+    "wordB": "undeutlich",
+    "meaningEn": "clear (audio/speech) ↔ unclear / muffled",
+    "exampleDe": "Durch das Headset war die Stimme deutlich statt undeutlich."
   },
   {
     "id": "syn-k7-1",
@@ -222,7 +546,7 @@
     "wordA": "der Rabatt",
     "wordB": "der Preisnachlass",
     "meaningEn": "discount / price reduction",
-    "exampleDe": "Bei Großbestellungen gewähren wir einen Rabatt / Preisnachlass von 10 Prozent."
+    "exampleDe": "Bei Großbestellungen gewähren wir Rabatt / Preisnachlass."
   },
   {
     "id": "syn-k7-2",
@@ -231,7 +555,34 @@
     "wordA": "die Beschwerde",
     "wordB": "die Reklamation",
     "meaningEn": "complaint / formal claim",
-    "exampleDe": "Wir danken für Ihre Rückmeldung und nehmen jede Beschwerde / Reklamation ernst."
+    "exampleDe": "Wir bearbeiten jede Beschwerde / Reklamation umgehend."
+  },
+  {
+    "id": "syn-k7-3",
+    "chapter": 7,
+    "mode": "synonym",
+    "wordA": "umgehend",
+    "wordB": "sofort",
+    "meaningEn": "immediately / promptly",
+    "exampleDe": "Wir senden Ihnen die Ersatzware umgehend / sofort zu."
+  },
+  {
+    "id": "syn-k7-4",
+    "chapter": 7,
+    "mode": "synonym",
+    "wordA": "erstatten",
+    "wordB": "zurückzahlen",
+    "meaningEn": "to refund / reimburse",
+    "exampleDe": "Wir erstatten Ihnen den Betrag / zahlen Ihnen den Betrag zurück."
+  },
+  {
+    "id": "syn-k7-5",
+    "chapter": 7,
+    "mode": "synonym",
+    "wordA": "stornieren",
+    "wordB": "widerrufen",
+    "meaningEn": "to cancel / revoke (an order)",
+    "exampleDe": "Sie können die Bestellung kostenfrei stornieren / widerrufen."
   },
   {
     "id": "ant-k7-1",
@@ -240,7 +591,7 @@
     "wordA": "pünktlich",
     "wordB": "verspätet",
     "meaningEn": "punctual / on time ↔ delayed / late",
-    "exampleDe": "Die Lieferung traf leider nicht pünktlich, sondern verspätet ein."
+    "exampleDe": "Die Lieferung traf leider verspätet statt pünktlich ein."
   },
   {
     "id": "ant-k7-2",
@@ -249,7 +600,34 @@
     "wordA": "verbindlich",
     "wordB": "unverbindlich",
     "meaningEn": "binding ↔ non-binding",
-    "exampleDe": "Ist dieses Angebot bereits verbindlich oder noch unverbindlich?"
+    "exampleDe": "Ist dieser Kostenvoranschlag verbindlich oder unverbindlich?"
+  },
+  {
+    "id": "ant-k7-3",
+    "chapter": 7,
+    "mode": "antonym",
+    "wordA": "beschädigt",
+    "wordB": "einwandfrei",
+    "meaningEn": "damaged ↔ flawless / undamaged",
+    "exampleDe": "Wir erwarten einwandfreie Ware und keine beschädigten Pakete."
+  },
+  {
+    "id": "ant-k7-4",
+    "chapter": 7,
+    "mode": "antonym",
+    "wordA": "kostenlos",
+    "wordB": "kostenpflichtig",
+    "meaningEn": "free of charge ↔ paid / subject to a fee",
+    "exampleDe": "Die Ersatzlieferung ist kostenlos, nicht kostenpflichtig."
+  },
+  {
+    "id": "ant-k7-5",
+    "chapter": 7,
+    "mode": "antonym",
+    "wordA": "zufrieden",
+    "wordB": "unzufrieden",
+    "meaningEn": "satisfied ↔ dissatisfied",
+    "exampleDe": "Durch kulanten Service werden unzufriedene Kunden wieder zufrieden."
   },
   {
     "id": "syn-k8-1",
@@ -257,8 +635,8 @@
     "mode": "synonym",
     "wordA": "überprüfen",
     "wordB": "kontrollieren",
-    "meaningEn": "to check / inspect / verify",
-    "exampleDe": "Vor der Auslieferung wird jedes Gerät überprüft / kontrolliert."
+    "meaningEn": "to check / inspect",
+    "exampleDe": "Jedes Bauteil wird vor dem Versand überprüft / kontrolliert."
   },
   {
     "id": "syn-k8-2",
@@ -266,8 +644,35 @@
     "mode": "synonym",
     "wordA": "die Vorschrift",
     "wordB": "die Regelung",
-    "meaningEn": "regulation / rule / guideline",
-    "exampleDe": "Alle Mitarbeitenden müssen die Sicherheitsvorschriften / Regelungen beachten."
+    "meaningEn": "regulation / rule",
+    "exampleDe": "Alle Mitarbeitenden beachten die Sicherheitsvorschriften / Regelungen."
+  },
+  {
+    "id": "syn-k8-3",
+    "chapter": 8,
+    "mode": "synonym",
+    "wordA": "der Dienstplan",
+    "wordB": "der Schichtplan",
+    "meaningEn": "duty roster / shift schedule",
+    "exampleDe": "Der neue Dienstplan / Schichtplan hängt im Pausenraum aus."
+  },
+  {
+    "id": "syn-k8-4",
+    "chapter": 8,
+    "mode": "synonym",
+    "wordA": "gewährleisten",
+    "wordB": "sicherstellen",
+    "meaningEn": "to guarantee / ensure",
+    "exampleDe": "Regelmäßige Tests gewährleisten / stellen hohe Qualität sicher."
+  },
+  {
+    "id": "syn-k8-5",
+    "chapter": 8,
+    "mode": "synonym",
+    "wordA": "die Anleitung",
+    "wordB": "die Gebrauchsanweisung",
+    "meaningEn": "manual / instructions",
+    "exampleDe": "Alle Schritte stehen genau in der Anleitung / Gebrauchsanweisung."
   },
   {
     "id": "ant-k8-1",
@@ -276,7 +681,7 @@
     "wordA": "die Frühschicht",
     "wordB": "die Spätschicht",
     "meaningEn": "early shift ↔ late shift",
-    "exampleDe": "Diese Woche habe ich Frühschicht, nächste Woche wechsle ich in die Spätschicht."
+    "exampleDe": "Diese Woche arbeite ich Frühschicht, nächste Woche Spätschicht."
   },
   {
     "id": "ant-k8-2",
@@ -284,8 +689,35 @@
     "mode": "antonym",
     "wordA": "erlaubt",
     "wordB": "untersagt",
-    "meaningEn": "permitted / allowed ↔ prohibited / forbidden",
-    "exampleDe": "Im Lagerbereich ist das Rauchen strengstens untersagt, nicht erlaubt."
+    "meaningEn": "permitted ↔ prohibited / forbidden",
+    "exampleDe": "Im Lager ist offenes Feuer streng untersagt, nicht erlaubt."
+  },
+  {
+    "id": "ant-k8-3",
+    "chapter": 8,
+    "mode": "antonym",
+    "wordA": "sicher",
+    "wordB": "gefährlich",
+    "meaningEn": "safe ↔ dangerous",
+    "exampleDe": "Mit Schutzkleidung ist die Arbeit sicher statt gefährlich."
+  },
+  {
+    "id": "ant-k8-4",
+    "chapter": 8,
+    "mode": "antonym",
+    "wordA": "freiwillig",
+    "wordB": "verpflichtend",
+    "meaningEn": "voluntary ↔ mandatory",
+    "exampleDe": "Die Sicherheitsunterweisung ist verpflichtend und nicht freiwillig."
+  },
+  {
+    "id": "ant-k8-5",
+    "chapter": 8,
+    "mode": "antonym",
+    "wordA": "ordentlich",
+    "wordB": "fehlerhaft",
+    "meaningEn": "proper / sound ↔ faulty / defective",
+    "exampleDe": "Nur ordentliche Produkte gehen in den Verkauf, fehlerhafte werden aussortiert."
   },
   {
     "id": "syn-k9-1",
@@ -293,8 +725,8 @@
     "mode": "synonym",
     "wordA": "die Belastung",
     "wordB": "der Stress",
-    "meaningEn": "strain / workload pressure / stress",
-    "exampleDe": "Eine gute Pausenregelung reduziert die berufliche Belastung / den Stress."
+    "meaningEn": "strain / workload stress",
+    "exampleDe": "Gute Pausen reduzieren die berufliche Belastung / den Stress."
   },
   {
     "id": "syn-k9-2",
@@ -303,7 +735,34 @@
     "wordA": "kündigen",
     "wordB": "die Stelle aufgeben",
     "meaningEn": "to resign / quit a job",
-    "exampleDe": "Er hat beschlossen, fristgerecht zu kündigen / seine Stelle aufzugeben."
+    "exampleDe": "Er hat entschieden, fristgerecht zu kündigen / die Stelle aufzugeben."
+  },
+  {
+    "id": "syn-k9-3",
+    "chapter": 9,
+    "mode": "synonym",
+    "wordA": "die Wertschätzung",
+    "wordB": "die Anerkennung",
+    "meaningEn": "appreciation / recognition",
+    "exampleDe": "Ehrliches Feedback zeigt Wertschätzung / Anerkennung für gute Arbeit."
+  },
+  {
+    "id": "syn-k9-4",
+    "chapter": 9,
+    "mode": "synonym",
+    "wordA": "entlasten",
+    "wordB": "unterstützen",
+    "meaningEn": "to relieve / support",
+    "exampleDe": "Eine zusätzliche Kraft entlastet / unterstützt das gesamte Team."
+  },
+  {
+    "id": "syn-k9-5",
+    "chapter": 9,
+    "mode": "synonym",
+    "wordA": "vorbeugen",
+    "wordB": "verhindern",
+    "meaningEn": "to prevent",
+    "exampleDe": "Ergonomische Stühle beugen Rückenschmerzen vor / verhindern sie."
   },
   {
     "id": "ant-k9-1",
@@ -320,8 +779,35 @@
     "mode": "antonym",
     "wordA": "einstellen",
     "wordB": "entlassen",
-    "meaningEn": "to hire / employ ↔ to dismiss / lay off",
-    "exampleDe": "Das wachsende Unternehmen möchte neue Fachkräfte einstellen, nicht entlassen."
+    "meaningEn": "to hire ↔ to dismiss / lay off",
+    "exampleDe": "Die Firma möchte Fachkräfte einstellen und niemanden entlassen."
+  },
+  {
+    "id": "ant-k9-3",
+    "chapter": 9,
+    "mode": "antonym",
+    "wordA": "belasten",
+    "wordB": "entlasten",
+    "meaningEn": "to burden / strain ↔ to relieve",
+    "exampleDe": "Die neue Software soll uns entlasten, nicht zusätzlich belasten."
+  },
+  {
+    "id": "ant-k9-4",
+    "chapter": 9,
+    "mode": "antonym",
+    "wordA": "motiviert",
+    "wordB": "demotiviert",
+    "meaningEn": "motivated ↔ demotivated",
+    "exampleDe": "Wertschätzung hält das Team motiviert statt demotiviert."
+  },
+  {
+    "id": "ant-k9-5",
+    "chapter": 9,
+    "mode": "antonym",
+    "wordA": "gesund",
+    "wordB": "gesundheitsschädlich",
+    "meaningEn": "healthy ↔ harmful to health",
+    "exampleDe": "Dauerhaftes Sitzen ohne Pausen ist gesundheitsschädlich statt gesund."
   },
   {
     "id": "syn-k10-1",
@@ -330,7 +816,7 @@
     "wordA": "die Weiterbildung",
     "wordB": "die Fortbildung",
     "meaningEn": "further training / professional development",
-    "exampleDe": "Eine gezielte Weiterbildung / Fortbildung verbessert die Karrierechancen."
+    "exampleDe": "Eine gezielte Weiterbildung / Fortbildung stärkt die Karriere."
   },
   {
     "id": "syn-k10-2",
@@ -338,8 +824,35 @@
     "mode": "synonym",
     "wordA": "der Zuschuss",
     "wordB": "die Förderung",
-    "meaningEn": "grant / subsidy / financial support",
-    "exampleDe": "Für die Existenzgründung gibt es staatliche Zuschüsse / Förderungen."
+    "meaningEn": "grant / financial subsidy",
+    "exampleDe": "Für Gründer gibt es staatliche Zuschüsse / Förderungen."
+  },
+  {
+    "id": "syn-k10-3",
+    "chapter": 10,
+    "mode": "synonym",
+    "wordA": "der Geschäftsplan",
+    "wordB": "der Businessplan",
+    "meaningEn": "business plan",
+    "exampleDe": "Die Bank prüft Ihren Geschäftsplan / Businessplan sorgfältig."
+  },
+  {
+    "id": "syn-k10-4",
+    "chapter": 10,
+    "mode": "synonym",
+    "wordA": "fristgerecht",
+    "wordB": "rechtzeitig",
+    "meaningEn": "within the deadline / on time",
+    "exampleDe": "Der Widerspruch ging fristgerecht / rechtzeitig beim Amt ein."
+  },
+  {
+    "id": "syn-k10-5",
+    "chapter": 10,
+    "mode": "synonym",
+    "wordA": "der Wandel",
+    "wordB": "die Veränderung",
+    "meaningEn": "change / transformation",
+    "exampleDe": "Die Arbeitswelt befindet sich in einem starken Wandel / einer Veränderung."
   },
   {
     "id": "ant-k10-1",
@@ -348,7 +861,7 @@
     "wordA": "genehmigen",
     "wordB": "ablehnen",
     "meaningEn": "to approve ↔ to reject / decline",
-    "exampleDe": "Hoffentlich wird der Antrag auf Weiterbildung genehmigt und nicht abgelehnt."
+    "exampleDe": "Der Antrag auf Weiterbildung wurde genehmigt, nicht abgelehnt."
   },
   {
     "id": "ant-k10-2",
@@ -356,7 +869,34 @@
     "mode": "antonym",
     "wordA": "angestellt",
     "wordB": "selbstständig",
-    "meaningEn": "employed (on payroll) ↔ self-employed / freelance",
-    "exampleDe": "Nach zehn Jahren als angestellte Beraterin arbeitet sie heute selbstständig."
+    "meaningEn": "employed (salaried) ↔ self-employed",
+    "exampleDe": "Nach zehn Jahren als Angestellte arbeitet sie nun selbstständig."
+  },
+  {
+    "id": "ant-k10-3",
+    "chapter": 10,
+    "mode": "antonym",
+    "wordA": "modern",
+    "wordB": "veraltet",
+    "meaningEn": "modern ↔ outdated",
+    "exampleDe": "Veraltete Prozesse werden durch moderne digitale Tools ersetzt."
+  },
+  {
+    "id": "ant-k10-4",
+    "chapter": 10,
+    "mode": "antonym",
+    "wordA": "die Chance",
+    "wordB": "das Risiko",
+    "meaningEn": "opportunity ↔ risk",
+    "exampleDe": "Vor einer Gründung wägt man alle Chancen und Risiken genau ab."
+  },
+  {
+    "id": "ant-k10-5",
+    "chapter": 10,
+    "mode": "antonym",
+    "wordA": "steigen",
+    "wordB": "sinken",
+    "meaningEn": "to rise / increase ↔ to fall / decrease",
+    "exampleDe": "Der Bedarf an IT-Fachkräften steigt, während einfache Routinen sinken."
   }
 ]

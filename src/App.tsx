@@ -382,6 +382,8 @@ export function App() {
         {view === 'nvv' && (
           <NomenVerbView
             items={activeContent.nomenVerbVerbindungen}
+            allItems={fullContent.nomenVerbVerbindungen}
+            selectedChapters={selectedChapters}
             solvedIds={progress.nvvSolved}
             onSolveItem={handleSolveNvv}
             onUnsolveItem={handleUnsolveNvv}

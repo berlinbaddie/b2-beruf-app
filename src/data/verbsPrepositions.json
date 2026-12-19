@@ -3,14 +3,18 @@
     "id": "vp-k1-1",
     "chapter": 1,
     "verb": "sich informieren",
-    "meaningEn": "to inform oneself about / find out about",
+    "meaningEn": "to inform oneself about",
     "preposition": "über",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["von", "an", "für"],
+    "distractorPrepositions": [
+      "von",
+      "an",
+      "für"
+    ],
     "sentenceWithBlank": "Ich informiere mich bei der Beratungsstelle ___ die Anerkennung meines Diploms.",
     "fullSentence": "Ich informiere mich bei der Beratungsstelle über die Anerkennung meines Diploms.",
     "translationEn": "I am finding out at the counseling center about the recognition of my diploma.",
-    "tipEn": "'sich informieren über + Akkusativ' (about a topic) and 'bei + Dativ' (from a person/office)."
+    "tipEn": "'sich informieren über + Akkusativ' (topic) and 'bei + Dativ' (person/office)."
   },
   {
     "id": "vp-k1-2",
@@ -19,37 +23,151 @@
     "meaningEn": "to ask for / request",
     "preposition": "um",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["für", "nach", "über"],
-    "sentenceWithBlank": "Ich bitte Sie ___ eine schriftliche Bestätigung meines Termins.",
-    "fullSentence": "Ich bitte Sie um eine schriftliche Bestätigung meines Termins.",
-    "translationEn": "I kindly ask you for a written confirmation of my appointment.",
+    "distractorPrepositions": [
+      "für",
+      "nach",
+      "über"
+    ],
+    "sentenceWithBlank": "Ich bitte Sie ___ eine schriftliche Bestätigung meines Beratungstermins.",
+    "fullSentence": "Ich bitte Sie um eine schriftliche Bestätigung meines Beratungstermins.",
+    "translationEn": "I kindly ask you for a written confirmation of my consultation appointment.",
     "tipEn": "Always 'bitten um + Akkusativ' — never 'bitten für'!"
+  },
+  {
+    "id": "vp-k1-3",
+    "chapter": 1,
+    "verb": "sich erkundigen",
+    "meaningEn": "to inquire about",
+    "preposition": "nach",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "über",
+      "um",
+      "für"
+    ],
+    "sentenceWithBlank": "Am Telefon erkundigte ich mich ___ den aktuellen Voraussetzungen für die Zulassung.",
+    "fullSentence": "Am Telefon erkundigte ich mich nach den aktuellen Voraussetzungen für die Zulassung.",
+    "translationEn": "On the phone I inquired about the current requirements for licensing.",
+    "tipEn": "'sich erkundigen nach + Dativ' (formal synonym of 'fragen nach')."
+  },
+  {
+    "id": "vp-k1-4",
+    "chapter": 1,
+    "verb": "zweifeln",
+    "meaningEn": "to doubt",
+    "preposition": "an",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "über",
+      "von",
+      "auf"
+    ],
+    "sentenceWithBlank": "Trotz der langen Wartezeit zweifle ich nicht ___ meiner beruflichen Entscheidung.",
+    "fullSentence": "Trotz der langen Wartezeit zweifle ich nicht an meiner beruflichen Entscheidung.",
+    "translationEn": "Despite the long waiting time I do not doubt my career decision.",
+    "tipEn": "'zweifeln an + Dativ' — feminine Dativ 'meiner Entscheidung'."
+  },
+  {
+    "id": "vp-k1-5",
+    "chapter": 1,
+    "verb": "arbeiten",
+    "meaningEn": "to work on (a project/task)",
+    "preposition": "an",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "auf",
+      "über",
+      "für"
+    ],
+    "sentenceWithBlank": "Derzeit arbeite ich intensiv ___ der Übersetzung meiner ausländischen Zeugnisse.",
+    "fullSentence": "Derzeit arbeite ich intensiv an der Übersetzung meiner ausländischen Zeugnisse.",
+    "translationEn": "Currently I am working intensively on the translation of my foreign certificates.",
+    "tipEn": "'arbeiten an + Dativ' (a project/task); 'arbeiten bei + Dativ' (an employer)."
   },
   {
     "id": "vp-k2-1",
     "chapter": 2,
     "verb": "sich bewerben",
-    "meaningEn": "to apply for (a job/position)",
+    "meaningEn": "to apply for (a job)",
     "preposition": "um",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["für", "an", "auf"],
-    "sentenceWithBlank": "Ich bewerbe mich ___ eine Stelle als Projektassistentin.",
-    "fullSentence": "Ich bewerbe mich um eine Stelle als Projektassistentin.",
-    "translationEn": "I am applying for a position as a project assistant.",
-    "tipEn": "'sich bewerben um + Akkusativ' (the job) and 'bei + Dativ' (the company)."
+    "distractorPrepositions": [
+      "für",
+      "an",
+      "auf"
+    ],
+    "sentenceWithBlank": "Ich bewerbe mich ___ eine Stelle als Projektassistentin in Ihrem Haus.",
+    "fullSentence": "Ich bewerbe mich um eine Stelle als Projektassistentin in Ihrem Haus.",
+    "translationEn": "I am applying for a position as a project assistant in your company.",
+    "tipEn": "'sich bewerben um + Akkusativ' (job) and 'bei + Dativ' (employer)."
   },
   {
     "id": "vp-k2-2",
     "chapter": 2,
     "verb": "verfügen",
-    "meaningEn": "to have at one's disposal / possess (skills)",
+    "meaningEn": "to possess / have at one's disposal",
     "preposition": "über",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["mit", "auf", "an"],
+    "distractorPrepositions": [
+      "mit",
+      "auf",
+      "an"
+    ],
     "sentenceWithBlank": "Die Bewerberin verfügt ___ fundierte Kenntnisse im Qualitätsmanagement.",
     "fullSentence": "Die Bewerberin verfügt über fundierte Kenntnisse im Qualitätsmanagement.",
     "translationEn": "The applicant possesses solid knowledge in quality management.",
-    "tipEn": "'verfügen über + Akkusativ' is a formal upgrade to 'haben' in CVs and cover letters."
+    "tipEn": "Formal upgrade to 'haben' in CVs and cover letters."
+  },
+  {
+    "id": "vp-k2-3",
+    "chapter": 2,
+    "verb": "sich vorbereiten",
+    "meaningEn": "to prepare for",
+    "preposition": "auf",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "für",
+      "an",
+      "über"
+    ],
+    "sentenceWithBlank": "Ich bereite mich gründlich ___ das morgige Vorstellungsgespräch vor.",
+    "fullSentence": "Ich bereite mich gründlich auf das morgige Vorstellungsgespräch vor.",
+    "translationEn": "I am preparing thoroughly for tomorrow's job interview.",
+    "tipEn": "Separable & reflexive: 'sich vorbereiten auf + Akkusativ'."
+  },
+  {
+    "id": "vp-k2-4",
+    "chapter": 2,
+    "verb": "sich entscheiden",
+    "meaningEn": "to decide on / choose",
+    "preposition": "für",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "auf",
+      "zu",
+      "über"
+    ],
+    "sentenceWithBlank": "Nach zwei Gesprächen habe ich mich ___ die duale Ausbildung entschieden.",
+    "fullSentence": "Nach zwei Gesprächen habe ich mich für die duale Ausbildung entschieden.",
+    "translationEn": "After two interviews I decided on the dual vocational training.",
+    "tipEn": "'sich entscheiden für + Akk.' (in favor of) or 'gegen + Akk.' (against)."
+  },
+  {
+    "id": "vp-k2-5",
+    "chapter": 2,
+    "verb": "warten",
+    "meaningEn": "to wait for",
+    "preposition": "auf",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "für",
+      "an",
+      "nach"
+    ],
+    "sentenceWithBlank": "Seit zwei Wochen warte ich gespannt ___ eine Rückmeldung der Personalabteilung.",
+    "fullSentence": "Seit zwei Wochen warte ich gespannt auf eine Rückmeldung der Personalabteilung.",
+    "translationEn": "For two weeks I have been eagerly waiting for feedback from HR.",
+    "tipEn": "Always 'warten auf + Akkusativ'."
   },
   {
     "id": "vp-k3-1",
@@ -58,11 +176,15 @@
     "meaningEn": "to get used to",
     "preposition": "an",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["auf", "in", "mit"],
+    "distractorPrepositions": [
+      "auf",
+      "in",
+      "mit"
+    ],
     "sentenceWithBlank": "In den ersten Wochen musste ich mich ___ die neuen Arbeitsabläufe gewöhnen.",
     "fullSentence": "In den ersten Wochen musste ich mich an die neuen Arbeitsabläufe gewöhnen.",
     "translationEn": "In the first weeks I had to get used to the new workflows.",
-    "tipEn": "'sich gewöhnen an + Akkusativ' (direction/adaptation → Akkusativ)."
+    "tipEn": "'sich gewöhnen an + Akkusativ'."
   },
   {
     "id": "vp-k3-2",
@@ -71,11 +193,66 @@
     "meaningEn": "to take care of / handle",
     "preposition": "um",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["für", "über", "mit"],
+    "distractorPrepositions": [
+      "für",
+      "über",
+      "mit"
+    ],
     "sentenceWithBlank": "Meine Kollegin kümmert sich heute ___ die Einarbeitung der neuen Praktikantin.",
     "fullSentence": "Meine Kollegin kümmert sich heute um die Einarbeitung der neuen Praktikantin.",
     "translationEn": "My colleague is taking care of onboarding the new intern today.",
-    "tipEn": "'sich kümmern um + Akkusativ' is essential for delegating tasks."
+    "tipEn": "'sich kümmern um + Akkusativ' — essential for team coordination."
+  },
+  {
+    "id": "vp-k3-3",
+    "chapter": 3,
+    "verb": "sich einarbeiten",
+    "meaningEn": "to familiarize oneself with / get up to speed in",
+    "preposition": "in",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "an",
+      "auf",
+      "mit"
+    ],
+    "sentenceWithBlank": "Während der Probezeit arbeite ich mich Schritt für Schritt ___ das neue Buchhaltungsprogramm ein.",
+    "fullSentence": "Während der Probezeit arbeite ich mich Schritt für Schritt in das neue Buchhaltungsprogramm ein.",
+    "translationEn": "During probation I am getting up to speed step by step in the new accounting software.",
+    "tipEn": "'sich einarbeiten in + Akkusativ' (into a new role or tool)."
+  },
+  {
+    "id": "vp-k3-4",
+    "chapter": 3,
+    "verb": "gehören",
+    "meaningEn": "to belong to / be part of",
+    "preposition": "zu",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "in",
+      "an",
+      "bei"
+    ],
+    "sentenceWithBlank": "Die Erstellung monatlicher Statistiken gehört ___ meinen Hauptaufgaben.",
+    "fullSentence": "Die Erstellung monatlicher Statistiken gehört zu meinen Hauptaufgaben.",
+    "translationEn": "Creating monthly statistics is one of my main tasks.",
+    "tipEn": "'gehören zu + Dativ' (to be among/part of)."
+  },
+  {
+    "id": "vp-k3-5",
+    "chapter": 3,
+    "verb": "sich verstehen",
+    "meaningEn": "to get along with",
+    "preposition": "mit",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "bei",
+      "zu",
+      "an"
+    ],
+    "sentenceWithBlank": "Ich verstehe mich hervorragend ___ meinen neuen Kolleginnen und Kollegen im Vertrieb.",
+    "fullSentence": "Ich verstehe mich hervorragend mit meinen neuen Kolleginnen und Kollegen im Vertrieb.",
+    "translationEn": "I get along wonderfully with my new colleagues in sales.",
+    "tipEn": "'sich gut verstehen mit + Dativ'."
   },
   {
     "id": "vp-k4-1",
@@ -84,11 +261,15 @@
     "meaningEn": "to agree on / reach agreement on",
     "preposition": "auf",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["über", "mit", "an"],
+    "distractorPrepositions": [
+      "über",
+      "mit",
+      "an"
+    ],
     "sentenceWithBlank": "Nach kurzer Diskussion einigte sich das Team ___ einen gemeinsamen Zeitplan.",
     "fullSentence": "Nach kurzer Diskussion einigte sich das Team auf einen gemeinsamen Zeitplan.",
     "translationEn": "After a brief discussion, the team agreed on a shared schedule.",
-    "tipEn": "'sich einigen auf + Akkusativ' (the result) and 'mit + Dativ' (the person)."
+    "tipEn": "'sich einigen auf + Akkusativ' (result) + 'mit + Dativ' (person)."
   },
   {
     "id": "vp-k4-2",
@@ -97,11 +278,66 @@
     "meaningEn": "to participate in / attend",
     "preposition": "an",
     "grammaticalCase": "Dativ",
-    "distractorPrepositions": ["in", "auf", "bei"],
+    "distractorPrepositions": [
+      "in",
+      "auf",
+      "bei"
+    ],
     "sentenceWithBlank": "Alle Abteilungsleitungen nehmen ___ der wöchentlichen Besprechung teil.",
     "fullSentence": "Alle Abteilungsleitungen nehmen an der wöchentlichen Besprechung teil.",
     "translationEn": "All department heads participate in the weekly meeting.",
-    "tipEn": "'teilnehmen an + Dativ' — feminine Dativ 'der Besprechung'."
+    "tipEn": "'teilnehmen an + Dativ'."
+  },
+  {
+    "id": "vp-k4-3",
+    "chapter": 4,
+    "verb": "diskutieren",
+    "meaningEn": "to discuss",
+    "preposition": "über",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "von",
+      "an",
+      "auf"
+    ],
+    "sentenceWithBlank": "Im Meeting diskutierten wir sachlich ___ eine gerechtere Aufgabenverteilung.",
+    "fullSentence": "Im Meeting diskutierten wir sachlich über eine gerechtere Aufgabenverteilung.",
+    "translationEn": "In the meeting we objectively discussed a fairer allocation of tasks.",
+    "tipEn": "'diskutieren über + Akkusativ' (topic) and 'mit + Dativ' (person)."
+  },
+  {
+    "id": "vp-k4-4",
+    "chapter": 4,
+    "verb": "sich beteiligen",
+    "meaningEn": "to take part / get involved in",
+    "preposition": "an",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "in",
+      "auf",
+      "für"
+    ],
+    "sentenceWithBlank": "Es ist wichtig, dass sich alle Teammitglieder aktiv ___ der Lösungssuche beteiligen.",
+    "fullSentence": "Es ist wichtig, dass sich alle Teammitglieder aktiv an der Lösungssuche beteiligen.",
+    "translationEn": "It is important that all team members actively take part in finding a solution.",
+    "tipEn": "'sich beteiligen an + Dativ'."
+  },
+  {
+    "id": "vp-k4-5",
+    "chapter": 4,
+    "verb": "übergehen",
+    "meaningEn": "to move on to (next agenda item)",
+    "preposition": "zu",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "auf",
+      "an",
+      "in"
+    ],
+    "sentenceWithBlank": "Wenn es keine weiteren Fragen gibt, gehen wir nun ___ dem nächsten Tagesordnungspunkt über.",
+    "fullSentence": "Wenn es keine weiteren Fragen gibt, gehen wir nun zu dem nächsten Tagesordnungspunkt über.",
+    "translationEn": "If there are no further questions, let's now move on to the next agenda item.",
+    "tipEn": "Separable verb: 'übergehen zu + Dativ' ('zum nächsten Punkt übergehen')."
   },
   {
     "id": "vp-k5-1",
@@ -110,11 +346,15 @@
     "meaningEn": "to be interested in",
     "preposition": "für",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["an", "über", "auf"],
+    "distractorPrepositions": [
+      "an",
+      "über",
+      "auf"
+    ],
     "sentenceWithBlank": "Viele Messebesucher interessieren sich ___ unsere nachhaltigen Verpackungslösungen.",
     "fullSentence": "Viele Messebesucher interessieren sich für unsere nachhaltigen Verpackungslösungen.",
     "translationEn": "Many trade fair visitors are interested in our sustainable packaging solutions.",
-    "tipEn": "Always 'sich interessieren für + Akkusativ' (whereas 'Interesse haben an + Dativ')."
+    "tipEn": "'sich interessieren für + Akkusativ' (vs. 'Interesse haben an + Dativ')."
   },
   {
     "id": "vp-k5-2",
@@ -123,11 +363,66 @@
     "meaningEn": "to be aimed at / targeted at",
     "preposition": "an",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["für", "zu", "auf"],
+    "distractorPrepositions": [
+      "für",
+      "zu",
+      "auf"
+    ],
     "sentenceWithBlank": "Dieses Beratungsangebot richtet sich ___ kleine und mittelständische Betriebe.",
     "fullSentence": "Dieses Beratungsangebot richtet sich an kleine und mittelständische Betriebe.",
     "translationEn": "This consulting offer is aimed at small and medium-sized businesses.",
-    "tipEn": "Great phrase for product pitches and Firmenporträts: 'sich richten an + Akkusativ'."
+    "tipEn": "'sich richten an + Akkusativ' — key phrase for product pitches."
+  },
+  {
+    "id": "vp-k5-3",
+    "chapter": 5,
+    "verb": "bestehen",
+    "meaningEn": "to consist of",
+    "preposition": "aus",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "von",
+      "mit",
+      "in"
+    ],
+    "sentenceWithBlank": "Das modulare Messesystem besteht ___ besonders leichten Aluminiumelementen.",
+    "fullSentence": "Das modulare Messesystem besteht aus besonders leichten Aluminiumelementen.",
+    "translationEn": "The modular trade fair system consists of particularly lightweight aluminum elements.",
+    "tipEn": "'bestehen aus + Dativ' (consist of); 'bestehen auf + Dativ' (insist on)."
+  },
+  {
+    "id": "vp-k5-4",
+    "chapter": 5,
+    "verb": "sich eignen",
+    "meaningEn": "to be suitable for",
+    "preposition": "für",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "zu",
+      "auf",
+      "an"
+    ],
+    "sentenceWithBlank": "Unsere neue Planungssoftware eignet sich besonders ___ wachsende Dienstleistungsbetriebe.",
+    "fullSentence": "Unsere neue Planungssoftware eignet sich besonders für wachsende Dienstleistungsbetriebe.",
+    "translationEn": "Our new planning software is especially suitable for growing service companies.",
+    "tipEn": "'sich eignen für + Akkusativ' — ideal for product presentations!"
+  },
+  {
+    "id": "vp-k5-5",
+    "chapter": 5,
+    "verb": "sich spezialisieren",
+    "meaningEn": "to specialize in",
+    "preposition": "auf",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "in",
+      "für",
+      "an"
+    ],
+    "sentenceWithBlank": "Das Familienunternehmen hat sich seit zwanzig Jahren ___ umweltfreundliche Logistik spezialisiert.",
+    "fullSentence": "Das Familienunternehmen hat sich seit zwanzig Jahren auf umweltfreundliche Logistik spezialisiert.",
+    "translationEn": "The family business has specialized in eco-friendly logistics for twenty years.",
+    "tipEn": "'sich spezialisieren auf + Akkusativ' (never 'in'!)."
   },
   {
     "id": "vp-k6-1",
@@ -136,7 +431,11 @@
     "meaningEn": "to point out / draw attention to",
     "preposition": "auf",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["über", "an", "zu"],
+    "distractorPrepositions": [
+      "über",
+      "an",
+      "zu"
+    ],
     "sentenceWithBlank": "Ich möchte Sie kurz ___ eine technische Störung im Konferenzsystem hinweisen.",
     "fullSentence": "Ich möchte Sie kurz auf eine technische Störung im Konferenzsystem hinweisen.",
     "translationEn": "I would like to briefly point out a technical disruption in the conference system.",
@@ -149,11 +448,66 @@
     "meaningEn": "to rely on",
     "preposition": "auf",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["an", "in", "mit"],
+    "distractorPrepositions": [
+      "an",
+      "in",
+      "mit"
+    ],
     "sentenceWithBlank": "In stressigen Projektphasen kann ich mich immer ___ mein Team verlassen.",
     "fullSentence": "In stressigen Projektphasen kann ich mich immer auf mein Team verlassen.",
-    "translationEn": "During stressful project phases, I can always rely on my team.",
-    "tipEn": "'sich verlassen auf + Akkusativ' — key teamwork verb in Kapitel 6."
+    "translationEn": "During stressful project phases I can always rely on my team.",
+    "tipEn": "'sich verlassen auf + Akkusativ'."
+  },
+  {
+    "id": "vp-k6-3",
+    "chapter": 6,
+    "verb": "telefonieren",
+    "meaningEn": "to speak on the phone with",
+    "preposition": "mit",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "zu",
+      "bei",
+      "an"
+    ],
+    "sentenceWithBlank": "Heute Morgen habe ich bereits zweimal ___ dem technischen Kundendienst telefoniert.",
+    "fullSentence": "Heute Morgen habe ich bereits zweimal mit dem technischen Kundendienst telefoniert.",
+    "translationEn": "This morning I already spoke on the phone twice with technical customer support.",
+    "tipEn": "'telefonieren mit + Dativ'."
+  },
+  {
+    "id": "vp-k6-4",
+    "chapter": 6,
+    "verb": "sich handeln",
+    "meaningEn": "to be about / be a matter of",
+    "preposition": "um",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "über",
+      "von",
+      "für"
+    ],
+    "sentenceWithBlank": "Bei dem Anruf handelt es sich ___ eine dringende Rückfrage zu Ihrer Lieferung.",
+    "fullSentence": "Bei dem Anruf handelt es sich um eine dringende Rückfrage zu Ihrer Lieferung.",
+    "translationEn": "The phone call is about an urgent follow-up question regarding your delivery.",
+    "tipEn": "Impersonal: 'Es handelt sich um + Akkusativ'."
+  },
+  {
+    "id": "vp-k6-5",
+    "chapter": 6,
+    "verb": "rechnen",
+    "meaningEn": "to expect / count on",
+    "preposition": "mit",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "auf",
+      "an",
+      "für"
+    ],
+    "sentenceWithBlank": "Wegen der Wartungsarbeiten müssen wir heute Vormittag ___ kurzen Ausfällen rechnen.",
+    "fullSentence": "Wegen der Wartungsarbeiten müssen wir heute Vormittag mit kurzen Ausfällen rechnen.",
+    "translationEn": "Because of maintenance work we have to expect brief outages this morning.",
+    "tipEn": "'rechnen mit + Dativ'."
   },
   {
     "id": "vp-k7-1",
@@ -162,11 +516,15 @@
     "meaningEn": "to complain about",
     "preposition": "über",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["von", "für", "gegen"],
+    "distractorPrepositions": [
+      "von",
+      "für",
+      "gegen"
+    ],
     "sentenceWithBlank": "Der Kunde hat sich ___ die unvollständige Lieferung beschwert.",
     "fullSentence": "Der Kunde hat sich über die unvollständige Lieferung beschwert.",
     "translationEn": "The customer complained about the incomplete delivery.",
-    "tipEn": "'sich beschweren über + Akkusativ' (the issue) and 'bei + Dativ' (the person/company)."
+    "tipEn": "'sich beschweren über + Akkusativ' (issue) and 'bei + Dativ' (company/person)."
   },
   {
     "id": "vp-k7-2",
@@ -175,11 +533,66 @@
     "meaningEn": "to apologize for",
     "preposition": "für",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["über", "um", "wegen"],
+    "distractorPrepositions": [
+      "über",
+      "um",
+      "wegen"
+    ],
     "sentenceWithBlank": "Wir entschuldigen uns vielmals ___ die entstandene Lieferverzögerung.",
     "fullSentence": "Wir entschuldigen uns vielmals für die entstandene Lieferverzögerung.",
     "translationEn": "We sincerely apologize for the delivery delay that occurred.",
     "tipEn": "'sich entschuldigen für + Akkusativ' (reason) and 'bei + Dativ' (person)."
+  },
+  {
+    "id": "vp-k7-3",
+    "chapter": 7,
+    "verb": "sich beziehen",
+    "meaningEn": "to refer to",
+    "preposition": "auf",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "an",
+      "über",
+      "zu"
+    ],
+    "sentenceWithBlank": "Ich beziehe mich ___ Ihre E-Mail vom 18. April bezüglich unseres Kostenvoranschlags.",
+    "fullSentence": "Ich beziehe mich auf Ihre E-Mail vom 18. April bezüglich unseres Kostenvoranschlags.",
+    "translationEn": "I refer to your email of April 18th regarding our cost estimate.",
+    "tipEn": "Formal email standard: 'sich beziehen auf + Akkusativ'."
+  },
+  {
+    "id": "vp-k7-4",
+    "chapter": 7,
+    "verb": "reagieren",
+    "meaningEn": "to react / respond to",
+    "preposition": "auf",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "an",
+      "zu",
+      "über"
+    ],
+    "sentenceWithBlank": "Ein professioneller Kundenservice reagiert freundlich und lösungsorientiert ___ jede Reklamation.",
+    "fullSentence": "Ein professioneller Kundenservice reagiert freundlich und lösungsorientiert auf jede Reklamation.",
+    "translationEn": "Professional customer service responds politely and solution-oriented to every complaint.",
+    "tipEn": "'reagieren auf + Akkusativ'."
+  },
+  {
+    "id": "vp-k7-5",
+    "chapter": 7,
+    "verb": "bestehen",
+    "meaningEn": "to insist on",
+    "preposition": "auf",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "an",
+      "über",
+      "für"
+    ],
+    "sentenceWithBlank": "Der Geschäftskunde besteht ___ einer kostenlosen Express-Ersatzlieferung bis Freitag.",
+    "fullSentence": "Der Geschäftskunde besteht auf einer kostenlosen Express-Ersatzlieferung bis Freitag.",
+    "translationEn": "The business client insists on a free express replacement delivery by Friday.",
+    "tipEn": "'bestehen auf + Dativ' (insist on) — notice feminine Dativ 'einer Lieferung'!"
   },
   {
     "id": "vp-k8-1",
@@ -188,24 +601,83 @@
     "meaningEn": "to pay attention to / observe",
     "preposition": "auf",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["an", "über", "zu"],
+    "distractorPrepositions": [
+      "an",
+      "über",
+      "zu"
+    ],
     "sentenceWithBlank": "Bitte achten Sie bei der Bedienung der Maschine streng ___ die Sicherheitsvorschriften.",
     "fullSentence": "Bitte achten Sie bei der Bedienung der Maschine streng auf die Sicherheitsvorschriften.",
     "translationEn": "When operating the machine, please strictly observe the safety regulations.",
-    "tipEn": "'achten auf + Akkusativ' — essential for manuals and safety briefings (Kapitel 8)."
+    "tipEn": "'achten auf + Akkusativ'."
   },
   {
     "id": "vp-k8-2",
     "chapter": 8,
     "verb": "sich wenden",
-    "meaningEn": "to turn to / contact (a department or person)",
+    "meaningEn": "to turn to / contact",
     "preposition": "an",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["zu", "bei", "auf"],
+    "distractorPrepositions": [
+      "zu",
+      "bei",
+      "auf"
+    ],
     "sentenceWithBlank": "Bei Fragen zum Arbeitsrecht können Sie sich jederzeit ___ den Betriebsrat wenden.",
     "fullSentence": "Bei Fragen zum Arbeitsrecht können Sie sich jederzeit an den Betriebsrat wenden.",
-    "translationEn": "For questions about labor law, you can contact the works council at any time.",
-    "tipEn": "Always 'sich wenden an + Akkusativ' ('an den Betriebsrat', 'an die Personalabteilung')."
+    "translationEn": "For questions about labor law you can contact the works council at any time.",
+    "tipEn": "Always 'sich wenden an + Akkusativ'."
+  },
+  {
+    "id": "vp-k8-3",
+    "chapter": 8,
+    "verb": "einspringen",
+    "meaningEn": "to step in / cover a shift for",
+    "preposition": "für",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "an",
+      "mit",
+      "bei"
+    ],
+    "sentenceWithBlank": "Kannst du am Samstag kurzfristig ___ unseren erkrankten Kollegen einspringen?",
+    "fullSentence": "Kannst du am Samstag kurzfristig für unseren erkrankten Kollegen einspringen?",
+    "translationEn": "Can you step in at short notice on Saturday for our sick colleague?",
+    "tipEn": "'einspringen für + Akkusativ' (Perfekt with 'sein')."
+  },
+  {
+    "id": "vp-k8-4",
+    "chapter": 8,
+    "verb": "dienen",
+    "meaningEn": "to serve as / be used for",
+    "preposition": "zu",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "für",
+      "an",
+      "auf"
+    ],
+    "sentenceWithBlank": "Dieser rote Notausschalter dient ___ dem sofortigen Stoppen des Förderbands.",
+    "fullSentence": "Dieser rote Notausschalter dient zu dem sofortigen Stoppen des Förderbands.",
+    "translationEn": "This red emergency switch serves to immediately stop the conveyor belt.",
+    "tipEn": "'dienen zu + Dativ' (often contracted: 'zum sofortigen Stoppen')."
+  },
+  {
+    "id": "vp-k8-5",
+    "chapter": 8,
+    "verb": "schützen",
+    "meaningEn": "to protect from / against",
+    "preposition": "vor",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "gegen",
+      "von",
+      "für"
+    ],
+    "sentenceWithBlank": "Die vorgeschriebene Schutzbrille schützt die Augen zuverlässig ___ feinen Metallspänen.",
+    "fullSentence": "Die vorgeschriebene Schutzbrille schützt die Augen zuverlässig vor feinen Metallspänen.",
+    "translationEn": "The mandatory safety goggles reliably protect the eyes from fine metal shavings.",
+    "tipEn": "'schützen vor + Dativ'."
   },
   {
     "id": "vp-k9-1",
@@ -214,24 +686,83 @@
     "meaningEn": "to deal with / handle",
     "preposition": "mit",
     "grammaticalCase": "Dativ",
-    "distractorPrepositions": ["über", "auf", "von"],
+    "distractorPrepositions": [
+      "über",
+      "auf",
+      "von"
+    ],
     "sentenceWithBlank": "Es ist wichtig, im Mitarbeitergespräch konstruktiv ___ Kritik umzugehen.",
     "fullSentence": "Es ist wichtig, im Mitarbeitergespräch konstruktiv mit Kritik umzugehen.",
     "translationEn": "It is important to deal constructively with criticism in an appraisal meeting.",
-    "tipEn": "'umgehen mit + Dativ' — exact Kapitel 9 communication goal ('konstruktiv mit Kritik umgehen')."
+    "tipEn": "'umgehen mit + Dativ'."
   },
   {
     "id": "vp-k9-2",
     "chapter": 9,
     "verb": "sich bedanken",
-    "meaningEn": "to thank (someone) for",
+    "meaningEn": "to thank for",
     "preposition": "für",
     "grammaticalCase": "Akkusativ",
-    "distractorPrepositions": ["über", "um", "an"],
+    "distractorPrepositions": [
+      "über",
+      "um",
+      "an"
+    ],
     "sentenceWithBlank": "Ich bedanke mich herzlich ___ die vertrauensvolle Zusammenarbeit in den letzten Jahren.",
     "fullSentence": "Ich bedanke mich herzlich für die vertrauensvolle Zusammenarbeit in den letzten Jahren.",
     "translationEn": "I warmly thank you for the trusting cooperation over the past years.",
-    "tipEn": "'sich bedanken für + Akkusativ' (thing) + 'bei + Dativ' (person)."
+    "tipEn": "'sich bedanken für + Akkusativ' + 'bei + Dativ'."
+  },
+  {
+    "id": "vp-k9-3",
+    "chapter": 9,
+    "verb": "sich aufregen",
+    "meaningEn": "to get upset about",
+    "preposition": "über",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "auf",
+      "von",
+      "an"
+    ],
+    "sentenceWithBlank": "Versuchen Sie, sich nicht ___ kleine Missverständnisse im Büroalltag aufzuregen.",
+    "fullSentence": "Versuchen Sie, sich nicht über kleine Missverständnisse im Büroalltag aufzuregen.",
+    "translationEn": "Try not to get upset about small misunderstandings in everyday office life.",
+    "tipEn": "'sich aufregen über + Akkusativ'."
+  },
+  {
+    "id": "vp-k9-4",
+    "chapter": 9,
+    "verb": "leiden",
+    "meaningEn": "to suffer from",
+    "preposition": "unter",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "an",
+      "von",
+      "über"
+    ],
+    "sentenceWithBlank": "Viele Büroangestellte leiden langfristig ___ Rückenschmerzen durch falsches Sitzen.",
+    "fullSentence": "Viele Büroangestellte leiden langfristig unter Rückenschmerzen durch falsches Sitzen.",
+    "translationEn": "Many office workers suffer long-term from back pain caused by poor sitting posture.",
+    "tipEn": "'leiden unter + Dativ' (stress/conditions) or 'leiden an + Dativ' (specific medical diagnosis)."
+  },
+  {
+    "id": "vp-k9-5",
+    "chapter": 9,
+    "verb": "verzichten",
+    "meaningEn": "to do without / forgo",
+    "preposition": "auf",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "an",
+      "von",
+      "für"
+    ],
+    "sentenceWithBlank": "In formellen Geschäftsmails sollte man besser ___ Ironie verzichten.",
+    "fullSentence": "In formellen Geschäftsmails sollte man besser auf Ironie verzichten.",
+    "translationEn": "In formal business emails one should better do without irony.",
+    "tipEn": "'verzichten auf + Akkusativ'."
   },
   {
     "id": "vp-k10-1",
@@ -240,11 +771,15 @@
     "meaningEn": "to depend on",
     "preposition": "von",
     "grammaticalCase": "Dativ",
-    "distractorPrepositions": ["auf", "an", "über"],
+    "distractorPrepositions": [
+      "auf",
+      "an",
+      "über"
+    ],
     "sentenceWithBlank": "Die Höhe der Förderung hängt ___ Ihrem aktuellen Einkommen ab.",
     "fullSentence": "Die Höhe der Förderung hängt von Ihrem aktuellen Einkommen ab.",
     "translationEn": "The amount of the grant depends on your current income.",
-    "tipEn": "Separable verb: 'abhängen von + Dativ' (notice 'von' ALWAYS takes Dativ)."
+    "tipEn": "Separable: 'abhängen von + Dativ'."
   },
   {
     "id": "vp-k10-2",
@@ -253,10 +788,65 @@
     "meaningEn": "to contribute to",
     "preposition": "zu",
     "grammaticalCase": "Dativ",
-    "distractorPrepositions": ["für", "auf", "in"],
+    "distractorPrepositions": [
+      "für",
+      "auf",
+      "in"
+    ],
     "sentenceWithBlank": "Regelmäßige Fortbildungen tragen entscheidend ___ dem beruflichen Erfolg bei.",
     "fullSentence": "Regelmäßige Fortbildungen tragen entscheidend zu dem beruflichen Erfolg bei.",
     "translationEn": "Regular further training contributes decisively to professional success.",
-    "tipEn": "'beitragen zu + Dativ' (often contracted to 'zum Erfolg beitragen')."
+    "tipEn": "Separable: 'beitragen zu + Dativ' ('zum Erfolg beitragen')."
+  },
+  {
+    "id": "vp-k10-3",
+    "chapter": 10,
+    "verb": "protestieren",
+    "meaningEn": "to protest against / object to",
+    "preposition": "gegen",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": [
+      "über",
+      "auf",
+      "vor"
+    ],
+    "sentenceWithBlank": "Mit einem formellen Widerspruch können Bürger rechtlich ___ einen fehlerhaften Bescheid protestieren.",
+    "fullSentence": "Mit einem formellen Widerspruch können Bürger rechtlich gegen einen fehlerhaften Bescheid protestieren.",
+    "translationEn": "With a formal appeal, citizens can legally protest against an incorrect official notice.",
+    "tipEn": "'protestieren gegen + Akkusativ'."
+  },
+  {
+    "id": "vp-k10-4",
+    "chapter": 10,
+    "verb": "streben",
+    "meaningEn": "to strive for / aim for",
+    "preposition": "nach",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "für",
+      "auf",
+      "zu"
+    ],
+    "sentenceWithBlank": "Viele Berufstätige streben heute ___ mehr Flexibilität und Eigenverantwortung.",
+    "fullSentence": "Viele Berufstätige streben heute nach mehr Flexibilität und Eigenverantwortung.",
+    "translationEn": "Many working professionals today strive for greater flexibility and personal responsibility.",
+    "tipEn": "'streben nach + Dativ'."
+  },
+  {
+    "id": "vp-k10-5",
+    "chapter": 10,
+    "verb": "sich weiterbilden",
+    "meaningEn": "to upskill / pursue training in",
+    "preposition": "in",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": [
+      "auf",
+      "an",
+      "über"
+    ],
+    "sentenceWithBlank": "Nächstes Jahr möchte ich mich gezielt ___ dem Bereich Datenanalyse weiterbilden.",
+    "fullSentence": "Nächstes Jahr möchte ich mich gezielt in dem Bereich Datenanalyse weiterbilden.",
+    "translationEn": "Next year I would like to specifically upskill in the field of data analysis.",
+    "tipEn": "'sich weiterbilden in + Dativ' ('im Bereich ...')."
   }
 ]

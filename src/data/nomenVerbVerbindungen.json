@@ -5,24 +5,28 @@
     "phrase": "einen Antrag stellen",
     "nounPart": "einen Antrag",
     "verbPart": "stellen",
-    "distractorVerbs": ["machen", "treffen", "führen"],
+    "distractorVerbs": [
+      "machen",
+      "treffen",
+      "führen"
+    ],
     "simpleEquivalent": "beantragen",
     "meaningEn": "to submit an application / make a formal request",
     "examples": [
       {
-        "de": "Ich möchte bei der Agentur für Arbeit einen Antrag auf einen Sprachkurs stellen.",
-        "en": "I would like to submit an application for a language course at the employment agency."
+        "de": "Ich möchte bei der Agentur für Arbeit einen Antrag auf einen Berufssprachkurs stellen.",
+        "en": "I would like to submit an application for a vocational language course at the employment agency."
       },
       {
         "de": "Für die Anerkennung ihres Abschlusses hat sie bereits im März einen Antrag gestellt.",
         "en": "She already submitted an application in March for the recognition of her degree."
       },
       {
-        "de": "Bitte stellen Sie den Urlaubsantrag mindestens vier Wochen im Voraus.",
+        "de": "Bitte stellen Sie Ihren Urlaubsantrag mindestens vier Wochen im Voraus.",
         "en": "Please submit your vacation request at least four weeks in advance."
       }
     ],
-    "tipEn": "Always 'einen Antrag stellen (auf + Akkusativ)' — never 'machen'. You can also say 'einen Antrag einreichen'."
+    "tipEn": "Always 'einen Antrag stellen (auf + Akkusativ)' — never 'machen'."
   },
   {
     "id": "nvv-k1-2",
@@ -30,7 +34,11 @@
     "phrase": "Auskunft geben",
     "nounPart": "Auskunft",
     "verbPart": "geben",
-    "distractorVerbs": ["stellen", "nehmen", "führen"],
+    "distractorVerbs": [
+      "stellen",
+      "nehmen",
+      "führen"
+    ],
     "simpleEquivalent": "informieren",
     "meaningEn": "to provide information",
     "examples": [
@@ -47,7 +55,181 @@
         "en": "For data protection reasons, HR may not give out information about other applicants."
       }
     ],
-    "tipEn": "Formal alternative to 'sagen / informieren': 'jemandem Auskunft geben über + Akkusativ'."
+    "tipEn": "Formal upgrade to 'informieren': 'jemandem Auskunft geben über + Akkusativ'."
+  },
+  {
+    "id": "nvv-k1-3",
+    "chapter": 1,
+    "phrase": "Auskunft einholen",
+    "nounPart": "Auskunft",
+    "verbPart": "einholen",
+    "distractorVerbs": [
+      "geben",
+      "machen",
+      "treffen"
+    ],
+    "simpleEquivalent": "sich erkundigen",
+    "meaningEn": "to obtain / gather information",
+    "examples": [
+      {
+        "de": "Vor dem Umzug sollte man gründlich Auskunft über die Verkehrsanbindung einholen.",
+        "en": "Before relocating, one should thoroughly gather information about transport connections."
+      },
+      {
+        "de": "Sie hat bei der Industrie- und Handelskammer Auskunft über das Anerkennungsverfahren eingeholt.",
+        "en": "She obtained information from the Chamber of Commerce about the recognition procedure."
+      },
+      {
+        "de": "Bitte holen Sie zuerst eine verbindliche Auskunft beim zuständigen Amt ein.",
+        "en": "Please first obtain binding information from the responsible authority."
+      }
+    ],
+    "tipEn": "Contrast: 'Auskunft geben' (give info) vs. 'Auskunft einholen' (obtain info)."
+  },
+  {
+    "id": "nvv-k1-4",
+    "chapter": 1,
+    "phrase": "einen Beruf ausüben",
+    "nounPart": "einen Beruf",
+    "verbPart": "ausüben",
+    "distractorVerbs": [
+      "machen",
+      "führen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "in einem Beruf arbeiten",
+    "meaningEn": "to practice / work in a profession",
+    "examples": [
+      {
+        "de": "In meinem Heimatland habe ich fünf Jahre lang den Beruf der Apothekerin ausgeübt.",
+        "en": "In my home country I practiced the profession of pharmacist for five years."
+      },
+      {
+        "de": "Um diesen reglementierten Beruf in Deutschland auszuüben, braucht man eine offizielle Zulassung.",
+        "en": "To practice this regulated profession in Germany, you need an official license."
+      },
+      {
+        "de": "Welchen Beruf möchten Sie nach dem Abschluss des Kurses am liebsten ausüben?",
+        "en": "Which profession would you most like to practice after completing the course?"
+      }
+    ],
+    "tipEn": "Separable verb ('aus|üben'): 'einen Beruf / eine Tätigkeit ausüben'."
+  },
+  {
+    "id": "nvv-k1-5",
+    "chapter": 1,
+    "phrase": "eine Rolle spielen",
+    "nounPart": "eine Rolle",
+    "verbPart": "spielen",
+    "distractorVerbs": [
+      "machen",
+      "nehmen",
+      "führen"
+    ],
+    "simpleEquivalent": "wichtig sein",
+    "meaningEn": "to play a role / matter",
+    "examples": [
+      {
+        "de": "Bei der Entscheidung zwischen Pendeln und Umziehen spielen die Mietkosten eine große Rolle.",
+        "en": "When deciding between commuting and moving, rent costs play a major role."
+      },
+      {
+        "de": "Gute Deutschkenntnisse spielen im täglichen Kundenkontakt eine entscheidende Rolle.",
+        "en": "Good German skills play a decisive role in daily customer contact."
+      },
+      {
+        "de": "Für die Teamleitung spielte nicht nur das Zeugnis, sondern auch die Motivation eine Rolle.",
+        "en": "For the team lead, not only the certificate but also motivation played a role."
+      }
+    ],
+    "tipEn": "With negation: 'Das spielt keine Rolle' = 'That doesn't matter'."
+  },
+  {
+    "id": "nvv-k1-6",
+    "chapter": 1,
+    "phrase": "in Betracht ziehen",
+    "nounPart": "in Betracht",
+    "verbPart": "ziehen",
+    "distractorVerbs": [
+      "nehmen",
+      "bringen",
+      "stellen"
+    ],
+    "simpleEquivalent": "überlegen / erwägen",
+    "meaningEn": "to take into consideration / consider",
+    "examples": [
+      {
+        "de": "Nach der Beratung ziehe ich ernsthaft eine Umschulung im IT-Bereich in Betracht.",
+        "en": "After the consultation I am seriously considering retraining in the IT field."
+      },
+      {
+        "de": "Haben Sie schon in Betracht gezogen, zunächst in Teilzeit anzufangen?",
+        "en": "Have you already considered starting part-time at first?"
+      },
+      {
+        "de": "Bei der Jobsuche sollten wir auch umliegende Städte als Arbeitsort in Betracht ziehen.",
+        "en": "During the job search we should also consider surrounding cities as a workplace."
+      }
+    ],
+    "tipEn": "Formal synonym: 'in Erwägung ziehen' (to consider)."
+  },
+  {
+    "id": "nvv-k1-7",
+    "chapter": 1,
+    "phrase": "einen Überblick verschaffen",
+    "nounPart": "sich einen Überblick",
+    "verbPart": "verschaffen",
+    "distractorVerbs": [
+      "machen",
+      "geben",
+      "nehmen"
+    ],
+    "simpleEquivalent": "sich informieren / orientieren",
+    "meaningEn": "to get an overview (of)",
+    "examples": [
+      {
+        "de": "Auf der Webseite der Agentur für Arbeit kann man sich schnell einen Überblick über freie Stellen verschaffen.",
+        "en": "On the employment agency website you can quickly get an overview of open positions."
+      },
+      {
+        "de": "Zuerst verschaffte er sich einen genauen Überblick über die geforderten Nachweise.",
+        "en": "First he got an exact overview of the required documentation."
+      },
+      {
+        "de": "Dieses Merkblatt verschafft Ihnen einen klaren Überblick über die wichtigsten Fristen.",
+        "en": "This information sheet gives you a clear overview of the most important deadlines."
+      }
+    ],
+    "tipEn": "Used with 'über + Akkusativ': 'sich (Dat.) einen Überblick über etwas (Akk.) verschaffen'."
+  },
+  {
+    "id": "nvv-k1-8",
+    "chapter": 1,
+    "phrase": "Kenntnis nehmen",
+    "nounPart": "zur Kenntnis",
+    "verbPart": "nehmen",
+    "distractorVerbs": [
+      "geben",
+      "bringen",
+      "stellen"
+    ],
+    "simpleEquivalent": "bemerken / registrieren",
+    "meaningEn": "to take note of / acknowledge",
+    "examples": [
+      {
+        "de": "Ich habe den Behördenbrief aufmerksam gelesen und alle Hinweise zur Kenntnis genommen.",
+        "en": "I read the official letter carefully and took note of all instructions."
+      },
+      {
+        "de": "Bitte nehmen Sie zur Kenntnis, dass die Sprechzeiten ab nächstem Monat geändert werden.",
+        "en": "Please take note that office hours will change starting next month."
+      },
+      {
+        "de": "Die Sachbearbeiterin nahm meine neuen Unterlagen dankend zur Kenntnis.",
+        "en": "The case worker gratefully acknowledged my new documents."
+      }
+    ],
+    "tipEn": "Standard official phrase: 'etwas (Akk.) zur Kenntnis nehmen'."
   },
   {
     "id": "nvv-k2-1",
@@ -55,13 +237,17 @@
     "phrase": "in Frage kommen",
     "nounPart": "in Frage",
     "verbPart": "kommen",
-    "distractorVerbs": ["gehen", "stehen", "bleiben"],
+    "distractorVerbs": [
+      "gehen",
+      "stehen",
+      "bleiben"
+    ],
     "simpleEquivalent": "geeignet / möglich sein",
     "meaningEn": "to be considered / to be a viable option",
     "examples": [
       {
-        "de": "Für die Stelle als Teamleitung kommen nur Bewerber mit mehrjähriger Führungserfahrung in Frage.",
-        "en": "Only applicants with several years of leadership experience are considered for the team lead role."
+        "de": "Für die Stelle als Teamleitung kommen nur Bewerber mit Führungserfahrung in Frage.",
+        "en": "Only applicants with leadership experience are considered for the team lead role."
       },
       {
         "de": "Ein Umzug in ein anderes Bundesland kommt für mich aus familiären Gründen nicht in Frage.",
@@ -72,7 +258,7 @@
         "en": "Which alternative dates next week are possible for the job interview?"
       }
     ],
-    "tipEn": "With 'nicht': 'Das kommt nicht in Frage!' = 'That is completely out of the question!'"
+    "tipEn": "With 'nicht': 'Das kommt nicht in Frage!' = 'That is out of the question!'"
   },
   {
     "id": "nvv-k2-2",
@@ -80,7 +266,11 @@
     "phrase": "eine Stelle antreten",
     "nounPart": "eine Stelle",
     "verbPart": "antreten",
-    "distractorVerbs": ["machen", "führen", "erteilen"],
+    "distractorVerbs": [
+      "machen",
+      "führen",
+      "erteilen"
+    ],
     "simpleEquivalent": "eine neue Arbeit beginnen",
     "meaningEn": "to start / take up a new position",
     "examples": [
@@ -97,7 +287,181 @@
         "en": "After finishing his apprenticeship, he immediately started a permanent position."
       }
     ],
-    "tipEn": "Separable verb ('antreten' → 'trat an' → 'hat angetreten'). Classic interview question!"
+    "tipEn": "Separable verb ('antreten' → 'trat an' → 'hat angetreten')."
+  },
+  {
+    "id": "nvv-k2-3",
+    "chapter": 2,
+    "phrase": "einen Termin vereinbaren",
+    "nounPart": "einen Termin",
+    "verbPart": "vereinbaren",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "treffen"
+    ],
+    "simpleEquivalent": "verabreden / abmachen",
+    "meaningEn": "to schedule / arrange an appointment",
+    "examples": [
+      {
+        "de": "Ich rufe an, um einen Termin für ein persönliches Vorstellungsgespräch zu vereinbaren.",
+        "en": "I am calling to schedule an appointment for an in-person job interview."
+      },
+      {
+        "de": "Wir haben telefonisch einen verbindlichen Termin für Dienstag um 10 Uhr vereinbart.",
+        "en": "We arranged a binding appointment by phone for Tuesday at 10 AM."
+      },
+      {
+        "de": "Wäre es möglich, zeitnah einen neuen Termin mit der Personalabteilung zu vereinbaren?",
+        "en": "Would it be possible to arrange a new appointment with HR soon?"
+      }
+    ],
+    "tipEn": "Also pair 'Termin' with: 'verschieben' (reschedule), 'absagen' (cancel), 'einhalten' (keep)."
+  },
+  {
+    "id": "nvv-k2-4",
+    "chapter": 2,
+    "phrase": "einen Eindruck machen",
+    "nounPart": "einen Eindruck",
+    "verbPart": "machen",
+    "distractorVerbs": [
+      "stellen",
+      "treffen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "wirken",
+    "meaningEn": "to make an impression (on)",
+    "examples": [
+      {
+        "de": "Ein gepflegter, fehlerfreier Lebenslauf macht sofort einen professionellen Eindruck.",
+        "en": "A neat, error-free CV immediately makes a professional impression."
+      },
+      {
+        "de": "Im Vorstellungsgespräch machte die Bewerberin einen sehr kompetenten Eindruck auf die Jury.",
+        "en": "In the interview, the applicant made a very competent impression on the panel."
+      },
+      {
+        "de": "Pünktlichkeit hilft dabei, gleich am ersten Tag einen guten Eindruck zu machen.",
+        "en": "Punctuality helps make a good impression right on the first day."
+      }
+    ],
+    "tipEn": "Use 'auf + Akkusativ': 'einen guten Eindruck auf jemanden machen'."
+  },
+  {
+    "id": "nvv-k2-5",
+    "chapter": 2,
+    "phrase": "Erfahrungen sammeln",
+    "nounPart": "Erfahrungen",
+    "verbPart": "sammeln",
+    "distractorVerbs": [
+      "machen",
+      "nehmen",
+      "führen"
+    ],
+    "simpleEquivalent": "Praxis gewinnen",
+    "meaningEn": "to gain experience",
+    "examples": [
+      {
+        "de": "Während meines Praktikums konnte ich wertvolle Erfahrungen im Projektmanagement sammeln.",
+        "en": "During my internship I was able to gain valuable experience in project management."
+      },
+      {
+        "de": "In der dualen Ausbildung sammeln Jugendliche von Anfang an praktische Erfahrungen im Betrieb.",
+        "en": "In dual vocational training, young people gain practical experience in a company from the start."
+      },
+      {
+        "de": "Ich möchte in einem internationalen Team weitere berufliche Erfahrungen sammeln.",
+        "en": "I would like to gain further professional experience in an international team."
+      }
+    ],
+    "tipEn": "Stronger and more idiomatic in cover letters than 'Erfahrungen haben'."
+  },
+  {
+    "id": "nvv-k2-6",
+    "chapter": 2,
+    "phrase": "unter Beweis stellen",
+    "nounPart": "unter Beweis",
+    "verbPart": "stellen",
+    "distractorVerbs": [
+      "bringen",
+      "nehmen",
+      "geben"
+    ],
+    "simpleEquivalent": "beweisen / zeigen",
+    "meaningEn": "to prove / demonstrate (one's skills)",
+    "examples": [
+      {
+        "de": "Im Probearbeiten konnte ich meine technischen Fähigkeiten direkt unter Beweis stellen.",
+        "en": "During the trial workday I was able to directly demonstrate my technical skills."
+      },
+      {
+        "de": "Sie hat ihr Organisationstalent bereits bei mehreren Großveranstaltungen unter Beweis gestellt.",
+        "en": "She has already proven her organizational talent at several major events."
+      },
+      {
+        "de": "Gerne stelle ich meine Zuverlässigkeit in einem persönlichen Gespräch unter Beweis.",
+        "en": "I would gladly demonstrate my reliability in an in-person interview."
+      }
+    ],
+    "tipEn": "High-impact B2/C1 cover letter phrase: 'sein Können / seine Fähigkeiten unter Beweis stellen'."
+  },
+  {
+    "id": "nvv-k2-7",
+    "chapter": 2,
+    "phrase": "Interesse wecken",
+    "nounPart": "Interesse",
+    "verbPart": "wecken",
+    "distractorVerbs": [
+      "machen",
+      "geben",
+      "stellen"
+    ],
+    "simpleEquivalent": "interessant sein für",
+    "meaningEn": "to spark / arouse interest",
+    "examples": [
+      {
+        "de": "Ihre Stellenanzeige für die Position im Einkauf hat sofort mein großes Interesse geweckt.",
+        "en": "Your job ad for the purchasing position immediately sparked my strong interest."
+      },
+      {
+        "de": "Ein überzeugendes Anschreiben weckt das Interesse der Personalverantwortlichen.",
+        "en": "A compelling cover letter sparks the interest of hiring managers."
+      },
+      {
+        "de": "Das vielseitige Aufgabengebiet Ihres Unternehmens hat mein besonderes Interesse geweckt.",
+        "en": "Your company's diverse range of tasks aroused my particular interest."
+      }
+    ],
+    "tipEn": "Classic cover letter opening sentence in Germany!"
+  },
+  {
+    "id": "nvv-k2-8",
+    "chapter": 2,
+    "phrase": "einen Vertrag abschließen",
+    "nounPart": "einen Vertrag",
+    "verbPart": "abschließen",
+    "distractorVerbs": [
+      "machen",
+      "führen",
+      "stellen"
+    ],
+    "simpleEquivalent": "vertraglich vereinbaren",
+    "meaningEn": "to conclude / sign a contract",
+    "examples": [
+      {
+        "de": "Nach zwei erfolgreichen Gesprächen haben wir gestern einen unbefristeten Arbeitsvertrag abgeschlossen.",
+        "en": "After two successful interviews we signed a permanent employment contract yesterday."
+      },
+      {
+        "de": "Bevor Sie den Vertrag abschließen, sollten Sie alle Klauseln zur Arbeitszeit genau lesen.",
+        "en": "Before you sign the contract, you should read all working-hours clauses carefully."
+      },
+      {
+        "de": "Der Ausbildungsbetrieb schließt mit jedem Azubi einen schriftlichen Ausbildungsvertrag ab.",
+        "en": "The training company signs a written apprenticeship contract with every trainee."
+      }
+    ],
+    "tipEn": "Separable verb ('ab|schließen' → 'schloss ab' → 'hat abgeschlossen')."
   },
   {
     "id": "nvv-k3-1",
@@ -105,7 +469,11 @@
     "phrase": "zur Verfügung stehen",
     "nounPart": "zur Verfügung",
     "verbPart": "stehen",
-    "distractorVerbs": ["stellen", "kommen", "nehmen"],
+    "distractorVerbs": [
+      "stellen",
+      "kommen",
+      "nehmen"
+    ],
     "simpleEquivalent": "bereit / erreichbar sein",
     "meaningEn": "to be available / at someone's disposal",
     "examples": [
@@ -122,15 +490,48 @@
         "en": "From Monday onwards, your personal company laptop will be available to you."
       }
     ],
-    "tipEn": "Contrast: 'zur Verfügung stehen' (to BE available) vs. 'zur Verfügung stellen' (to PROVIDE/make available)."
+    "tipEn": "'zur Verfügung stehen' = to BE available (state)."
   },
   {
     "id": "nvv-k3-2",
     "chapter": 3,
+    "phrase": "zur Verfügung stellen",
+    "nounPart": "zur Verfügung",
+    "verbPart": "stellen",
+    "distractorVerbs": [
+      "stehen",
+      "geben",
+      "nehmen"
+    ],
+    "simpleEquivalent": "bereitstellen",
+    "meaningEn": "to make available / provide",
+    "examples": [
+      {
+        "de": "Die Firma stellt allen neuen Mitarbeitenden am ersten Tag ein Diensthandy zur Verfügung.",
+        "en": "The company provides all new employees with a work phone on their first day."
+      },
+      {
+        "de": "Könnten Sie mir bitte die aktuellen Zugangsdaten bis morgen Mittag zur Verfügung stellen?",
+        "en": "Could you please provide me with the current login credentials by tomorrow noon?"
+      },
+      {
+        "de": "Für die Einarbeitung wurde ein ausführliches Handbuch im Intranet zur Verfügung gestellt.",
+        "en": "A detailed manual was made available on the intranet for onboarding."
+      }
+    ],
+    "tipEn": "Contrast: 'zur Verfügung stellen' = to PROVIDE something to someone (Dativ + Akkusativ)."
+  },
+  {
+    "id": "nvv-k3-3",
+    "chapter": 3,
     "phrase": "einen Auftrag erteilen",
     "nounPart": "einen Auftrag",
     "verbPart": "erteilen",
-    "distractorVerbs": ["treffen", "nehmen", "führen"],
+    "distractorVerbs": [
+      "treffen",
+      "nehmen",
+      "führen"
+    ],
     "simpleEquivalent": "beauftragen",
     "meaningEn": "to place an order / assign a work order",
     "examples": [
@@ -147,7 +548,123 @@
         "en": "Without written approval, we are not allowed to place an external order."
       }
     ],
-    "tipEn": "Formal verb 'erteilen' is also used in 'Auskunft erteilen' and 'eine Genehmigung erteilen'."
+    "tipEn": "Formal verb 'erteilen' also pairs with 'eine Genehmigung erteilen' and 'eine Vollmacht erteilen'."
+  },
+  {
+    "id": "nvv-k3-4",
+    "chapter": 3,
+    "phrase": "ein Gespräch führen",
+    "nounPart": "ein Gespräch",
+    "verbPart": "führen",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "treffen"
+    ],
+    "simpleEquivalent": "sprechen / sich unterhalten",
+    "meaningEn": "to hold / conduct a conversation",
+    "examples": [
+      {
+        "de": "In der ersten Woche führte der Abteilungsleiter mit mir ein kurzes Kennenlerngespräch.",
+        "en": "In the first week the department head held a brief get-to-know-you conversation with me."
+      },
+      {
+        "de": "Vor Ende der Probezeit führen Vorgesetzte ein Feedbackgespräch mit den neuen Kollegen.",
+        "en": "Before the end of probation, supervisors hold a feedback conversation with new colleagues."
+      },
+      {
+        "de": "Beim Small Talk in der Kaffeeküche lassen sich schnell angenehme Gespräche führen.",
+        "en": "During small talk in the coffee kitchen, pleasant conversations are easy to hold."
+      }
+    ],
+    "tipEn": "Always 'ein Gespräch / ein Telefonat führen' — never 'machen'."
+  },
+  {
+    "id": "nvv-k3-5",
+    "chapter": 3,
+    "phrase": "Wert legen",
+    "nounPart": "Wert",
+    "verbPart": "legen",
+    "distractorVerbs": [
+      "stellen",
+      "geben",
+      "nehmen"
+    ],
+    "simpleEquivalent": "wichtig finden",
+    "meaningEn": "to attach importance to / value",
+    "examples": [
+      {
+        "de": "Unser Unternehmen legt großen Wert auf einen respektvollen und offenen Umgang im Team.",
+        "en": "Our company attaches great importance to respectful and open interaction in the team."
+      },
+      {
+        "de": "Im Kundenkontakt legen wir besonderen Wert auf die höfliche Anrede mit ‚Sie‘.",
+        "en": "In customer contact we place particular emphasis on polite formal address with 'Sie'."
+      },
+      {
+        "de": "Während der Einarbeitung legt die Teamleitung Wert darauf, dass Fragen sofort gestellt werden.",
+        "en": "During onboarding the team lead values questions being asked right away."
+      }
+    ],
+    "tipEn": "Preposition + case: 'Wert legen auf + Akkusativ' (or 'Wert darauf legen, dass ...')."
+  },
+  {
+    "id": "nvv-k3-6",
+    "chapter": 3,
+    "phrase": "sich Mühe geben",
+    "nounPart": "sich Mühe",
+    "verbPart": "geben",
+    "distractorVerbs": [
+      "machen",
+      "nehmen",
+      "stellen"
+    ],
+    "simpleEquivalent": "sich anstrengen",
+    "meaningEn": "to make an effort / try hard",
+    "examples": [
+      {
+        "de": "Die neue Praktikantin gibt sich bei jeder Aufgabe wirklich sehr viel Mühe.",
+        "en": "The new intern really puts a lot of effort into every task."
+      },
+      {
+        "de": "Alle Kollegen haben sich große Mühe gegeben, mich am ersten Arbeitstag herzlich aufzunehmen.",
+        "en": "All colleagues made a great effort to welcome me warmly on my first workday."
+      },
+      {
+        "de": "Wir geben uns Mühe, alle Arbeitsabläufe klar und verständlich zu dokumentieren.",
+        "en": "We make an effort to document all workflows clearly and comprehensibly."
+      }
+    ],
+    "tipEn": "Reflexive in Dativ: 'Ich gebe mir Mühe' / 'Wir geben uns Mühe'."
+  },
+  {
+    "id": "nvv-k3-7",
+    "chapter": 3,
+    "phrase": "einen Gefallen tun",
+    "nounPart": "einen Gefallen",
+    "verbPart": "tun",
+    "distractorVerbs": [
+      "machen",
+      "geben",
+      "stellen"
+    ],
+    "simpleEquivalent": "helfen",
+    "meaningEn": "to do someone a favor",
+    "examples": [
+      {
+        "de": "Könntest du mir einen Gefallen tun und mir kurz zeigen, wie der Scanner funktioniert?",
+        "en": "Could you do me a favor and quickly show me how the scanner works?"
+      },
+      {
+        "de": "Du hast mir gestern wirklich einen großen Gefallen getan, als du das Paket angenommen hast.",
+        "en": "You really did me a big favor yesterday when you accepted the parcel."
+      },
+      {
+        "de": "Ich tue neuen Kolleginnen und Kollegen gern den Gefallen, sie in der Kantine vorzustellen.",
+        "en": "I gladly do new colleagues the favor of introducing them in the cafeteria."
+      }
+    ],
+    "tipEn": "Dativ person + Akkusativ: 'jemandem (Dat.) einen Gefallen tun'."
   },
   {
     "id": "nvv-k4-1",
@@ -155,7 +672,11 @@
     "phrase": "eine Entscheidung treffen",
     "nounPart": "eine Entscheidung",
     "verbPart": "treffen",
-    "distractorVerbs": ["machen", "stellen", "geben"],
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "geben"
+    ],
     "simpleEquivalent": "entscheiden",
     "meaningEn": "to make a decision",
     "examples": [
@@ -172,7 +693,7 @@
         "en": "Executive management made the decision to keep the remote-work model permanently."
       }
     ],
-    "tipEn": "Never say 'eine Entscheidung machen' in German — ALWAYS 'eine Entscheidung treffen'!"
+    "tipEn": "Never say 'eine Entscheidung machen' — ALWAYS 'eine Entscheidung treffen'!"
   },
   {
     "id": "nvv-k4-2",
@@ -180,7 +701,11 @@
     "phrase": "Protokoll führen",
     "nounPart": "Protokoll",
     "verbPart": "führen",
-    "distractorVerbs": ["machen", "stellen", "nehmen"],
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "nehmen"
+    ],
     "simpleEquivalent": "protokollieren",
     "meaningEn": "to take minutes (in a meeting)",
     "examples": [
@@ -197,7 +722,181 @@
         "en": "Ms. Novak took very clear minutes and clearly listed all tasks."
       }
     ],
-    "tipEn": "Works with or without article: 'Protokoll führen' or 'das Protokoll führen' (Kapitel 4)."
+    "tipEn": "Works with or without article: 'Protokoll führen' or 'das Protokoll führen'."
+  },
+  {
+    "id": "nvv-k4-3",
+    "chapter": 4,
+    "phrase": "einen Kompromiss schließen",
+    "nounPart": "einen Kompromiss",
+    "verbPart": "schließen",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "geben"
+    ],
+    "simpleEquivalent": "sich einigen",
+    "meaningEn": "to reach / strike a compromise",
+    "examples": [
+      {
+        "de": "Nach einer sachlichen Diskussion konnten beide Abteilungen einen fairen Kompromiss schließen.",
+        "en": "After an objective discussion, both departments were able to reach a fair compromise."
+      },
+      {
+        "de": "Manchmal muss man im Team bereit sein, einen Kompromiss zu schließen, damit das Projekt vorankommt.",
+        "en": "Sometimes you must be willing to compromise in a team so the project moves forward."
+      },
+      {
+        "de": "Wir haben den Kompromiss geschlossen, das Meeting künftig auf 30 Minuten zu begrenzen.",
+        "en": "We reached the compromise of limiting the meeting to 30 minutes in the future."
+      }
+    ],
+    "tipEn": "Also common: 'einen Kompromiss eingehen' or 'einen Kompromiss finden'."
+  },
+  {
+    "id": "nvv-k4-4",
+    "chapter": 4,
+    "phrase": "einen Vorschlag machen",
+    "nounPart": "einen Vorschlag",
+    "verbPart": "machen",
+    "distractorVerbs": [
+      "treffen",
+      "nehmen",
+      "führen"
+    ],
+    "simpleEquivalent": "vorschlagen",
+    "meaningEn": "to make a suggestion / proposal",
+    "examples": [
+      {
+        "de": "Darf ich für die Übergabe vor der Urlaubszeit einen praktischen Vorschlag machen?",
+        "en": "May I make a practical suggestion for the handover before the vacation period?"
+      },
+      {
+        "de": "Im Teammeeting hat Jonas einen sehr konstruktiven Vorschlag zur Aufgabenverteilung gemacht.",
+        "en": "In the team meeting Jonas made a very constructive suggestion on task distribution."
+      },
+      {
+        "de": "Wenn Ihnen der Ablauf nicht passt, machen Sie bitte einen konkreten Gegenvorschlag.",
+        "en": "If the process does not suit you, please make a concrete counter-proposal."
+      }
+    ],
+    "tipEn": "Also formal: 'einen Vorschlag unterbreiten' (to submit a proposal)."
+  },
+  {
+    "id": "nvv-k4-5",
+    "chapter": 4,
+    "phrase": "zur Diskussion stellen",
+    "nounPart": "zur Diskussion",
+    "verbPart": "stellen",
+    "distractorVerbs": [
+      "stehen",
+      "bringen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "diskutieren lassen",
+    "meaningEn": "to put up for discussion",
+    "examples": [
+      {
+        "de": "Ich möchte unter Tagesordnungspunkt 3 die neuen Meetingregeln zur Diskussion stellen.",
+        "en": "Under agenda item 3, I would like to put the new meeting rules up for discussion."
+      },
+      {
+        "de": "Die Projektleiterin stellte zwei verschiedene Zeitpläne im Team zur Diskussion.",
+        "en": "The project lead put two different timelines up for discussion in the team."
+      },
+      {
+        "de": "Jede gute Idee kann in unserer offenen Feedbackrunde frei zur Diskussion gestellt werden.",
+        "en": "Every good idea can be freely put up for discussion in our open feedback round."
+      }
+    ],
+    "tipEn": "Contrast: 'etwas zur Diskussion stellen' (put up) vs. 'zur Diskussion stehen' (be under discussion)."
+  },
+  {
+    "id": "nvv-k4-6",
+    "chapter": 4,
+    "phrase": "eine Lösung finden",
+    "nounPart": "eine Lösung",
+    "verbPart": "finden",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "geben"
+    ],
+    "simpleEquivalent": "ein Problem lösen",
+    "meaningEn": "to find a solution",
+    "examples": [
+      {
+        "de": "Gemeinsam werden wir sicher eine tragfähige Lösung für diesen Konflikt finden.",
+        "en": "Together we will surely find a viable solution to this conflict."
+      },
+      {
+        "de": "In dem kurzen Gespräch haben wir schnell eine für alle akzeptable Lösung gefunden.",
+        "en": "In the brief conversation we quickly found a solution acceptable to everyone."
+      },
+      {
+        "de": "Unser Ziel im Meeting ist es, eine pragmatische Lösung ohne Zeitverlust zu finden.",
+        "en": "Our goal in the meeting is to find a pragmatic solution without wasting time."
+      }
+    ],
+    "tipEn": "Great B2 adjectives with Lösung: 'tragfähig' (viable), 'pragmatisch' (pragmatic), 'einvernehmlich' (mutually agreed)."
+  },
+  {
+    "id": "nvv-k4-7",
+    "chapter": 4,
+    "phrase": "einen Beschluss fassen",
+    "nounPart": "einen Beschluss",
+    "verbPart": "fassen",
+    "distractorVerbs": [
+      "machen",
+      "nehmen",
+      "stellen"
+    ],
+    "simpleEquivalent": "beschließen",
+    "meaningEn": "to pass a resolution / make an official decision",
+    "examples": [
+      {
+        "de": "Auf der gestrigen Sitzung hat das Gremium einen einstimmigen Beschluss gefasst.",
+        "en": "At yesterday's session the committee passed a unanimous resolution."
+      },
+      {
+        "de": "Bevor wir einen verbindlichen Beschluss fassen, brauchen wir die Zahlen aus dem Controlling.",
+        "en": "Before we pass a binding resolution, we need the figures from controlling."
+      },
+      {
+        "de": "Der gefasste Beschluss wird vollständig im Ergebnisprotokoll festgehalten.",
+        "en": "The resolution passed is recorded in full in the summary minutes."
+      }
+    ],
+    "tipEn": "Also 'einen Entschluss fassen' (to make up one's mind / resolve)."
+  },
+  {
+    "id": "nvv-k4-8",
+    "chapter": 4,
+    "phrase": "eine Vereinbarung treffen",
+    "nounPart": "eine Vereinbarung",
+    "verbPart": "treffen",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "geben"
+    ],
+    "simpleEquivalent": "vereinbaren",
+    "meaningEn": "to make an agreement",
+    "examples": [
+      {
+        "de": "Wir haben eine klare Vereinbarung über die gegenseitige Urlaubsvertretung getroffen.",
+        "en": "We made a clear agreement about covering for each other during vacations."
+      },
+      {
+        "de": "Es empfiehlt sich, wichtige Vereinbarungen nach einem Meeting schriftlich festzuhalten.",
+        "en": "It is advisable to record important agreements in writing after a meeting."
+      },
+      {
+        "de": "Beide Teams trafen die Vereinbarung, sich jeden Montag kurz abzustimmen.",
+        "en": "Both teams made the agreement to briefly coordinate every Monday."
+      }
+    ],
+    "tipEn": "Same verb as 'eine Entscheidung treffen' — always 'treffen'!"
   },
   {
     "id": "nvv-k5-1",
@@ -205,7 +904,11 @@
     "phrase": "in Anspruch nehmen",
     "nounPart": "in Anspruch",
     "verbPart": "nehmen",
-    "distractorVerbs": ["geben", "stellen", "bringen"],
+    "distractorVerbs": [
+      "geben",
+      "stellen",
+      "bringen"
+    ],
     "simpleEquivalent": "nutzen / beanspruchen",
     "meaningEn": "to make use of (a service) / to take up (time)",
     "examples": [
@@ -222,7 +925,7 @@
         "en": "You can make use of the in-house booking service for the business trip."
       }
     ],
-    "tipEn": "Double usefulness: 'einen Service in Anspruch nehmen' (use a service) & 'Zeit in Anspruch nehmen' (take time)."
+    "tipEn": "Used both for services ('Beratung in Anspruch nehmen') and time ('Zeit in Anspruch nehmen')."
   },
   {
     "id": "nvv-k5-2",
@@ -230,7 +933,11 @@
     "phrase": "zum Ausdruck bringen",
     "nounPart": "zum Ausdruck",
     "verbPart": "bringen",
-    "distractorVerbs": ["nehmen", "stellen", "führen"],
+    "distractorVerbs": [
+      "nehmen",
+      "stellen",
+      "führen"
+    ],
     "simpleEquivalent": "ausdrücken",
     "meaningEn": "to express / convey clearly",
     "examples": [
@@ -247,7 +954,152 @@
         "en": "I hereby wish to express my sincere thanks for the outstanding collaboration."
       }
     ],
-    "tipEn": "Elegant B2/C1 expression for formal emails, speeches, and presentations."
+    "tipEn": "Formal upgrade to 'ausdrücken' in presentations and official emails."
+  },
+  {
+    "id": "nvv-k5-3",
+    "chapter": 5,
+    "phrase": "in Betrieb nehmen",
+    "nounPart": "in Betrieb",
+    "verbPart": "nehmen",
+    "distractorVerbs": [
+      "bringen",
+      "stellen",
+      "geben"
+    ],
+    "simpleEquivalent": "starten / einschalten",
+    "meaningEn": "to put into operation / commission (a machine/system)",
+    "examples": [
+      {
+        "de": "Nächsten Monat nehmen wir in unserem Werk eine neue vollautomatische Produktionsanlage in Betrieb.",
+        "en": "Next month we will put a new fully automated production line into operation at our plant."
+      },
+      {
+        "de": "Das kompakte Gerät lässt sich innerhalb weniger Minuten ohne Fachpersonal in Betrieb nehmen.",
+        "en": "The compact device can be put into operation within a few minutes without specialist staff."
+      },
+      {
+        "de": "Nach der erfolgreichen Sicherheitsprüfung wurde die Software heute offiziell in Betrieb genommen.",
+        "en": "After passing the safety inspection, the software was officially put into operation today."
+      }
+    ],
+    "tipEn": "Opposite: 'außer Betrieb nehmen' (to decommission / shut down) & 'in Betrieb sein' (to be running)."
+  },
+  {
+    "id": "nvv-k5-4",
+    "chapter": 5,
+    "phrase": "eine Rede halten",
+    "nounPart": "eine Rede",
+    "verbPart": "halten",
+    "distractorVerbs": [
+      "machen",
+      "führen",
+      "geben"
+    ],
+    "simpleEquivalent": "sprechen / vortragen",
+    "meaningEn": "to give a speech",
+    "examples": [
+      {
+        "de": "Zur Eröffnung der Fachmesse hielt der Geschäftsführer eine kurze Begrüßungsrede.",
+        "en": "At the opening of the trade fair, the managing director gave a short welcome speech."
+      },
+      {
+        "de": "Für die Produktvorstellung musste ich vor über fünfzig Gästen eine Rede halten.",
+        "en": "For the product launch I had to give a speech in front of over fifty guests."
+      },
+      {
+        "de": "Sie hält nächste Woche auf der Konferenz einen Vortrag über nachhaltige Logistik.",
+        "en": "Next week she is giving a presentation at the conference on sustainable logistics."
+      }
+    ],
+    "tipEn": "Works identically for: 'eine Rede halten', 'einen Vortrag halten', 'eine Präsentation halten'."
+  },
+  {
+    "id": "nvv-k5-5",
+    "chapter": 5,
+    "phrase": "Gewinn erzielen",
+    "nounPart": "Gewinn",
+    "verbPart": "erzielen",
+    "distractorVerbs": [
+      "machen",
+      "nehmen",
+      "stellen"
+    ],
+    "simpleEquivalent": "profitieren / verdienen",
+    "meaningEn": "to achieve / generate a profit",
+    "examples": [
+      {
+        "de": "Trotz gestiegener Rohstoffpreise konnte das Unternehmen im letzten Geschäftsjahr einen soliden Gewinn erzielen.",
+        "en": "Despite rising raw material prices, the company generated a solid profit last fiscal year."
+      },
+      {
+        "de": "Durch die Erschließung neuer Märkte sollen langfristig höhere Gewinne erzielt werden.",
+        "en": "By entering new markets, higher profits are to be achieved in the long term."
+      },
+      {
+        "de": "Mit der neuen Produktlinie haben wir schon im ersten Quartal gute Ergebnisse erzielt.",
+        "en": "With the new product line we already achieved good results in the first quarter."
+      }
+    ],
+    "tipEn": "'erzielen' also pairs with 'Erfolge erzielen', 'Ergebnisse erzielen', and 'eine Einigung erzielen'."
+  },
+  {
+    "id": "nvv-k5-6",
+    "chapter": 5,
+    "phrase": "einen Beitrag leisten",
+    "nounPart": "einen Beitrag",
+    "verbPart": "leisten",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "beitragen (zu)",
+    "meaningEn": "to make a contribution (to)",
+    "examples": [
+      {
+        "de": "Mit unseren energieeffizienten Maschinen leisten wir einen wichtigen Beitrag zum Klimaschutz.",
+        "en": "With our energy-efficient machines we make an important contribution to climate protection."
+      },
+      {
+        "de": "Jede Abteilung hat einen wertvollen Beitrag zum Erfolg unseres Messeauftritts geleistet.",
+        "en": "Every department made a valuable contribution to the success of our trade fair appearance."
+      },
+      {
+        "de": "Welchen Beitrag kann Ihr Produkt zu nachhaltigeren Lieferketten leisten?",
+        "en": "What contribution can your product make to more sustainable supply chains?"
+      }
+    ],
+    "tipEn": "Preposition + case: 'einen Beitrag leisten zu + Dativ' ('zum Klimaschutz')."
+  },
+  {
+    "id": "nvv-k5-7",
+    "chapter": 5,
+    "phrase": "auf dem Laufenden halten",
+    "nounPart": "auf dem Laufenden",
+    "verbPart": "halten",
+    "distractorVerbs": [
+      "bleiben",
+      "nehmen",
+      "stellen"
+    ],
+    "simpleEquivalent": "regelmäßig informieren",
+    "meaningEn": "to keep someone up to date",
+    "examples": [
+      {
+        "de": "Ich halte Sie während der gesamten Geschäftsreise per E-Mail auf dem Laufenden.",
+        "en": "I will keep you up to date by email throughout the entire business trip."
+      },
+      {
+        "de": "Vielen Dank, dass Sie unsere Kunden ständig über die Liefertermine auf dem Laufenden halten.",
+        "en": "Thank you for constantly keeping our customers up to date on delivery dates."
+      },
+      {
+        "de": "Halten Sie mich bitte auf dem Laufenden, sobald neue Anfragen von der Messe eingehen.",
+        "en": "Please keep me up to date as soon as new inquiries come in from the trade fair."
+      }
+    ],
+    "tipEn": "Variant: 'auf dem Laufenden bleiben' (to stay up to date)."
   },
   {
     "id": "nvv-k6-1",
@@ -255,7 +1107,11 @@
     "phrase": "Bescheid geben",
     "nounPart": "Bescheid",
     "verbPart": "geben",
-    "distractorVerbs": ["nehmen", "stellen", "treffen"],
+    "distractorVerbs": [
+      "nehmen",
+      "stellen",
+      "treffen"
+    ],
     "simpleEquivalent": "informieren / benachrichtigen",
     "meaningEn": "to let someone know / inform",
     "examples": [
@@ -280,7 +1136,11 @@
     "phrase": "in Kontakt treten",
     "nounPart": "in Kontakt",
     "verbPart": "treten",
-    "distractorVerbs": ["kommen", "stellen", "nehmen"],
+    "distractorVerbs": [
+      "kommen",
+      "stellen",
+      "nehmen"
+    ],
     "simpleEquivalent": "kontaktieren",
     "meaningEn": "to get in touch / make contact (with)",
     "examples": [
@@ -297,7 +1157,152 @@
         "en": "We will get in touch with all suppliers promptly to resolve the bottleneck."
       }
     ],
-    "tipEn": "Always 'mit + Dativ in Kontakt treten' — forms Perfekt with 'sein' ('ist in Kontakt getreten')!"
+    "tipEn": "Always 'mit + Dativ in Kontakt treten' — Perfekt uses 'sein' ('ist getreten')!"
+  },
+  {
+    "id": "nvv-k6-3",
+    "chapter": 6,
+    "phrase": "einen Hinweis geben",
+    "nounPart": "einen Hinweis",
+    "verbPart": "geben",
+    "distractorVerbs": [
+      "stellen",
+      "machen",
+      "führen"
+    ],
+    "simpleEquivalent": "hinweisen (auf)",
+    "meaningEn": "to give a hint / point something out",
+    "examples": [
+      {
+        "de": "Danke, dass Sie mir sofort einen Hinweis auf das stummgeschaltete Mikrofon gegeben haben.",
+        "en": "Thank you for immediately pointing out the muted microphone to me."
+      },
+      {
+        "de": "Könnten Sie dem Techniker einen kurzen Hinweis geben, wo genau der Fehler auftritt?",
+        "en": "Could you give the technician a brief indication of where exactly the error occurs?"
+      },
+      {
+        "de": "Die Gesprächsnotiz gibt der Kollegin alle wichtigen Hinweise für den Rückruf.",
+        "en": "The call note gives the colleague all important details for the callback."
+      }
+    ],
+    "tipEn": "Use 'auf + Akkusativ': 'einen Hinweis auf ein Problem geben'."
+  },
+  {
+    "id": "nvv-k6-4",
+    "chapter": 6,
+    "phrase": "in Ordnung bringen",
+    "nounPart": "in Ordnung",
+    "verbPart": "bringen",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "reparieren / klären",
+    "meaningEn": "to fix / sort out / put right",
+    "examples": [
+      {
+        "de": "Der IT-Support hat das Problem mit dem Videokonferenzsystem innerhalb weniger Minuten in Ordnung gebracht.",
+        "en": "IT support fixed the issue with the video conferencing system within a few minutes."
+      },
+      {
+        "de": "Mach dir keine Sorgen, wir bringen das Missverständnis heute Nachmittag gemeinsam in Ordnung.",
+        "en": "Don't worry, we will sort out the misunderstanding together this afternoon."
+      },
+      {
+        "de": "Bis zur Besprechung muss der defekte Beamer unbedingt wieder in Ordnung gebracht werden.",
+        "en": "By the meeting, the broken projector definitely needs to be fixed again."
+      }
+    ],
+    "tipEn": "Contrast: 'etwas in Ordnung bringen' (fix it) vs. 'in Ordnung sein' (be okay/fixed)."
+  },
+  {
+    "id": "nvv-k6-5",
+    "chapter": 6,
+    "phrase": "eine Nachricht hinterlassen",
+    "nounPart": "eine Nachricht",
+    "verbPart": "hinterlassen",
+    "distractorVerbs": [
+      "geben",
+      "stellen",
+      "machen"
+    ],
+    "simpleEquivalent": "etwas ausrichten lassen",
+    "meaningEn": "to leave a message",
+    "examples": [
+      {
+        "de": "Herr Becker ist leider gerade nicht am Platz – möchten Sie ihm eine Nachricht hinterlassen?",
+        "en": "Mr. Becker is unfortunately not at his desk right now — would you like to leave him a message?"
+      },
+      {
+        "de": "Ich habe auf dem Anrufbeantworter eine kurze Nachricht mit meiner Durchwahl hinterlassen.",
+        "en": "I left a short message with my direct extension on the answering machine."
+      },
+      {
+        "de": "Falls niemand abnimmt, hinterlassen Sie bitte eine Nachricht am Empfang.",
+        "en": "If nobody answers, please leave a message at reception."
+      }
+    ],
+    "tipEn": "Inseparable verb ('hat hinterlassen'). Essential for Kapitel 6 business phone calls!"
+  },
+  {
+    "id": "nvv-k6-6",
+    "chapter": 6,
+    "phrase": "einen Fehler begehen",
+    "nounPart": "einen Fehler",
+    "verbPart": "begehen",
+    "distractorVerbs": [
+      "stellen",
+      "nehmen",
+      "führen"
+    ],
+    "simpleEquivalent": "sich irren / etwas falsch machen",
+    "meaningEn": "to commit / make a mistake (formal)",
+    "examples": [
+      {
+        "de": "Im hektischen Alltag kann jeder einmal einen kleinen Fehler begehen – wichtig ist, offen damit umzugehen.",
+        "en": "In hectic everyday life anyone can make a small mistake — what matters is handling it openly."
+      },
+      {
+        "de": "Bei der Übertragung der Bestellnummer wurde versehentlich ein Fehler begangen.",
+        "en": "An error was accidentally made when transferring the order number."
+      },
+      {
+        "de": "Durch doppeltes Prüfen vermeiden wir es, vermeidbare Fehler zu begehen.",
+        "en": "By double-checking we avoid making preventable mistakes."
+      }
+    ],
+    "tipEn": "Formal upgrade to 'einen Fehler machen' ('begehen' → 'beging' → 'hat begangen')."
+  },
+  {
+    "id": "nvv-k6-7",
+    "chapter": 6,
+    "phrase": "in der Lage sein",
+    "nounPart": "in der Lage",
+    "verbPart": "sein",
+    "distractorVerbs": [
+      "stehen",
+      "kommen",
+      "haben"
+    ],
+    "simpleEquivalent": "können / fähig sein",
+    "meaningEn": "to be able to / in a position to",
+    "examples": [
+      {
+        "de": "Dank der neuen Software sind wir in der Lage, technische Störungen viel schneller zu erkennen.",
+        "en": "Thanks to the new software we are able to detect technical faults much faster."
+      },
+      {
+        "de": "Leider war ich wegen der schlechten Verbindung nicht in der Lage, alles mitzuschreiben.",
+        "en": "Unfortunately, due to the poor connection, I was not able to write everything down."
+      },
+      {
+        "de": "Ein eingespieltes Team ist auch unter Zeitdruck in der Lage, kreative Lösungen zu entwickeln.",
+        "en": "A well-coordinated team is able to develop creative solutions even under time pressure."
+      }
+    ],
+    "tipEn": "Followed by 'zu + Infinitiv': 'in der Lage sein, etwas zu tun'."
   },
   {
     "id": "nvv-k7-1",
@@ -305,7 +1310,11 @@
     "phrase": "eine Bestellung aufgeben",
     "nounPart": "eine Bestellung",
     "verbPart": "aufgeben",
-    "distractorVerbs": ["machen", "stellen", "treffen"],
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "treffen"
+    ],
     "simpleEquivalent": "bestellen",
     "meaningEn": "to place an order",
     "examples": [
@@ -322,7 +1331,7 @@
         "en": "Please always place orders for office supplies by Wednesday afternoon."
       }
     ],
-    "tipEn": "Separable verb ('auf|geben'): 'eine Bestellung aufgeben' (never confuse with 'aufgeben' = give up!)."
+    "tipEn": "Separable verb ('auf|geben'): 'eine Bestellung aufgeben'."
   },
   {
     "id": "nvv-k7-2",
@@ -330,7 +1339,11 @@
     "phrase": "einen Preisnachlass gewähren",
     "nounPart": "einen Preisnachlass",
     "verbPart": "gewähren",
-    "distractorVerbs": ["nehmen", "stellen", "führen"],
+    "distractorVerbs": [
+      "nehmen",
+      "stellen",
+      "führen"
+    ],
     "simpleEquivalent": "den Preis reduzieren",
     "meaningEn": "to grant a discount / price reduction",
     "examples": [
@@ -347,7 +1360,181 @@
         "en": "Could you grant us a small discount as a long-standing business customer?"
       }
     ],
-    "tipEn": "Also works with 'Rabatt': 'einen Rabatt / Preisnachlass gewähren' (formal business German, Kapitel 7)."
+    "tipEn": "Also works with 'Rabatt': 'einen Rabatt / Preisnachlass gewähren'."
+  },
+  {
+    "id": "nvv-k7-3",
+    "chapter": 7,
+    "phrase": "Bezug nehmen",
+    "nounPart": "Bezug",
+    "verbPart": "nehmen",
+    "distractorVerbs": [
+      "geben",
+      "stellen",
+      "führen"
+    ],
+    "simpleEquivalent": "sich beziehen (auf)",
+    "meaningEn": "to refer to (a previous email/offer/call)",
+    "examples": [
+      {
+        "de": "Hiermit nehme ich Bezug auf Ihr schriftliches Angebot vom 14. April.",
+        "en": "I hereby refer to your written offer dated April 14th."
+      },
+      {
+        "de": "In meiner E-Mail habe ich direkt Bezug auf unser gestriges Telefonat genommen.",
+        "en": "In my email I directly referred to our telephone conversation yesterday."
+      },
+      {
+        "de": "Bezug nehmend auf Ihre Reklamation senden wir Ihnen umgehend kostenlosen Ersatz.",
+        "en": "Referring to your complaint, we are immediately sending you a free replacement."
+      }
+    ],
+    "tipEn": "Preposition + case: 'Bezug nehmen auf + Akkusativ'. Classic formal email opener!"
+  },
+  {
+    "id": "nvv-k7-4",
+    "chapter": 7,
+    "phrase": "Ersatz leisten",
+    "nounPart": "Ersatz",
+    "verbPart": "leisten",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "treffen"
+    ],
+    "simpleEquivalent": "ersetzen / entschädigen",
+    "meaningEn": "to provide replacement / pay compensation",
+    "examples": [
+      {
+        "de": "Für die beim Transport beschädigte Ware leisten wir selbstverständlich sofort Ersatz.",
+        "en": "Of course we will immediately provide a replacement for the goods damaged in transit."
+      },
+      {
+        "de": "Die Versicherung hat für den entstandenen Sachschaden vollen Ersatz geleistet.",
+        "en": "The insurance company paid full compensation for the property damage incurred."
+      },
+      {
+        "de": "Sollte ein Artikel fehlerhaft sein, leisten wir ohne zusätzliche Kosten Ersatz.",
+        "en": "Should an item be faulty, we will provide a replacement at no additional cost."
+      }
+    ],
+    "tipEn": "Also formal: 'Schadenersatz leisten' (to pay damages/compensation)."
+  },
+  {
+    "id": "nvv-k7-5",
+    "chapter": 7,
+    "phrase": "eine Forderung stellen",
+    "nounPart": "eine Forderung",
+    "verbPart": "stellen",
+    "distractorVerbs": [
+      "machen",
+      "treffen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "fordern / verlangen",
+    "meaningEn": "to make a demand / set a requirement",
+    "examples": [
+      {
+        "de": "Der Kunde hat die berechtigte Forderung gestellt, die fehlenden Teile per Express nachzuliefern.",
+        "en": "The customer made the justified demand to deliver the missing parts via express shipping."
+      },
+      {
+        "de": "Bevor Sie finanzielle Forderungen stellen, prüfen Sie bitte die genauen Vertragsbedingungen.",
+        "en": "Before making financial demands, please check the exact contract terms."
+      },
+      {
+        "de": "In den Verhandlungen wurden von beiden Seiten realistische Forderungen gestellt.",
+        "en": "In the negotiations, realistic demands were put forward by both sides."
+      }
+    ],
+    "tipEn": "Notice 'stellen' pairs with 'Forderung', 'Antrag', 'Frage', and 'Bedingung'."
+  },
+  {
+    "id": "nvv-k7-6",
+    "chapter": 7,
+    "phrase": "ein Angebot unterbreiten",
+    "nounPart": "ein Angebot",
+    "verbPart": "unterbreiten",
+    "distractorVerbs": [
+      "nehmen",
+      "treffen",
+      "führen"
+    ],
+    "simpleEquivalent": "anbieten",
+    "meaningEn": "to submit / present an offer (formal)",
+    "examples": [
+      {
+        "de": "Gerne unterbreiten wir Ihnen bis morgen ein maßgeschneidertes Angebot für Ihr Projekt.",
+        "en": "We will gladly submit a tailored offer for your project by tomorrow."
+      },
+      {
+        "de": "Nach Ihrer Anfrage hat unsere Vertriebsabteilung ein attraktives Pauschalangebot unterbreitet.",
+        "en": "Following your inquiry, our sales department presented an attractive package offer."
+      },
+      {
+        "de": "Wir hoffen, dass das unterbreitete Angebot Ihren Vorstellungen voll entspricht.",
+        "en": "We hope that the offer submitted fully meets your expectations."
+      }
+    ],
+    "tipEn": "Inseparable verb ('hat unterbreitet'). Much more polished than 'ein Angebot machen'."
+  },
+  {
+    "id": "nvv-k7-7",
+    "chapter": 7,
+    "phrase": "in Rechnung stellen",
+    "nounPart": "in Rechnung",
+    "verbPart": "stellen",
+    "distractorVerbs": [
+      "bringen",
+      "geben",
+      "nehmen"
+    ],
+    "simpleEquivalent": "berechnen / abrechnen",
+    "meaningEn": "to invoice / charge for",
+    "examples": [
+      {
+        "de": "Die zusätzlichen Versandkosten werden dem Kunden erst ab einem Bestellwert unter 100 Euro in Rechnung gestellt.",
+        "en": "The additional shipping costs are only invoiced to the customer for orders under 100 euros."
+      },
+      {
+        "de": "Für die Garantieleistung stellen wir Ihnen selbstverständlich keine Arbeitsstunden in Rechnung.",
+        "en": "For the warranty service we will of course not charge you any labor hours."
+      },
+      {
+        "de": "Der Handwerker stellte die vereinbarte Pauschale korrekt in Rechnung.",
+        "en": "The technician correctly invoiced the agreed flat rate."
+      }
+    ],
+    "tipEn": "Dativ person + Akkusativ cost: 'jemandem (Dat.) etwas (Akk.) in Rechnung stellen'."
+  },
+  {
+    "id": "nvv-k7-8",
+    "chapter": 7,
+    "phrase": "in Kauf nehmen",
+    "nounPart": "in Kauf",
+    "verbPart": "nehmen",
+    "distractorVerbs": [
+      "stellen",
+      "geben",
+      "bringen"
+    ],
+    "simpleEquivalent": "akzeptieren / hinnehmen",
+    "meaningEn": "to accept / put up with (a downside)",
+    "examples": [
+      {
+        "de": "Für die deutlich höhere Qualität nehmen unsere Kunden gern eine etwas längere Lieferzeit in Kauf.",
+        "en": "For the significantly higher quality, our customers gladly accept a slightly longer delivery time."
+      },
+      {
+        "de": "Wir können weitere Verzögerungen bei diesem wichtigen Großauftrag nicht in Kauf nehmen.",
+        "en": "We cannot accept further delays on this important major order."
+      },
+      {
+        "de": "Um Kosten zu sparen, nahm das Unternehmen eine einfachere Verpackung in Kauf.",
+        "en": "To save costs, the company accepted simpler packaging."
+      }
+    ],
+    "tipEn": "Always implies accepting a minor disadvantage in exchange for something else."
   },
   {
     "id": "nvv-k8-1",
@@ -355,7 +1542,11 @@
     "phrase": "Rücksicht nehmen",
     "nounPart": "Rücksicht",
     "verbPart": "nehmen",
-    "distractorVerbs": ["geben", "machen", "stellen"],
+    "distractorVerbs": [
+      "geben",
+      "machen",
+      "stellen"
+    ],
     "simpleEquivalent": "berücksichtigen",
     "meaningEn": "to show consideration (for) / take into account",
     "examples": [
@@ -372,7 +1563,7 @@
         "en": "Thank you very much for taking my doctor's appointment into account in the shift assignment."
       }
     ],
-    "tipEn": "Preposition + case: 'Rücksicht nehmen auf + Akkusativ'!"
+    "tipEn": "Preposition + case: 'Rücksicht nehmen auf + Akkusativ'."
   },
   {
     "id": "nvv-k8-2",
@@ -380,7 +1571,11 @@
     "phrase": "Verantwortung übernehmen",
     "nounPart": "Verantwortung",
     "verbPart": "übernehmen",
-    "distractorVerbs": ["geben", "machen", "stellen"],
+    "distractorVerbs": [
+      "geben",
+      "machen",
+      "stellen"
+    ],
     "simpleEquivalent": "verantwortlich sein",
     "meaningEn": "to take responsibility (for)",
     "examples": [
@@ -397,7 +1592,181 @@
         "en": "She successfully took over responsibility for the project during her colleague's parental leave."
       }
     ],
-    "tipEn": "Preposition + case: 'Verantwortung übernehmen für + Akkusativ'. Inseparable ('hat übernommen')."
+    "tipEn": "Preposition + case: 'Verantwortung übernehmen für + Akkusativ' (inseparable: 'hat übernommen')."
+  },
+  {
+    "id": "nvv-k8-3",
+    "chapter": 8,
+    "phrase": "in Kraft treten",
+    "nounPart": "in Kraft",
+    "verbPart": "treten",
+    "distractorVerbs": [
+      "kommen",
+      "gehen",
+      "stellen"
+    ],
+    "simpleEquivalent": "gültig werden",
+    "meaningEn": "to come into effect / take effect (law/rule)",
+    "examples": [
+      {
+        "de": "Die neue Betriebsvereinbarung zu flexiblen Schichtzeiten tritt am ersten Januar in Kraft.",
+        "en": "The new works agreement on flexible shift times takes effect on January 1st."
+      },
+      {
+        "de": "Seit die verschärften Sicherheitsrichtlinien in Kraft getreten sind, gab es deutlich weniger Unfälle.",
+        "en": "Since the stricter safety guidelines came into effect, there have been significantly fewer accidents."
+      },
+      {
+        "de": "Wann genau tritt das geänderte Gesetz zum Elterngeld in Kraft?",
+        "en": "When exactly does the amended parental allowance law take effect?"
+      }
+    ],
+    "tipEn": "Perfekt with 'sein' ('ist in Kraft getreten'). Opposite: 'außer Kraft treten' (expire)."
+  },
+  {
+    "id": "nvv-k8-4",
+    "chapter": 8,
+    "phrase": "Sorge tragen",
+    "nounPart": "Sorge",
+    "verbPart": "tragen",
+    "distractorVerbs": [
+      "haben",
+      "nehmen",
+      "machen"
+    ],
+    "simpleEquivalent": "sorgen (für) / sicherstellen",
+    "meaningEn": "to ensure / make sure (that)",
+    "examples": [
+      {
+        "de": "Die Schichtleitung trägt Sorge dafür, dass alle Schutzvorschriften lückenlos eingehalten werden.",
+        "en": "The shift supervisor ensures that all safety regulations are observed without exception."
+      },
+      {
+        "de": "Wir müssen rechtzeitig Sorge dafür tragen, dass bei Krankheit eine Vertretung bereitsteht.",
+        "en": "We must make sure in good time that a cover is available in case of illness."
+      },
+      {
+        "de": "Das Qualitätsmanagement trägt laufend Sorge für einwandfreie Prüfprozesse.",
+        "en": "Quality management continuously ensures flawless inspection processes."
+      }
+    ],
+    "tipEn": "Formal phrase: 'Sorge tragen für + Akkusativ' (or 'Sorge dafür tragen, dass ...')."
+  },
+  {
+    "id": "nvv-k8-5",
+    "chapter": 8,
+    "phrase": "Rechnung tragen",
+    "nounPart": "Rechnung",
+    "verbPart": "tragen",
+    "distractorVerbs": [
+      "stellen",
+      "geben",
+      "nehmen"
+    ],
+    "simpleEquivalent": "berücksichtigen",
+    "meaningEn": "to take into account / accommodate (Dativ)",
+    "examples": [
+      {
+        "de": "Mit dem neuen Gleitzeitmodell trägt der Betrieb den Bedürfnissen berufstätiger Eltern Rechnung.",
+        "en": "With the new flextime model, the company accommodates the needs of working parents."
+      },
+      {
+        "de": "Die überarbeitete Anleitung trägt den häufigsten Rückfragen der Anwender Rechnung.",
+        "en": "The revised manual takes the most frequent user questions into account."
+      },
+      {
+        "de": "Bei der Qualitätskontrolle muss auch kleinsten Abweichungen Rechnung getragen werden.",
+        "en": "During quality control, even the smallest deviations must be taken into account."
+      }
+    ],
+    "tipEn": "Takes Dativ directly: 'einer Sache (Dat.) Rechnung tragen' (very formal B2/C1)."
+  },
+  {
+    "id": "nvv-k8-6",
+    "chapter": 8,
+    "phrase": "Folgen haben",
+    "nounPart": "Folgen",
+    "verbPart": "haben",
+    "distractorVerbs": [
+      "machen",
+      "geben",
+      "stellen"
+    ],
+    "simpleEquivalent": "auswirken / bewirken",
+    "meaningEn": "to have consequences",
+    "examples": [
+      {
+        "de": "Das Missachten von Warnzeichen im Produktionsbereich kann schwerwiegende Folgen haben.",
+        "en": "Ignoring warning signs in the production area can have serious consequences."
+      },
+      {
+        "de": "Ein unangekündigter Schichtausfall hatte spürbare Folgen für den gesamten Tagesablauf.",
+        "en": "An unannounced shift absence had noticeable consequences for the entire daily schedule."
+      },
+      {
+        "de": "Diese Entscheidung wird langfristig positive Folgen für die Vereinbarkeit von Beruf und Familie haben.",
+        "en": "This decision will have long-term positive consequences for work-life balance."
+      }
+    ],
+    "tipEn": "Similar B2 collocation: 'Auswirkungen haben auf + Akkusativ' (to have effects on)."
+  },
+  {
+    "id": "nvv-k8-7",
+    "chapter": 8,
+    "phrase": "einen Bericht erstatten",
+    "nounPart": "einen Bericht",
+    "verbPart": "erstatten",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "führen"
+    ],
+    "simpleEquivalent": "berichten",
+    "meaningEn": "to give / submit a report",
+    "examples": [
+      {
+        "de": "Nach dem Vorfall im Lager musste die Sicherheitsbeauftragte sofort schriftlich Bericht erstatten.",
+        "en": "After the incident in the warehouse, the safety officer had to submit a written report immediately."
+      },
+      {
+        "de": "Am Ende jeder Woche erstatten die Teamleitungen der Geschäftsführung kurz Bericht.",
+        "en": "At the end of every week, the team leads briefly report to executive management."
+      },
+      {
+        "de": "Der Prüfer erstattete einen ausführlichen Bericht über die Ergebnisse der Qualitätskontrolle.",
+        "en": "The inspector submitted a detailed report on the results of the quality inspection."
+      }
+    ],
+    "tipEn": "Notice 'erstatten' means 'report' here ('Bericht erstatten') and 'refund' with money ('Kosten erstatten')."
+  },
+  {
+    "id": "nvv-k8-8",
+    "chapter": 8,
+    "phrase": "Gefahr laufen",
+    "nounPart": "Gefahr",
+    "verbPart": "laufen",
+    "distractorVerbs": [
+      "gehen",
+      "kommen",
+      "stehen"
+    ],
+    "simpleEquivalent": "riskieren",
+    "meaningEn": "to run the risk (of)",
+    "examples": [
+      {
+        "de": "Ohne regelmäßige Wartung laufen wir Gefahr, dass die Maschine mitten in der Schicht ausfällt.",
+        "en": "Without regular maintenance we run the risk of the machine breaking down mid-shift."
+      },
+      {
+        "de": "Wer die Gebrauchsanleitung nicht beachtet, läuft Gefahr, das Gerät dauerhaft zu beschädigen.",
+        "en": "Anyone who ignores the instruction manual runs the risk of permanently damaging the device."
+      },
+      {
+        "de": "Bei zu knapper Personalplanung läuft die Abteilung Gefahr, wichtige Fristen zu verpassen.",
+        "en": "With overly tight staffing, the department runs the risk of missing important deadlines."
+      }
+    ],
+    "tipEn": "Always followed by 'zu + Infinitiv' or 'dass ...'."
   },
   {
     "id": "nvv-k9-1",
@@ -405,7 +1774,11 @@
     "phrase": "Kritik üben",
     "nounPart": "Kritik",
     "verbPart": "üben",
-    "distractorVerbs": ["machen", "stellen", "treffen"],
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "treffen"
+    ],
     "simpleEquivalent": "kritisieren",
     "meaningEn": "to express criticism / criticize",
     "examples": [
@@ -422,7 +1795,7 @@
         "en": "Instead of making blanket criticisms, we should look for practical improvements together."
       }
     ],
-    "tipEn": "Preposition + case: 'Kritik üben an + Dativ' (e.g. 'an dem Vorschlag')."
+    "tipEn": "Preposition + case: 'Kritik üben an + Dativ'."
   },
   {
     "id": "nvv-k9-2",
@@ -430,7 +1803,11 @@
     "phrase": "Anspruch haben",
     "nounPart": "Anspruch",
     "verbPart": "haben",
-    "distractorVerbs": ["nehmen", "stellen", "geben"],
+    "distractorVerbs": [
+      "nehmen",
+      "stellen",
+      "geben"
+    ],
     "simpleEquivalent": "berechtigt sein",
     "meaningEn": "to be entitled to / have a right to",
     "examples": [
@@ -447,7 +1824,152 @@
         "en": "After six months with the company, employees have full entitlement to statutory annual leave."
       }
     ],
-    "tipEn": "Preposition + case: 'Anspruch haben auf + Akkusativ' — key labor-law phrase (Kapitel 8 & 9)."
+    "tipEn": "Preposition + case: 'Anspruch haben auf + Akkusativ'."
+  },
+  {
+    "id": "nvv-k9-3",
+    "chapter": 9,
+    "phrase": "Stellung nehmen",
+    "nounPart": "Stellung",
+    "verbPart": "nehmen",
+    "distractorVerbs": [
+      "geben",
+      "stellen",
+      "bringen"
+    ],
+    "simpleEquivalent": "sich äußern (zu)",
+    "meaningEn": "to comment on / take a stand on",
+    "examples": [
+      {
+        "de": "Im Mitarbeitergespräch konnte ich offen zu meiner aktuellen Arbeitsbelastung Stellung nehmen.",
+        "en": "In the appraisal meeting I was able to openly comment on my current workload."
+      },
+      {
+        "de": "Die Geschäftsleitung hat schriftlich zu den Vorschlägen des Betriebsrats Stellung genommen.",
+        "en": "Management commented in writing on the works council's proposals."
+      },
+      {
+        "de": "Bitte nehmen Sie bis Freitag kurz zu den genannten Kritikpunkten Stellung.",
+        "en": "Please briefly respond to the points of criticism mentioned by Friday."
+      }
+    ],
+    "tipEn": "Preposition + case: 'Stellung nehmen zu + Dativ'."
+  },
+  {
+    "id": "nvv-k9-4",
+    "chapter": 9,
+    "phrase": "Abschied nehmen",
+    "nounPart": "Abschied",
+    "verbPart": "nehmen",
+    "distractorVerbs": [
+      "geben",
+      "machen",
+      "stellen"
+    ],
+    "simpleEquivalent": "sich verabschieden",
+    "meaningEn": "to say goodbye / take leave (from)",
+    "examples": [
+      {
+        "de": "Nach fünf schönen Jahren im Team fiel es mir schwer, von meinen Kolleginnen Abschied zu nehmen.",
+        "en": "After five great years in the team, it was hard for me to say goodbye to my colleagues."
+      },
+      {
+        "de": "An meinem letzten Arbeitstag habe ich bei Kaffee und Kuchen persönlich Abschied genommen.",
+        "en": "On my last workday I said goodbye in person over coffee and cake."
+      },
+      {
+        "de": "Wir nehmen heute schweren Herzens Abschied von einem äußerst geschätzten Kollegen.",
+        "en": "Today we say goodbye with a heavy heart to a deeply valued colleague."
+      }
+    ],
+    "tipEn": "Preposition + case: 'Abschied nehmen von + Dativ'."
+  },
+  {
+    "id": "nvv-k9-5",
+    "chapter": 9,
+    "phrase": "Auswirkungen haben",
+    "nounPart": "Auswirkungen",
+    "verbPart": "haben",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "geben"
+    ],
+    "simpleEquivalent": "sich auswirken (auf)",
+    "meaningEn": "to have an impact / effect (on)",
+    "examples": [
+      {
+        "de": "Dauerhafter Zeitdruck hat nachweislich negative Auswirkungen auf die Gesundheit der Beschäftigten.",
+        "en": "Constant time pressure demonstrably has negative effects on employees' health."
+      },
+      {
+        "de": "Ein gutes Betriebsklima hat direkte positive Auswirkungen auf die Motivation im gesamten Team.",
+        "en": "A good workplace atmosphere has direct positive effects on motivation across the whole team."
+      },
+      {
+        "de": "Welche Auswirkungen hatte die Einführung ergonomischer Arbeitsplätze auf den Krankenstand?",
+        "en": "What impact did the introduction of ergonomic workstations have on sick leave rates?"
+      }
+    ],
+    "tipEn": "Preposition + case: 'Auswirkungen haben auf + Akkusativ'."
+  },
+  {
+    "id": "nvv-k9-6",
+    "chapter": 9,
+    "phrase": "einen Rat geben",
+    "nounPart": "einen Rat",
+    "verbPart": "geben",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "raten / empfehlen",
+    "meaningEn": "to give advice",
+    "examples": [
+      {
+        "de": "Mein Mentor gab mir den wertvollen Rat, vor dem Kündigungsgespräch alle Fakten ruhig zu notieren.",
+        "en": "My mentor gave me the valuable advice to calmly write down all facts before the resignation meeting."
+      },
+      {
+        "de": "Kannst du mir einen guten Rat geben, wie ich souverän auf ungerechte Kritik reagiere?",
+        "en": "Can you give me good advice on how to respond calmly to unfair criticism?"
+      },
+      {
+        "de": "Die Betriebsärztin hat uns praktische Ratschläge für gesunde Bildschirmpausen gegeben.",
+        "en": "The company doctor gave us practical advice for healthy screen breaks."
+      }
+    ],
+    "tipEn": "Note plural: 'der Rat' has no normal plural → use 'die Ratschläge'!"
+  },
+  {
+    "id": "nvv-k9-7",
+    "chapter": 9,
+    "phrase": "Verständnis zeigen",
+    "nounPart": "Verständnis",
+    "verbPart": "zeigen",
+    "distractorVerbs": [
+      "machen",
+      "stellen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "verstehen / nachvollziehen",
+    "meaningEn": "to show understanding (for)",
+    "examples": [
+      {
+        "de": "Meine Vorgesetzte zeigte großes Verständnis für meine persönliche Situation und entlastete mich sofort.",
+        "en": "My supervisor showed great understanding for my personal situation and relieved my workload immediately."
+      },
+      {
+        "de": "In schwierigen Gesprächen hilft es sehr, zunächst Verständnis für die Sichtweise des anderen zu zeigen.",
+        "en": "In difficult conversations it helps a lot to first show understanding for the other person's perspective."
+      },
+      {
+        "de": "Wir danken Ihnen dafür, dass Sie so viel Verständnis für die Übergangsphase gezeigt haben.",
+        "en": "We thank you for showing so much understanding for the transition phase."
+      }
+    ],
+    "tipEn": "Preposition + case: 'Verständnis zeigen / haben für + Akkusativ'."
   },
   {
     "id": "nvv-k10-1",
@@ -455,7 +1977,11 @@
     "phrase": "Widerspruch einlegen",
     "nounPart": "Widerspruch",
     "verbPart": "einlegen",
-    "distractorVerbs": ["stellen", "machen", "führen"],
+    "distractorVerbs": [
+      "stellen",
+      "machen",
+      "führen"
+    ],
     "simpleEquivalent": "formell widersprechen",
     "meaningEn": "to file an objection / lodge a formal appeal",
     "examples": [
@@ -472,7 +1998,7 @@
         "en": "Please state clearly why you are lodging an appeal against the decision."
       }
     ],
-    "tipEn": "Preposition + case: 'Widerspruch einlegen gegen + Akkusativ' (Kapitel 10 official letters!)."
+    "tipEn": "Preposition + case: 'Widerspruch einlegen gegen + Akkusativ'."
   },
   {
     "id": "nvv-k10-2",
@@ -480,7 +2006,11 @@
     "phrase": "Maßnahmen ergreifen",
     "nounPart": "Maßnahmen",
     "verbPart": "ergreifen",
-    "distractorVerbs": ["machen", "geben", "stellen"],
+    "distractorVerbs": [
+      "machen",
+      "geben",
+      "stellen"
+    ],
     "simpleEquivalent": "handeln / vorgehen",
     "meaningEn": "to take measures / take action",
     "examples": [
@@ -493,10 +2023,155 @@
         "en": "In view of rising energy costs, we must take effective measures immediately."
       },
       {
-        "de": "Welche Maßnahmen wurden ergriffen, um die Sicherheit am Arbeitsplatz weiter zu verbessern?",
-        "en": "What measures were taken to further improve workplace safety?"
+        "de": "Welche Maßnahmen wurden ergriffen, um die Digitalisierung im Betrieb voranzubringen?",
+        "en": "What measures were taken to advance digitalization in the company?"
       }
     ],
-    "tipEn": "Strong verb: 'ergreifen' → 'ergriff' → 'hat ergriffen'. Very common in B2 reports & presentations!"
+    "tipEn": "Strong verb: 'ergreifen' → 'ergriff' → 'hat ergriffen'."
+  },
+  {
+    "id": "nvv-k10-3",
+    "chapter": 10,
+    "phrase": "Fortschritte machen",
+    "nounPart": "Fortschritte",
+    "verbPart": "machen",
+    "distractorVerbs": [
+      "stellen",
+      "treffen",
+      "nehmen"
+    ],
+    "simpleEquivalent": "sich verbessern / vorankommen",
+    "meaningEn": "to make progress",
+    "examples": [
+      {
+        "de": "Durch die berufsbegleitende Fortbildung habe ich schnelle Fortschritte im Projektmanagement gemacht.",
+        "en": "Through the part-time training course I made rapid progress in project management."
+      },
+      {
+        "de": "Die Automatisierung macht in vielen Branchen jedes Jahr enorme Fortschritte.",
+        "en": "Automation makes enormous progress every year in many industries."
+      },
+      {
+        "de": "In den letzten sechs Monaten hat unser Start-up deutliche Fortschritte bei der Kundengewinnung gemacht.",
+        "en": "Over the past six months our startup made clear progress in customer acquisition."
+      }
+    ],
+    "tipEn": "Used with 'in + Dativ' or 'bei + Dativ': 'Fortschritte beim Deutschlernen machen'."
+  },
+  {
+    "id": "nvv-k10-4",
+    "chapter": 10,
+    "phrase": "Einfluss nehmen",
+    "nounPart": "Einfluss",
+    "verbPart": "nehmen",
+    "distractorVerbs": [
+      "geben",
+      "machen",
+      "stellen"
+    ],
+    "simpleEquivalent": "beeinflussen",
+    "meaningEn": "to exert influence / influence (on)",
+    "examples": [
+      {
+        "de": "Künstliche Intelligenz nimmt zunehmend Einfluss auf klassische Berufsbilder in der Verwaltung.",
+        "en": "Artificial intelligence increasingly influences classic job profiles in administration."
+      },
+      {
+        "de": "Als Selbstständige kann ich direkt Einfluss auf meine Arbeitszeiten und Projektinhalte nehmen.",
+        "en": "As a self-employed person I can directly influence my working hours and project content."
+      },
+      {
+        "de": "Durch gezielte Weiterbildung nehmen Sie aktiv Einfluss auf Ihre berufliche Zukunft.",
+        "en": "Through targeted further training you actively influence your professional future."
+      }
+    ],
+    "tipEn": "Preposition + case: 'Einfluss nehmen / haben auf + Akkusativ'."
+  },
+  {
+    "id": "nvv-k10-5",
+    "chapter": 10,
+    "phrase": "in Frage stellen",
+    "nounPart": "in Frage",
+    "verbPart": "stellen",
+    "distractorVerbs": [
+      "kommen",
+      "nehmen",
+      "bringen"
+    ],
+    "simpleEquivalent": "bezweifeln / anzweifeln",
+    "meaningEn": "to question / call into doubt",
+    "examples": [
+      {
+        "de": "Niemand stellt den Nutzen lebenslangen Lernens in der modernen Arbeitswelt in Frage.",
+        "en": "Nobody questions the benefit of lifelong learning in the modern working world."
+      },
+      {
+        "de": "Der ablehnende Bescheid stellte meine gesamte Finanzierungsplanung für die Gründung in Frage.",
+        "en": "The rejection notice called my entire financing plan for starting the business into question."
+      },
+      {
+        "de": "In der Diskussion wurden veraltete Arbeitsmodelle kritisch in Frage gestellt.",
+        "en": "In the discussion, outdated work models were critically questioned."
+      }
+    ],
+    "tipEn": "Contrast: 'in Frage kommen' (be an option) vs. 'in Frage stellen' (call into doubt)!"
+  },
+  {
+    "id": "nvv-k10-6",
+    "chapter": 10,
+    "phrase": "in Gang setzen",
+    "nounPart": "in Gang",
+    "verbPart": "setzen",
+    "distractorVerbs": [
+      "stellen",
+      "nehmen",
+      "führen"
+    ],
+    "simpleEquivalent": "auslösen / starten",
+    "meaningEn": "to set in motion / launch (a process)",
+    "examples": [
+      {
+        "de": "Mit der Bildungsprämie möchte der Staat eine Welle beruflicher Weiterbildungen in Gang setzen.",
+        "en": "With the training grant, the state wants to set a wave of professional training in motion."
+      },
+      {
+        "de": "Die neue Geschäftsführung hat umfassende Reformen zur Digitalisierung in Gang gesetzt.",
+        "en": "The new management launched comprehensive reforms for digitalization."
+      },
+      {
+        "de": "Durch meinen Widerspruch wurde eine erneute Prüfung meines Antrags in Gang gesetzt.",
+        "en": "Through my appeal, a fresh review of my application was set in motion."
+      }
+    ],
+    "tipEn": "Related: 'in Gang sein' (be underway) & 'in Gang kommen' (get going)."
+  },
+  {
+    "id": "nvv-k10-7",
+    "chapter": 10,
+    "phrase": "in Erfüllung gehen",
+    "nounPart": "in Erfüllung",
+    "verbPart": "gehen",
+    "distractorVerbs": [
+      "kommen",
+      "treten",
+      "stehen"
+    ],
+    "simpleEquivalent": "wahr werden",
+    "meaningEn": "to come true / be fulfilled",
+    "examples": [
+      {
+        "de": "Mit der Gründung meines eigenen Grafikstudios ist ein lang gehegter Berufstraum in Erfüllung gegangen.",
+        "en": "With the founding of my own graphic studio, a long-cherished career dream came true."
+      },
+      {
+        "de": "Nach der erfolgreich abgeschlossenen Meisterprüfung gingen ihre beruflichen Pläne in Erfüllung.",
+        "en": "After successfully passing the master craftsperson exam, her career plans came true."
+      },
+      {
+        "de": "Ich hoffe, dass Ihre Erwartungen an die neue Weiterbildung voll in Erfüllung gehen.",
+        "en": "I hope that your expectations for the new training course are fully fulfilled."
+      }
+    ],
+    "tipEn": "Forms Perfekt with 'sein' ('ist in Erfüllung gegangen')."
   }
 ]

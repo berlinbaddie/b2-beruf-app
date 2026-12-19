@@ -3,10 +3,10 @@
     "id": "k1-wortstellung-negation",
     "chapter": 1,
     "title": "Wortstellung & Negation",
-    "germanSubtitle": "Kapitel 1 · TeKaMoLo & Satz-/Teilnegation",
+    "germanSubtitle": "Kapitel 1 · TeKaMoLo, Satzklammer & Satz-/Teilnegation",
     "levelTag": "Kapitel 1",
-    "explanationEn": "In German main clauses, adverbials typically follow TeKaMoLo (Temporal → Kausal → Modal → Lokal). For negation, 'nicht' stands before adjectives, prepositional phrases, or at the end of the clause, while 'kein-' negates nouns with an indefinite or zero article.",
-    "formula": "Subjekt + Verb + [Temporal] + [Kausal] + [Modal] + [Lokal]  |  nicht vor Präposition/Adjektiv",
+    "explanationEn": "In German main clauses, adverbials follow TeKaMoLo (Temporal → Kausal → Modal → Lokal), and pronouns come before nouns (Akkusativ pronoun before Dativ pronoun). For negation, use 'kein-' for nouns with an indefinite or zero article, and 'nicht' before adjectives, prepositional phrases, or at the end of the clause.",
+    "formula": "Subjekt + Verb + [Temporal] + [Kausal] + [Modal] + [Lokal]  |  nicht vor Präposition / Adjektiv",
     "examples": [
       {
         "de": "Er fährt morgens wegen des Staus lieber mit der Bahn zur Arbeit.",
@@ -15,6 +15,10 @@
       {
         "de": "Mein ausländischer Abschluss wurde bisher noch nicht vollständig anerkannt.",
         "en": "My foreign degree has not yet been fully recognized so far."
+      },
+      {
+        "de": "Wir haben heute leider keine freien Beratungstermine mehr.",
+        "en": "Unfortunately we have no free consultation appointments left today."
       }
     ],
     "questions": [
@@ -23,9 +27,14 @@
         "chapter": 1,
         "prompt": "Frau Albers hat heute ___ Zeit für ein längeres Beratungsgespräch.",
         "translationEn": "Ms. Albers has no time today for a longer consultation meeting.",
-        "options": ["keine", "nicht", "kein", "nichts"],
-        "correctIndex": 0,
-        "explanationEn": "'die Zeit' is feminine with no article here, so we negate it with 'keine'."
+        "options": [
+          "kein",
+          "nichts",
+          "keine",
+          "nicht"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'die Zeit' is feminine with zero article here, so we negate it with 'keine'."
       },
       {
         "id": "gram-k1-2",
@@ -33,33 +42,80 @@
         "prompt": "Welcher Satz folgt der natürlichen TeKaMoLo-Wortstellung?",
         "translationEn": "Which sentence follows the natural TeKaMoLo (Time–Cause–Manner–Place) word order?",
         "options": [
-          "Ich fahre täglich wegen der weiten Strecke mit dem Zug nach Köln.",
+          "Ich fahre wegen der weiten Strecke nach Köln täglich mit dem Zug.",
           "Ich fahre nach Köln mit dem Zug täglich wegen der weiten Strecke.",
           "Ich fahre mit dem Zug täglich nach Köln wegen der weiten Strecke.",
-          "Ich fahre wegen der weiten Strecke nach Köln täglich mit dem Zug."
+          "Ich fahre täglich wegen der weiten Strecke mit dem Zug nach Köln."
         ],
-        "correctIndex": 0,
-        "explanationEn": "TeKaMoLo order: täglich (Temporal) → wegen der weiten Strecke (Kausal) → mit dem Zug (Modal) → nach Köln (Lokal)."
+        "correctIndex": 3,
+        "explanationEn": "TeKaMoLo order: täglich (T) → wegen der weiten Strecke (K) → mit dem Zug (M) → nach Köln (L)."
       },
       {
         "id": "gram-k1-3",
         "chapter": 1,
         "prompt": "Ich wohne ___ in München, sondern pendle aus Augsburg.",
         "translationEn": "I do not live in Munich, rather I commute from Augsburg.",
-        "options": ["nicht", "kein", "keine", "nie"],
+        "options": [
+          "keine",
+          "nie",
+          "kein",
+          "nicht"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "For partial negation (Teilnegation) before 'sondern', place 'nicht' right before the negated phrase ('in München')."
+      },
+      {
+        "id": "gram-k1-4",
+        "chapter": 1,
+        "prompt": "Der Sachbearbeiter gibt ___ (die Unterlagen / mir) morgen früh zurück.",
+        "translationEn": "The case worker will give them (the documents) back to me tomorrow morning.",
+        "options": [
+          "mich ihnen",
+          "sie mir",
+          "mir sie",
+          "ihnen mich"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "When BOTH objects are pronouns, Akkusativ ('sie') ALWAYS comes before Dativ ('mir')."
+      },
+      {
+        "id": "gram-k1-5",
+        "chapter": 1,
+        "prompt": "Für die Anerkennung meines Diploms brauche ich ___ beglaubigte Übersetzung? Doch, sie ist Pflicht!",
+        "translationEn": "For the recognition of my diploma I don't need a certified translation? Yes you do, it's mandatory!",
+        "options": [
+          "keine",
+          "nicht eine",
+          "nicht",
+          "kein"
+        ],
         "correctIndex": 0,
-        "explanationEn": "When negating a specific element before 'sondern' (Teilnegation), 'nicht' goes directly in front of the negated phrase ('in München')."
+        "explanationEn": "Negating 'eine beglaubigte Übersetzung' (feminine Akkusativ) uses 'keine'."
+      },
+      {
+        "id": "gram-k1-6",
+        "chapter": 1,
+        "prompt": "Trotz intensiver Suche hat er bisher noch ___ passenden Arbeitsplatz gefunden.",
+        "translationEn": "Despite an intensive search, he has not yet found a suitable job so far.",
+        "options": [
+          "nicht",
+          "keinem",
+          "kein",
+          "keinen"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'der Arbeitsplatz' is masculine Akkusativ after 'finden' → 'keinen passenden Arbeitsplatz'."
       }
     ]
   },
   {
     "id": "k2-konnektoren-infinitiv",
     "chapter": 2,
-    "title": "Zweiteilige Konnektoren & Infinitiv",
-    "germanSubtitle": "Kapitel 2 · sowohl ... als auch · um/ohne/anstatt ... zu",
+    "title": "Zweiteilige Konnektoren & Infinitivsätze",
+    "germanSubtitle": "Kapitel 2 · sowohl ... als auch · um / ohne / (an)statt ... zu",
     "levelTag": "Kapitel 2",
-    "explanationEn": "Kapitel 2 focuses on paired connectors like 'sowohl ... als auch' (both ... and), 'weder ... noch' (neither ... nor), and 'zwar ... aber' (admittedly ... but), plus infinitive clauses with 'um ... zu' (in order to), 'ohne ... zu' (without -ing), and 'anstatt ... zu' (instead of -ing) when both clauses share the same subject.",
-    "formula": "sowohl A als auch B  |  um / ohne / anstatt + ... + zu + Infinitiv",
+    "explanationEn": "Kapitel 2 covers paired connectors ('sowohl ... als auch', 'weder ... noch', 'entweder ... oder', 'zwar ... aber', 'nicht nur ... sondern auch') and infinitive clauses with 'um ... zu' (in order to), 'ohne ... zu' (without -ing), and '(an)statt ... zu' (instead of -ing) when both clauses have the same subject.",
+    "formula": "sowohl A als auch B  |  um / ohne / (an)statt + ... + zu + Infinitiv (gleiches Subjekt)",
     "examples": [
       {
         "de": "Die Bewerberin spricht sowohl fließend Deutsch als auch sehr gut Englisch.",
@@ -68,6 +124,10 @@
       {
         "de": "Er überprüfte seinen Lebenslauf gründlich, um Tippfehler zu vermeiden.",
         "en": "He checked his CV thoroughly in order to avoid typos."
+      },
+      {
+        "de": "Anstatt auf Antworten zu warten, schrieb sie zwei Initiativbewerbungen.",
+        "en": "Instead of waiting for replies, she wrote two speculative applications."
       }
     ],
     "questions": [
@@ -76,27 +136,84 @@
         "chapter": 2,
         "prompt": "Die Kandidatin verfügt ___ über Berufserfahrung ___ über ein abgeschlossenes Studium.",
         "translationEn": "The candidate has both work experience and a completed university degree.",
-        "options": ["sowohl ... als auch", "weder ... noch", "entweder ... oder", "zwar ... aber"],
-        "correctIndex": 0,
-        "explanationEn": "'sowohl ... als auch' links two positive qualifications smoothly."
+        "options": [
+          "zwar ... aber",
+          "weder ... noch",
+          "entweder ... oder",
+          "sowohl ... als auch"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'sowohl ... als auch' means 'both ... and'."
       },
       {
         "id": "gram-k2-2",
         "chapter": 2,
         "prompt": "Sie schickte die Bewerbung ab, ___ vorher alle Anlagen zu kontrollieren.",
         "translationEn": "She sent off the application without checking all attachments beforehand.",
-        "options": ["ohne", "um", "anstatt", "damit"],
-        "correctIndex": 0,
-        "explanationEn": "'ohne ... zu + Infinitiv' means 'without doing something' when both clauses have the same subject."
+        "options": [
+          "anstatt",
+          "um",
+          "ohne",
+          "damit"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'ohne ... zu + Infinitiv' means 'without doing something' with the same subject."
       },
       {
         "id": "gram-k2-3",
         "chapter": 2,
         "prompt": "Er macht eine duale Ausbildung, ___ direkt praktische Erfahrung im Betrieb zu sammeln.",
         "translationEn": "He is doing a dual apprenticeship in order to gain practical experience directly in the company.",
-        "options": ["um", "damit", "ohne", "obwohl"],
+        "options": [
+          "um",
+          "obwohl",
+          "ohne",
+          "damit"
+        ],
         "correctIndex": 0,
-        "explanationEn": "Because the subject ('er') is identical in both parts, use 'um ... zu + Infinitiv' (whereas 'damit' is used when subjects differ)."
+        "explanationEn": "Same subject ('er') → 'um ... zu + Infinitiv' (use 'damit' when subjects are different)."
+      },
+      {
+        "id": "gram-k2-4",
+        "chapter": 2,
+        "prompt": "___ die Stelle interessant ist, ___ liegt der Arbeitsort leider zu weit entfernt.",
+        "translationEn": "Admittedly the position is interesting, but unfortunately the workplace is too far away.",
+        "options": [
+          "Weder ... noch",
+          "Sowohl ... als auch",
+          "Zwar ... aber",
+          "Nicht nur ... sondern auch"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'zwar ... aber' expresses a concession ('admittedly ... but')."
+      },
+      {
+        "id": "gram-k2-5",
+        "chapter": 2,
+        "prompt": "Wir schicken Ihnen die Einladung rechtzeitig, ___ Sie den Termin gut planen können.",
+        "translationEn": "We are sending you the invitation in good time so that you can plan the appointment well.",
+        "options": [
+          "anstatt",
+          "ohne",
+          "um",
+          "damit"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "Two DIFFERENT subjects ('wir' vs. 'Sie') → you MUST use 'damit', not 'um ... zu'."
+      },
+      {
+        "id": "gram-k2-6",
+        "chapter": 2,
+        "prompt": "___ direkt anzurufen, schrieb der Bewerber zunächst eine höfliche E-Mail.",
+        "translationEn": "Instead of calling directly, the applicant first wrote a polite email.",
+        "options": [
+          "Anstatt",
+          "Damit",
+          "Um",
+          "Ohne"
+        ],
+        "correctIndex": 0,
+        "explanationEn": "'Anstatt ... zu + Infinitiv' expresses an alternative ('instead of doing X')."
       }
     ]
   },
@@ -106,8 +223,8 @@
     "title": "Vergleichssätze & das Wort „es“",
     "germanSubtitle": "Kapitel 3 · als / wie / je … desto & Platzhalter es",
     "levelTag": "Kapitel 3",
-    "explanationEn": "Use 'so + Adjektiv + wie' for equal comparisons and 'Komparativ + als' for differences. For proportional comparisons, use 'je + Komparativ (+ Verb am Ende), desto/umso + Komparativ + Verb'. Also note 'es' as a formal placeholder subject ('Es ist wichtig, ...').",
-    "formula": "je + Komparativ ... Verb, desto/umso + Komparativ + Verb + Subjekt",
+    "explanationEn": "Use 'so/genauso + Adjektiv + wie' for equality and 'Komparativ + als' for differences. For proportional comparisons, use 'je + Komparativ ... Verb, desto/umso + Komparativ + Verb'. Notice also 'es' as a formal subject or placeholder ('Es ist hilfreich, Notizen zu machen').",
+    "formula": "je + Komparativ ... Verb, desto/umso + Komparativ + Verb + Subjekt  |  Es ist + Adj., ... zu + Inf.",
     "examples": [
       {
         "de": "Je strukturierter die Einarbeitung ist, desto schneller arbeiten neue Kollegen selbstständig.",
@@ -116,6 +233,10 @@
       {
         "de": "Im neuen Team läuft die Zusammenarbeit viel besser als in meiner alten Firma.",
         "en": "In the new team, collaboration runs much better than in my old company."
+      },
+      {
+        "de": "Es fällt neuen Mitarbeitenden leichter, wenn ein fester Ansprechpartner benannt wird.",
+        "en": "It is easier for new employees when a dedicated contact person is named."
       }
     ],
     "questions": [
@@ -124,18 +245,84 @@
         "chapter": 3,
         "prompt": "Je offener wir im Team kommunizieren, ___ weniger Missverständnisse entstehen.",
         "translationEn": "The more openly we communicate in the team, the fewer misunderstandings arise.",
-        "options": ["desto", "als", "wie", "obwohl"],
-        "correctIndex": 0,
-        "explanationEn": "'je ..., desto/umso ...' is the standard German 'the more ..., the more/less ...' structure."
+        "options": [
+          "obwohl",
+          "als",
+          "wie",
+          "desto"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'je ..., desto/umso ...' is the German 'the more ..., the more/less ...' structure."
       },
       {
         "id": "gram-k3-2",
         "chapter": 3,
         "prompt": "Die Probezeit dauerte bei meinem neuen Arbeitgeber genauso lange ___ bei meinem vorherigen.",
         "translationEn": "The probation period lasted just as long at my new employer as at my previous one.",
-        "options": ["wie", "als", "desto", "ob"],
-        "correctIndex": 0,
-        "explanationEn": "'genauso ... wie' expresses equality; 'als' is only used after a comparative (e.g. 'länger als')."
+        "options": [
+          "desto",
+          "ob",
+          "wie",
+          "als"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'genauso ... wie' expresses equality; 'als' follows a comparative."
+      },
+      {
+        "id": "gram-k3-3",
+        "chapter": 3,
+        "prompt": "Die neuen Abläufe sind deutlich unkomplizierter, ___ ich am ersten Tag gedacht hatte.",
+        "translationEn": "The new workflows are significantly less complicated than I had thought on the first day.",
+        "options": [
+          "umso",
+          "desto",
+          "als",
+          "wie"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "After a comparative ('unkomplizierter'), ALWAYS use 'als'."
+      },
+      {
+        "id": "gram-k3-4",
+        "chapter": 3,
+        "prompt": "___ ist sehr hilfreich, sich während der Einarbeitung kurze Notizen zu machen.",
+        "translationEn": "It is very helpful to take brief notes during onboarding.",
+        "options": [
+          "Man",
+          "Das",
+          "Er",
+          "Es"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "Placeholder 'Es' in position 1 introduces an infinitive clause ('Es ist hilfreich, ... zu machen')."
+      },
+      {
+        "id": "gram-k3-5",
+        "chapter": 3,
+        "prompt": "Je früher du deine Zugangsdaten beantragst, ___ schneller kannst du produktiv starten.",
+        "translationEn": "The earlier you request your login credentials, the faster you can start productively.",
+        "options": [
+          "als",
+          "umso",
+          "so",
+          "wie"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "'umso' is a 100% interchangeable synonym for 'desto' in 'je ..., desto/umso ...'."
+      },
+      {
+        "id": "gram-k3-6",
+        "chapter": 3,
+        "prompt": "Im Team gefällt ___ mir besonders gut, dass alle hilfsbereit sind.",
+        "translationEn": "In the team, I especially like that everyone is helpful.",
+        "options": [
+          "das",
+          "es",
+          "man",
+          "sie"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "Fixed verb construction: 'es gefällt mir (gut), dass ...' keeps 'es' even when another element is in position 1."
       }
     ]
   },
@@ -143,10 +330,10 @@
     "id": "k4-relativ-nvv",
     "chapter": 4,
     "title": "Relativsätze & Nomen-Verb-Verbindungen",
-    "germanSubtitle": "Kapitel 4 · Relativpronomen (inkl. wer) & formelle Wendungen",
+    "germanSubtitle": "Kapitel 4 · Relativpronomen (inkl. wer / Genitiv) & NVV",
     "levelTag": "Kapitel 4",
-    "explanationEn": "Relative pronouns agree in gender/number with their noun and take the case required inside the relative clause (including Genitiv 'dessen/deren' and indefinite 'wer ..., (der) ...'). Formal workplace German also relies heavily on Nomen-Verb-Verbindungen like 'eine Entscheidung treffen' or 'Protokoll führen'.",
-    "formula": "Nomen, [Präp.] + Relativpronomen ... Verb  |  Wer ..., (der) ...",
+    "explanationEn": "Relative pronouns match the gender/number of their noun and take the case required inside the relative clause (including Genitiv 'dessen/deren' and indefinite 'wer ..., (der) ...'). Formal workplace German also uses fixed Nomen-Verb-Verbindungen like 'eine Entscheidung treffen' or 'Protokoll führen'.",
+    "formula": "Nomen, [Präp.] + Relativpronomen ... Verb  |  Wer ..., (der) ...  |  Nomen + Funktionsverb",
     "examples": [
       {
         "de": "Wer Fragen zum Protokoll hat, (der) kann sich gerne bei mir melden.",
@@ -155,6 +342,10 @@
       {
         "de": "Das ist die Kollegin, mit der ich die Übergabe organisiere.",
         "en": "That is the colleague with whom I am organizing the handover."
+      },
+      {
+        "de": "Im Meeting müssen wir eine verbindliche Entscheidung treffen.",
+        "en": "In the meeting we have to make a binding decision."
       }
     ],
     "questions": [
@@ -163,38 +354,95 @@
         "chapter": 4,
         "prompt": "Das ist der Projektplan, über ___ wir gestern im Meeting gesprochen haben.",
         "translationEn": "That is the project plan about which we spoke in the meeting yesterday.",
-        "options": ["den", "dem", "der", "dessen"],
+        "options": [
+          "den",
+          "der",
+          "dem",
+          "dessen"
+        ],
         "correctIndex": 0,
-        "explanationEn": "'sprechen über' takes Akkusativ. 'der Projektplan' is masculine → masculine Akkusativ relative pronoun is 'den'."
+        "explanationEn": "'sprechen über' takes Akkusativ. 'der Projektplan' is masculine → masculine Akkusativ is 'den'."
       },
       {
         "id": "gram-k4-2",
         "chapter": 4,
         "prompt": "___ die nächste Besprechung moderiert, sollte rechtzeitig die Tagesordnung verschicken.",
         "translationEn": "Whoever moderates the next meeting should send out the agenda in good time.",
-        "options": ["Wer", "Was", "Der", "Welcher"],
-        "correctIndex": 0,
-        "explanationEn": "For an unspecified person ('whoever'), German uses 'Wer ...' at the start of the sentence."
+        "options": [
+          "Der",
+          "Welcher",
+          "Was",
+          "Wer"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "Indefinite relative clause referring to an unspecified person ('whoever') starts with 'Wer'."
       },
       {
         "id": "gram-k4-3",
         "chapter": 4,
         "prompt": "Im Meeting müssen wir heute endlich eine verbindliche Entscheidung ___.",
         "translationEn": "In the meeting today we finally have to make a binding decision.",
-        "options": ["treffen", "machen", "tun", "geben"],
-        "correctIndex": 0,
-        "explanationEn": "Standard B2 Nomen-Verb-Verbindung: 'eine Entscheidung treffen' (never 'machen')."
+        "options": [
+          "tun",
+          "machen",
+          "treffen",
+          "geben"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "Fixed Nomen-Verb-Verbindung: 'eine Entscheidung treffen'."
+      },
+      {
+        "id": "gram-k4-4",
+        "chapter": 4,
+        "prompt": "Die Kollegin, ___ Urlaub nächste Woche beginnt, hat eine perfekte Übergabe vorbereitet.",
+        "translationEn": "The colleague whose vacation starts next week has prepared a perfect handover.",
+        "options": [
+          "die",
+          "dessen",
+          "deren",
+          "der"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'die Kollegin' is feminine → feminine Genitiv relative pronoun ('whose') is 'deren'."
+      },
+      {
+        "id": "gram-k4-5",
+        "chapter": 4,
+        "prompt": "Alles, ___ wir heute vereinbart haben, steht im Ergebnisprotokoll.",
+        "translationEn": "Everything that we agreed upon today is in the summary minutes.",
+        "options": [
+          "welches",
+          "wer",
+          "was",
+          "das"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "After indefinite pronouns like 'alles', 'etwas', or 'nichts', ALWAYS use 'was'."
+      },
+      {
+        "id": "gram-k4-6",
+        "chapter": 4,
+        "prompt": "Der Kunde, ___ wir gestern geantwortet haben, hat sich für die schnelle Hilfe bedankt.",
+        "translationEn": "The customer whom we replied to yesterday thanked us for the quick help.",
+        "options": [
+          "den",
+          "der",
+          "dessen",
+          "dem"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'antworten' takes Dativ; 'der Kunde' is masculine → masculine Dativ relative pronoun is 'dem'."
       }
     ]
   },
   {
-    "id": "k5-passiv-ersatz",
+    "id": "k5-passiv-indefinit",
     "chapter": 5,
-    "title": "Passiv & Passiversatzformen",
-    "germanSubtitle": "Kapitel 5 · Vorgangspassiv, Modalverb-Passiv & sich lassen",
+    "title": "Passiv, Passiversatzformen & Indefinitpronomen",
+    "germanSubtitle": "Kapitel 5 · Vorgangspassiv, sich lassen, sein + zu & Indefinitpronomen",
     "levelTag": "Kapitel 5",
-    "explanationEn": "Company profiles and product presentations use Passiv ('wird hergestellt') and Passiversatzformen to express 'can be done' or 'must be done': 'sich lassen + Infinitiv' (= kann ... werden), 'sein + zu + Infinitiv' (= muss/kann ... werden), and adjectives ending in '-bar' (e.g. 'lieferbar').",
-    "formula": "wird + Partizip II  |  lässt sich + Infinitiv (= kann ... werden)  |  ist zu + Infinitiv",
+    "explanationEn": "Company profiles and product pitches rely on Passiv ('wird hergestellt') and Passiversatzformen: 'sich lassen + Infinitiv' (= kann ... werden), 'sein + zu + Infinitiv' (= muss/kann ... werden), and '-bar' adjectives ('bedienbar'). Kapitel 5 also covers indefinite pronouns like 'jemand', 'niemand', 'irgendwelche', 'manche'.",
+    "formula": "wird + Partizip II  |  lässt sich + Inf. (= kann ... werden)  |  ist zu + Inf. (= muss ... werden)",
     "examples": [
       {
         "de": "Das Gerät lässt sich ohne Werkzeug einfach reinigen.",
@@ -203,6 +451,10 @@
       {
         "de": "Der Messestand muss bis Donnerstagabend vollständig aufgebaut werden.",
         "en": "The trade fair booth must be completely set up by Thursday evening."
+      },
+      {
+        "de": "Alle Reisekostenbelege sind innerhalb von 14 Tagen einzureichen.",
+        "en": "All travel expense receipts must be submitted within 14 days."
       }
     ],
     "questions": [
@@ -211,29 +463,95 @@
         "chapter": 5,
         "prompt": "Alle Kundenanfragen von der Messe müssen innerhalb von 48 Stunden ___.",
         "translationEn": "All customer inquiries from the trade fair must be answered within 48 hours.",
-        "options": ["beantwortet werden", "beantworten werden", "worden beantwortet", "beantwortet sein"],
-        "correctIndex": 0,
-        "explanationEn": "With a modal verb ('müssen'), the passive ending is always Partizip II + 'werden'."
+        "options": [
+          "worden beantwortet",
+          "beantwortet werden",
+          "beantworten werden",
+          "beantwortet sein"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "Passiv with a modal verb ('müssen') ends with Partizip II + 'werden'."
       },
       {
         "id": "gram-k5-2",
         "chapter": 5,
         "prompt": "Unsere neue App ___ sehr intuitiv bedienen. (= kann bedient werden)",
         "translationEn": "Our new app can be operated very intuitively.",
-        "options": ["lässt sich", "wird sich", "hat sich", "bleibt"],
-        "correctIndex": 0,
+        "options": [
+          "hat sich",
+          "bleibt",
+          "lässt sich",
+          "wird sich"
+        ],
+        "correctIndex": 2,
         "explanationEn": "'sich lassen + Infinitiv' is a classic B2 Passiversatzform meaning 'can be [verb]ed'."
+      },
+      {
+        "id": "gram-k5-3",
+        "chapter": 5,
+        "prompt": "Alle Belege der Geschäftsreise sind bis Monatsende bei der Buchhaltung ___.",
+        "translationEn": "All receipts from the business trip are to be submitted to accounting by the end of the month.",
+        "options": [
+          "einreichen",
+          "eingereicht",
+          "einzureichen",
+          "zu einreichen"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'sein + zu + Infinitiv' (= müssen eingereicht werden). For separable verbs, 'zu' goes in the middle: 'einzureichen'."
+      },
+      {
+        "id": "gram-k5-4",
+        "chapter": 5,
+        "prompt": "Im letzten Jahr ___ auf der Messe über 150 neue Geschäftskontakte geknüpft.",
+        "translationEn": "Last year over 150 new business contacts were made at the trade fair.",
+        "options": [
+          "werden",
+          "wurden",
+          "sind",
+          "hatten"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "Präteritum Passiv plural uses 'wurden' + Partizip II."
+      },
+      {
+        "id": "gram-k5-5",
+        "chapter": 5,
+        "prompt": "Haben Sie am Messestand ___ getroffen, der sich für unsere Software interessiert?",
+        "translationEn": "Did you meet anyone at the booth who is interested in our software?",
+        "options": [
+          "jemandem",
+          "jemanden",
+          "allem",
+          "niemandem"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "'treffen' takes Akkusativ → 'jemanden' (or 'jemand')."
+      },
+      {
+        "id": "gram-k5-6",
+        "chapter": 5,
+        "prompt": "Dieses Material ist leicht ___ (= kann leicht recycelt werden).",
+        "translationEn": "This material is easily recyclable.",
+        "options": [
+          "recycelbar",
+          "recycelt worden",
+          "zu recyceln sein",
+          "recycelnd"
+        ],
+        "correctIndex": 0,
+        "explanationEn": "Adjectives ending in '-bar' (like 'lieferbar', 'bedienbar', 'recycelbar') are Passiversatzformen meaning 'can be ...ed'."
       }
     ]
   },
   {
     "id": "k6-konjunktiv2-zustandspassiv",
     "chapter": 6,
-    "title": "Konjunktiv II & Zustandspassiv",
-    "germanSubtitle": "Kapitel 6 · höfliche Bitten, als ob & Passiv mit sein",
+    "title": "Konjunktiv II (als ob) & Zustandspassiv",
+    "germanSubtitle": "Kapitel 6 · höfliche Bitten, Vergleichssätze & Passiv mit sein",
     "levelTag": "Kapitel 6",
-    "explanationEn": "Use Konjunktiv II for polite workplace requests ('Könnten Sie...', 'Ich wäre Ihnen dankbar') and unreal comparisons with 'als ob' (as if, verb at end). Use Zustandspassiv ('sein + Partizip II') to describe the resulting state after an action is finished ('Die Störung ist behoben').",
-    "formula": "als ob + Subjekt + ... + Konjunktiv II  |  Zustandspassiv: ist / war + Partizip II",
+    "explanationEn": "Use Konjunktiv II for polite requests ('Könnten Sie...', 'Ich wäre Ihnen dankbar') and unreal comparisons with 'als ob / als wenn' (verb at end) or 'als' (verb directly after 'als'). Use Zustandspassiv ('sein + Partizip II') for the resulting completed state ('Die Störung ist behoben').",
+    "formula": "als ob / als wenn ... Konjunktiv II  |  als + Konjunktiv II + Subjekt  |  ist / war + Partizip II",
     "examples": [
       {
         "de": "Es klingt, als ob deine Internetverbindung gerade instabil wäre.",
@@ -242,6 +560,10 @@
       {
         "de": "Gute Nachricht: Der technische Fehler ist bereits behoben.",
         "en": "Good news: The technical error is already fixed."
+      },
+      {
+        "de": "Hätten Sie heute Nachmittag Zeit für ein kurzes Abstimmungsgespräch?",
+        "en": "Would you have time this afternoon for a quick coordination call?"
       }
     ],
     "questions": [
@@ -250,8 +572,13 @@
         "chapter": 6,
         "prompt": "Ich ___ Ihnen sehr dankbar, wenn Sie Herrn Wagner einen kurzen Rückruf ausrichten könnten.",
         "translationEn": "I would be very grateful to you if you could pass on a quick callback request to Mr. Wagner.",
-        "options": ["wäre", "bin", "werde", "hatte"],
-        "correctIndex": 0,
+        "options": [
+          "hatte",
+          "wäre",
+          "bin",
+          "werde"
+        ],
+        "correctIndex": 1,
         "explanationEn": "'wäre' (Konjunktiv II of 'sein') softens business requests politely."
       },
       {
@@ -259,29 +586,81 @@
         "chapter": 6,
         "prompt": "Er tut so, als ob er von dem defekten Drucker gar nichts ___.",
         "translationEn": "He acts as if he knew nothing at all about the broken printer.",
-        "options": ["wüsste", "weiß", "wissen", "gewusst"],
-        "correctIndex": 0,
-        "explanationEn": "'als ob' introduces a subordinate clause with Konjunktiv II ('wüsste' from 'wissen') at the end."
+        "options": [
+          "weiß",
+          "wüsste",
+          "wissen",
+          "gewusst"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "'als ob' sends the Konjunktiv II verb ('wüsste' from 'wissen') to the very end."
       },
       {
         "id": "gram-k6-3",
         "chapter": 6,
         "prompt": "Der Konferenzraum ___ für das Online-Meeting bereits vollständig vorbereitet.",
-        "translationEn": "The conference room is already completely prepared for the online meeting (state).",
-        "options": ["ist", "hat", "werde", "lässt"],
+        "translationEn": "The conference room is already completely prepared for the online meeting (resulting state).",
+        "options": [
+          "ist",
+          "hat",
+          "lässt",
+          "werde"
+        ],
         "correctIndex": 0,
-        "explanationEn": "Zustandspassiv ('ist vorbereitet') describes the completed state rather than the ongoing action ('wird vorbereitet')."
+        "explanationEn": "Zustandspassiv ('ist vorbereitet') describes the completed state."
+      },
+      {
+        "id": "gram-k6-4",
+        "chapter": 6,
+        "prompt": "Es sieht so aus, als ___ das Mikrofon noch stummgeschaltet.",
+        "translationEn": "It looks as if the microphone were still muted (shortened 'als' without 'ob').",
+        "options": [
+          "wäre",
+          "sein",
+          "wird",
+          "ist"
+        ],
+        "correctIndex": 0,
+        "explanationEn": "When 'ob' is omitted, the Konjunktiv II verb ('wäre') stands immediately after 'als'."
+      },
+      {
+        "id": "gram-k6-5",
+        "chapter": 6,
+        "prompt": "Wie ___ es, wenn wir das Problem zunächst in einer kleinen Arbeitsgruppe besprechen?",
+        "translationEn": "How would it be if we first discussed the problem in a small working group?",
+        "options": [
+          "würde",
+          "ist",
+          "hätte",
+          "wäre"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'Wie wäre es, wenn ...?' is a classic friendly B2 suggestion formula."
+      },
+      {
+        "id": "gram-k6-6",
+        "chapter": 6,
+        "prompt": "Als ich ins Büro kam, ___ die technische Störung zum Glück schon behoben.",
+        "translationEn": "When I arrived at the office, the technical fault was fortunately already fixed (past state).",
+        "options": [
+          "war",
+          "sei",
+          "hatte",
+          "wurde"
+        ],
+        "correctIndex": 0,
+        "explanationEn": "Past Zustandspassiv uses 'war' + Partizip II ('war behoben')."
       }
     ]
   },
   {
     "id": "k7-modalsatz-text",
     "chapter": 7,
-    "title": "Modalsätze (indem / dadurch, dass)",
-    "germanSubtitle": "Kapitel 7 · Mittel & Wege beschreiben · Textzusammenhang",
+    "title": "Modalsätze (indem / dadurch, dass) & Textzusammenhang",
+    "germanSubtitle": "Kapitel 7 · Mittel & Wege beschreiben · Konnektoren & Verweise",
     "levelTag": "Kapitel 7",
-    "explanationEn": "To explain HOW something is achieved in emails, offers, and problem-solving, use 'indem' or 'dadurch, dass' (by + -ing). Both introduce a subordinate clause with the verb at the end.",
-    "formula": "Hauptsatz, indem + Subjekt + ... + Verb  |  ... dadurch, dass + Subjekt + ... + Verb",
+    "explanationEn": "Explain HOW something is achieved using 'indem' or 'dadurch, dass' (by + -ing; verb at the end). For smooth formal email flow (Textzusammenhang), connect sentences with 'deshalb', 'trotzdem', 'außerdem', 'darüber hinaus', and 'jedoch'.",
+    "formula": "Hauptsatz, indem + Subjekt ... Verb  |  ... dadurch, dass + Subjekt ... Verb",
     "examples": [
       {
         "de": "Wir lösen das Lieferproblem, indem wir die Ware per Expresskurier nachsenden.",
@@ -290,6 +669,10 @@
       {
         "de": "Sie sparen Kosten dadurch, dass Sie gleich größere Stückzahlen bestellen.",
         "en": "You save costs by ordering larger quantities right away."
+      },
+      {
+        "de": "Die Lieferung verspätete sich; trotzdem blieb der Kunde sehr verständnisvoll.",
+        "en": "The delivery was delayed; nevertheless, the customer remained very understanding."
       }
     ],
     "questions": [
@@ -298,29 +681,95 @@
         "chapter": 7,
         "prompt": "Wir können die Kundenbindung verbessern, ___ wir Reklamationen schneller bearbeiten.",
         "translationEn": "We can improve customer retention by processing complaints more quickly.",
-        "options": ["indem", "obwohl", "damit", "trotzdem"],
-        "correctIndex": 0,
-        "explanationEn": "'indem' explains the means/method ('by doing X') and sends the conjugated verb to the end."
+        "options": [
+          "trotzdem",
+          "damit",
+          "obwohl",
+          "indem"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'indem' explains the means/method ('by doing X') and sends the verb to the end."
       },
       {
         "id": "gram-k7-2",
         "chapter": 7,
         "prompt": "Die Verzögerung entstand ___, dass ein wichtiges Ersatzteil nicht auf Lager war.",
         "translationEn": "The delay arose due to the fact that an important spare part was not in stock.",
-        "options": ["dadurch", "deshalb", "trotzdem", "darum"],
+        "options": [
+          "dadurch",
+          "darum",
+          "deshalb",
+          "trotzdem"
+        ],
         "correctIndex": 0,
-        "explanationEn": "'dadurch, dass' links an effect to the exact way/cause that produced it."
+        "explanationEn": "'dadurch, dass' links an outcome to the exact cause/way it happened."
+      },
+      {
+        "id": "gram-k7-3",
+        "chapter": 7,
+        "prompt": "Die Ware kam beschädigt an; ___ veranlassen wir heute eine kostenlose Ersatzlieferung.",
+        "translationEn": "The goods arrived damaged; therefore we are arranging a free replacement delivery today.",
+        "options": [
+          "indem",
+          "obwohl",
+          "deshalb",
+          "trotzdem"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'deshalb' introduces a logical consequence with verb in position 2 ('deshalb veranlassen wir')."
+      },
+      {
+        "id": "gram-k7-4",
+        "chapter": 7,
+        "prompt": "Unser Angebot gilt bis Monatsende. ___ gewähren wir ab 50 Stück zehn Prozent Rabatt.",
+        "translationEn": "Our offer is valid until the end of the month. Furthermore, we grant 10% off from 50 units.",
+        "options": [
+          "Darüber hinaus",
+          "Trotzdem",
+          "Stattdessen",
+          "Jedoch"
+        ],
+        "correctIndex": 0,
+        "explanationEn": "'Darüber hinaus' is a formal business connector meaning 'in addition / furthermore'."
+      },
+      {
+        "id": "gram-k7-5",
+        "chapter": 7,
+        "prompt": "Wir vermeiden Missverständnisse bei Bestellungen, ___ wir alle Preise schriftlich bestätigen.",
+        "translationEn": "We avoid misunderstandings on orders by confirming all prices in writing.",
+        "options": [
+          "während",
+          "obwohl",
+          "indem",
+          "weil"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'indem' specifies the exact method used to avoid misunderstandings."
+      },
+      {
+        "id": "gram-k7-6",
+        "chapter": 7,
+        "prompt": "Wir bedauern die Verspätung, ___ können wir die Ware bereits morgen zustellen.",
+        "translationEn": "We regret the delay, however we can already deliver the goods tomorrow.",
+        "options": [
+          "obwohl",
+          "indem",
+          "weil",
+          "jedoch"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'jedoch' (= aber / however) puts the verb directly after it in position 2 ('jedoch können wir')."
       }
     ]
   },
   {
     "id": "k8-konjunktiv1-praep",
     "chapter": 8,
-    "title": "Indirekte Rede (Konjunktiv I)",
-    "germanSubtitle": "Kapitel 8 · Berichte, Aussagen & Meinungen neutral wiedergeben",
+    "title": "Indirekte Rede (Konjunktiv I) & Präpositionen",
+    "germanSubtitle": "Kapitel 8 · Berichte neutral wiedergeben & Pronominaladverbien (darüber / worauf)",
     "levelTag": "Kapitel 8",
-    "explanationEn": "In workplace reports, quality summaries, and briefings, Konjunktiv I reports what someone else said neutrally ('Die Leitung teilte mit, dass der neue Dienstplan ab Montag gelte / gültig sei'). Key forms to know: sein → sei, haben → habe, können → könne, müssen → müsse.",
-    "formula": "Er/Sie berichtete, [Subjekt] + sei / habe / könne / arbeite ...",
+    "explanationEn": "Konjunktiv I reports statements neutrally in reports and briefings (sein → sei, haben → habe, können → könne, müssen → müsse; use Konjunktiv II if Konjunktiv I looks identical to Indikativ). Also master 'da(r)-' and 'wo(r)-' compounds with prepositional verbs/nouns/adjectives ('darauf achten', 'worum geht es?').",
+    "formula": "Er/Sie berichtete, [Subjekt] + sei / habe / könne  |  da(r)+Präp. (Sachen) vs. Präp.+Pronomen (Personen)",
     "examples": [
       {
         "de": "Der Betriebsrat erklärte, die neue Regelung sei für alle Abteilungen verbindlich.",
@@ -329,6 +778,10 @@
       {
         "de": "Die Prüfstelle teilte mit, das Produkt habe alle Sicherheitstests bestanden.",
         "en": "The inspection agency announced that the product passed all safety tests."
+      },
+      {
+        "de": "Achten Sie bitte darauf, dass der Schutzschalter eingerastet ist.",
+        "en": "Please pay attention to the fact that the safety switch is engaged."
       }
     ],
     "questions": [
@@ -337,18 +790,84 @@
         "chapter": 8,
         "prompt": "Die Teamleiterin sagte, der neue Schichtplan ___ ab dem ersten Mai gültig.",
         "translationEn": "The team lead said the new shift schedule is valid starting May 1st (reported speech).",
-        "options": ["sei", "ist", "wird", "war"],
+        "options": [
+          "sei",
+          "ist",
+          "war",
+          "wird"
+        ],
         "correctIndex": 0,
-        "explanationEn": "'sei' is the Konjunktiv I form of 'sein' (3rd person singular) used in formal indirect speech."
+        "explanationEn": "'sei' is the 3rd-person singular Konjunktiv I form of 'sein'."
       },
       {
         "id": "gram-k8-2",
         "chapter": 8,
         "prompt": "Der Kollege meldete, er ___ den Antrag auf Elternzeit bereits eingereicht.",
         "translationEn": "The colleague reported that he had already submitted the parental leave application.",
-        "options": ["habe", "hat", "haben", "sei"],
+        "options": [
+          "habe",
+          "haben",
+          "sei",
+          "hat"
+        ],
         "correctIndex": 0,
         "explanationEn": "For Perfekt in indirect speech, put the auxiliary into Konjunktiv I: 'er habe eingereicht'."
+      },
+      {
+        "id": "gram-k8-3",
+        "chapter": 8,
+        "prompt": "Bitte achten Sie ___, dass alle Warnzeichen im Lager gut sichtbar bleiben.",
+        "translationEn": "Please make sure that all warning signs in the warehouse remain clearly visible.",
+        "options": [
+          "daran",
+          "darüber",
+          "davon",
+          "darauf"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'achten auf' + 'dass'-clause requires the prepositional adverb 'darauf'."
+      },
+      {
+        "id": "gram-k8-4",
+        "chapter": 8,
+        "prompt": "Die Mitarbeitenden erklärten, sie ___ künftig flexiblere Schichtzeiten wünschen.",
+        "translationEn": "The employees stated that they would wish for more flexible shift times in the future.",
+        "options": [
+          "wünschen",
+          "haben",
+          "seien",
+          "würden"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "Because 3rd-person plural Konjunktiv I ('sie wünschen') equals Indikativ, switch to Konjunktiv II ('sie würden ... wünschen')."
+      },
+      {
+        "id": "gram-k8-5",
+        "chapter": 8,
+        "prompt": "___ verwendet man dieses Prüfgerät in der Qualitätssicherung?",
+        "translationEn": "What is this testing device used for in quality assurance?",
+        "options": [
+          "Worauf",
+          "Wozu",
+          "Wovon",
+          "Woran"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "'verwenden zu' (for what purpose) → question word 'Wozu?'."
+      },
+      {
+        "id": "gram-k8-6",
+        "chapter": 8,
+        "prompt": "Die Betriebsärztin betonte, jeder Beschäftigte ___ das Recht auf ergonomische Beratung.",
+        "translationEn": "The company doctor emphasized that every employee has the right to ergonomic advice.",
+        "options": [
+          "hat",
+          "habe",
+          "haben",
+          "seien"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "3rd-person singular Konjunktiv I of 'haben' is 'habe'."
       }
     ]
   },
@@ -358,8 +877,8 @@
     "title": "Nominalisierung & Modalpartikeln",
     "germanSubtitle": "Kapitel 9 · Verben als Nomen & Zwischentöne im Gespräch",
     "levelTag": "Kapitel 9",
-    "explanationEn": "Formal German often turns verbs into neuter nouns ('das Arbeiten', 'beim Lesen', 'nach dem Besprechen') or '-ung' nouns ('die Genehmigung'). In spoken workplace dialogue, Modalpartikeln like 'doch', 'mal', 'ja', and 'halt/eben' soften requests or express empathy.",
-    "formula": "beim / zum / nach dem + großgeschriebener Infinitiv (immer das)  |  Komm doch mal kurz vorbei!",
+    "explanationEn": "Nominalization turns verbs into neuter nouns ('das Arbeiten', 'beim Lesen', 'nach dem Besprechen') or '-ung' nouns ('die Genehmigung'). In spoken workplace dialogue, Modalpartikeln ('doch', 'mal', 'ja', 'eben/halt', 'eigentlich') add politeness, empathy, or emphasis without changing core grammar.",
+    "formula": "beim / zum / nach dem + großgeschriebener Infinitiv (immer das)  |  Modalpartikel im Mittelfeld",
     "examples": [
       {
         "de": "Beim langen Sitzen am Schreibtisch sind regelmäßige Bewegungspausen sehr wichtig.",
@@ -368,6 +887,10 @@
       {
         "de": "Könntest du mir mal kurz Feedback zu meiner Präsentation geben?",
         "en": "Could you just quickly give me feedback on my presentation?"
+      },
+      {
+        "de": "Das ist ja eine tolle Idee für unsere betriebliche Gesundheitsförderung!",
+        "en": "Why, that's a great idea for our workplace health promotion!"
       }
     ],
     "questions": [
@@ -376,29 +899,95 @@
         "chapter": 9,
         "prompt": "___ Verfassen einer schriftlichen Kündigung muss man die Frist genau prüfen.",
         "translationEn": "When drafting a written resignation, one must check the notice period carefully.",
-        "options": ["Beim", "Im", "Am", "Zum"],
-        "correctIndex": 0,
-        "explanationEn": "'beim + nominalized infinitive' (= bei dem Verfassen) expresses 'while/when doing something'."
+        "options": [
+          "Im",
+          "Am",
+          "Zum",
+          "Beim"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'beim + nominalized infinitive' (= bei dem Verfassen) means 'while/when doing X'."
       },
       {
         "id": "gram-k9-2",
         "chapter": 9,
         "prompt": "Schau dir den Entwurf ___ in Ruhe an und sag mir dann deine Meinung.",
         "translationEn": "Just take a calm look at the draft and then tell me your opinion (friendly softening).",
-        "options": ["doch mal", "aber nicht", "trotzdem", "obwohl"],
+        "options": [
+          "doch mal",
+          "trotzdem",
+          "aber nicht",
+          "obwohl"
+        ],
         "correctIndex": 0,
-        "explanationEn": "The Modalpartikeln 'doch mal' make an imperative sound friendly, warm, and non-pushy."
+        "explanationEn": "'doch mal' softens an imperative into a warm, friendly invitation."
+      },
+      {
+        "id": "gram-k9-3",
+        "chapter": 9,
+        "prompt": "___ (bevor man kündigt) sollte man unbedingt ein offenes Mitarbeitergespräch suchen.",
+        "translationEn": "Before resigning, one should definitely seek an open appraisal conversation.",
+        "options": [
+          "Während der Kündigung",
+          "Vor der Kündigung",
+          "Nach der Kündigung",
+          "Bei der Kündigung"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "'bevor man kündigt' nominalizes to 'Vor der Kündigung' (vor + Dativ)."
+      },
+      {
+        "id": "gram-k9-4",
+        "chapter": 9,
+        "prompt": "Wie gefällt dir ___ unser neues Pausenangebot im Betrieb?",
+        "translationEn": "How do you actually like our new break program at the company? (casual interest)",
+        "options": [
+          "obwohl",
+          "deshalb",
+          "eigentlich",
+          "trotzdem"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "The Modalpartikel 'eigentlich' makes questions sound casual, interested, and natural."
+      },
+      {
+        "id": "gram-k9-5",
+        "chapter": 9,
+        "prompt": "Durch regelmäßiges ___ (bewegen) am Arbeitsplatz sinkt das Risiko für Rückenschmerzen.",
+        "translationEn": "Through regular movement at the workplace, the risk of back pain drops.",
+        "options": [
+          "Bewegen",
+          "bewegen",
+          "bewegt",
+          "Bewegende"
+        ],
+        "correctIndex": 0,
+        "explanationEn": "Nominalized verbs are ALWAYS capitalized and neuter ('das Bewegen' → 'regelmäßiges Bewegen')."
+      },
+      {
+        "id": "gram-k9-6",
+        "chapter": 9,
+        "prompt": "Wir wissen ___ alle, dass die letzten Wochen sehr anstrengend waren.",
+        "translationEn": "After all, we all know that the last weeks were very exhausting (shared knowledge).",
+        "options": [
+          "etwa",
+          "ja",
+          "mal",
+          "denn"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "'ja' in statements signals shared, obvious knowledge between speaker and listener."
       }
     ]
   },
   {
     "id": "k10-partizipien-genitiv",
     "chapter": 10,
-    "title": "Partizipien als Adjektive & Genitiv",
-    "germanSubtitle": "Kapitel 10 · Partizip I/II vor Nomen · während & Genitiv-Präpositionen",
+    "title": "Partizipien als Adjektive & Genitiv-Präpositionen",
+    "germanSubtitle": "Kapitel 10 · Partizip I/II vor Nomen · während, trotz, aufgrund, innerhalb",
     "levelTag": "Kapitel 10",
-    "explanationEn": "Partizip I (Infinitiv + -d + Endung) describes an active ongoing action ('die wachsende Nachfrage' = growing demand), whereas Partizip II describes a completed/passive state ('der unterschriebene Vertrag' = signed contract). Formal texts also use Genitiv prepositions: 'trotz', 'während', 'aufgrund', 'innerhalb'.",
-    "formula": "Partizip I (aktiv): steigend-  |  Partizip II (passiv/abgeschlossen): vereinbart-  |  innerhalb + Genitiv",
+    "explanationEn": "Partizip I (Infinitiv + -d + adjective ending) expresses an active/ongoing process ('die wachsende Nachfrage'), while Partizip II expresses a passive/completed state ('der unterschriebene Vertrag'). Formal notices and reports also rely on Genitiv prepositions ('aufgrund', 'während', 'trotz', 'innerhalb') and the connector 'während' (while / whereas).",
+    "formula": "Partizip I (aktiv): steigend-  |  Partizip II (passiv/fertig): vereinbart-  |  aufgrund / innerhalb + Genitiv",
     "examples": [
       {
         "de": "Aufgrund der steigenden Nachfrage suchen wir Fachkräfte im Bereich Automatisierung.",
@@ -407,6 +996,10 @@
       {
         "de": "Sie können innerhalb eines Monats schriftlich Widerspruch einlegen.",
         "en": "You can file a written appeal within one month."
+      },
+      {
+        "de": "Während Routineaufgaben automatisiert werden, gewinnt persönliche Beratung an Bedeutung.",
+        "en": "Whereas routine tasks are being automated, personal consulting is gaining importance."
       }
     ],
     "questions": [
@@ -415,27 +1008,84 @@
         "chapter": 10,
         "prompt": "Bitte senden Sie uns den ___ Vertrag bis Freitag per Post zurück.",
         "translationEn": "Please send the signed contract back to us by mail by Friday.",
-        "options": ["unterschriebenen", "unterschreibenden", "unterschreiben", "unterschrieb"],
+        "options": [
+          "unterschriebenen",
+          "unterschreiben",
+          "unterschreibenden",
+          "unterschrieb"
+        ],
         "correctIndex": 0,
-        "explanationEn": "The contract HAS BEEN signed (passive/completed) → Partizip II 'unterschrieben' + masculine Akkusativ ending '-en'."
+        "explanationEn": "The contract HAS BEEN signed (completed/passive) → Partizip II 'unterschrieben' + '-en'."
       },
       {
         "id": "gram-k10-2",
         "chapter": 10,
         "prompt": "___ der technischen Weiterentwicklung entstehen viele neue Berufsbilder.",
         "translationEn": "Because of technological development, many new job profiles are emerging.",
-        "options": ["Aufgrund", "Obwohl", "Trotzdem", "Währenddessen"],
-        "correctIndex": 0,
-        "explanationEn": "'Aufgrund + Genitiv' ('der technischen Weiterentwicklung') means 'due to / because of' in formal German."
+        "options": [
+          "Trotzdem",
+          "Währenddessen",
+          "Obwohl",
+          "Aufgrund"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'Aufgrund + Genitiv' ('der technischen Weiterentwicklung') means 'due to / because of'."
       },
       {
         "id": "gram-k10-3",
         "chapter": 10,
         "prompt": "Die schnell ___ Digitalisierung erfordert regelmäßige Weiterbildungen.",
         "translationEn": "Rapidly advancing digitalization requires regular further training.",
-        "options": ["fortschreitende", "fortgeschrittene", "fortschreiten", "fortschritt"],
+        "options": [
+          "fortschritt",
+          "fortschreitende",
+          "fortschreiten",
+          "fortgeschrittene"
+        ],
+        "correctIndex": 1,
+        "explanationEn": "Digitalization is actively advancing right now → Partizip I ('fortschreitend') + '-e'."
+      },
+      {
+        "id": "gram-k10-4",
+        "chapter": 10,
+        "prompt": "Sie müssen den Widerspruch ___ eines Monats schriftlich einreichen.",
+        "translationEn": "You must submit the appeal in writing within one month.",
+        "options": [
+          "wegen",
+          "trotz",
+          "innerhalb",
+          "während"
+        ],
+        "correctIndex": 2,
+        "explanationEn": "'innerhalb + Genitiv' ('innerhalb eines Monats') expresses a legal deadline window ('within')."
+      },
+      {
+        "id": "gram-k10-5",
+        "chapter": 10,
+        "prompt": "___ einige Berufe seltener werden, steigt der Bedarf an Pflege- und IT-Fachkräften stark.",
+        "translationEn": "Whereas some professions are becoming rarer, demand for care and IT specialists is rising strongly.",
+        "options": [
+          "Während",
+          "Trotz",
+          "Innerhalb",
+          "Aufgrund"
+        ],
         "correctIndex": 0,
-        "explanationEn": "Digitalization is actively advancing right now → Partizip I ('fortschreitend') + feminine Nominativ '-e'."
+        "explanationEn": "The conjunction 'Während' contrasts two facts ('whereas / while') and sends the verb ('werden') to the end."
+      },
+      {
+        "id": "gram-k10-6",
+        "chapter": 10,
+        "prompt": "___ des hohen Aufwands hat sich die berufsbegleitende Fortbildung sehr gelohnt.",
+        "translationEn": "Despite the high effort, the part-time further training was very worthwhile.",
+        "options": [
+          "Obwohl",
+          "Während",
+          "Innerhalb",
+          "Trotz"
+        ],
+        "correctIndex": 3,
+        "explanationEn": "'Trotz + Genitiv' ('Trotz des hohen Aufwands') is a preposition followed by a noun phrase (whereas 'Obwohl' requires a full clause)."
       }
     ]
   }
