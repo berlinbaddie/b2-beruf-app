@@ -1,0 +1,154 @@
+[
+  {
+    "id": "konnektoren",
+    "title": "Konnektoren",
+    "germanSubtitle": "Zweiteilige & adverbiale Satzverbindungen",
+    "levelTag": "B2 Beruf",
+    "explanationEn": "B2 Beruf exams test logical connectors like 'obwohl' (although, verb at end), 'trotzdem' (nevertheless, verb in position 2), and two-part connectors like 'sowohl ... als auch' (both ... and) and 'zwar ... aber' (admittedly ... but).",
+    "formula": "obwohl + Subjekt + ... + Verb  |  Hauptsatz, trotzdem + Verb + Subjekt",
+    "examples": [
+      {
+        "de": "Obwohl der Termin sehr kurzfristig war, nahmen alle Abteilungsleiter teil.",
+        "en": "Although the appointment was at very short notice, all department heads participated."
+      },
+      {
+        "de": "Die Lieferung verspätete sich; trotzdem konnten wir das Projekt pünktlich abschließen.",
+        "en": "The delivery was delayed; nevertheless, we were able to finish the project on time."
+      }
+    ],
+    "questions": [
+      {
+        "id": "gram-konn-1",
+        "prompt": "Wir müssen das Budget kürzen, ___ wir in neue Software investieren möchten.",
+        "translationEn": "We have to cut the budget, although we would like to invest in new software.",
+        "options": ["obwohl", "trotzdem", "deshalb", "denn"],
+        "correctIndex": 0,
+        "explanationEn": "'obwohl' introduces a concessive subordinate clause (Nebensatz) with the conjugated verb ('möchten') at the very end."
+      },
+      {
+        "id": "gram-konn-2",
+        "prompt": "Die Bewerberin verfügt ___ über starke Fachkenntnisse ___ über fließende Englischkenntnisse.",
+        "translationEn": "The applicant has both strong specialist knowledge and fluent English skills.",
+        "options": ["sowohl ... als auch", "entweder ... oder", "weder ... noch", "je ... desto"],
+        "correctIndex": 0,
+        "explanationEn": "'sowohl ... als auch' means 'both ... and' — ideal for highlighting two qualifications in formal German."
+      },
+      {
+        "id": "gram-konn-3",
+        "prompt": "Das neue System ist sehr effizient; ___ brauchen einige Kollegen noch eine Schulung.",
+        "translationEn": "The new system is very efficient; nevertheless, some colleagues still need training.",
+        "options": ["trotzdem", "obwohl", "weil", "damit"],
+        "correctIndex": 0,
+        "explanationEn": "'trotzdem' is a Konjunktionaladverb: the verb ('brauchen') immediately follows it in position 2."
+      }
+    ]
+  },
+  {
+    "id": "konjunktiv2",
+    "title": "Konjunktiv II",
+    "germanSubtitle": "Höfliche Bitten, Vorschläge & irreale Bedingungen",
+    "levelTag": "B2 Beruf",
+    "explanationEn": "In workplace communication, Konjunktiv II softens requests and complaints ('Könnten Sie...', 'Ich wäre Ihnen dankbar, wenn...') and expresses hypothetical recommendations ('Es wäre sinnvoll, ...').",
+    "formula": "würde / könnte / hätte / wäre + ... (+ Infinitiv)",
+    "examples": [
+      {
+        "de": "Wäre es möglich, das Gespräch auf Dienstagvormittag zu verschieben?",
+        "en": "Would it be possible to reschedule the meeting to Tuesday morning?"
+      },
+      {
+        "de": "Ich wäre Ihnen sehr dankbar, wenn Sie mir die Unterlagen bald zusenden könnten.",
+        "en": "I would be very grateful to you if you could send me the documents soon."
+      }
+    ],
+    "questions": [
+      {
+        "id": "gram-konj-1",
+        "prompt": "Ich ___ Ihnen sehr dankbar, wenn Sie mir eine kurze Rückmeldung geben könnten.",
+        "translationEn": "I would be very grateful to you if you could give me brief feedback.",
+        "options": ["wäre", "bin", "werde", "hatte"],
+        "correctIndex": 0,
+        "explanationEn": "'wäre' is the Konjunktiv II form of 'sein' and is standard in polite business emails."
+      },
+      {
+        "id": "gram-konj-2",
+        "prompt": "Wenn wir mehr Zeit ___, könnten wir die Präsentation noch ausführlicher testen.",
+        "translationEn": "If we had more time, we could test the presentation even more thoroughly.",
+        "options": ["hätten", "haben", "würden", "wären"],
+        "correctIndex": 0,
+        "explanationEn": "'hätten' is the Konjunktiv II of 'haben' for expressing an unreal condition in the present."
+      }
+    ]
+  },
+  {
+    "id": "passiv",
+    "title": "Passiv",
+    "germanSubtitle": "Vorgangspassiv & Passiv mit Modalverben",
+    "levelTag": "B2 Beruf",
+    "explanationEn": "The passive voice focuses on the action or process rather than the person doing it — very common in company guidelines, reports, and formal emails ('werden' + Partizip II, or Modalverb + Partizip II + 'werden').",
+    "formula": "Präsens: wird + Partizip II  |  Modal: muss + Partizip II + werden",
+    "examples": [
+      {
+        "de": "Die Rechnungen werden immer am Monatsende überprüft.",
+        "en": "The invoices are always checked at the end of the month."
+      },
+      {
+        "de": "Der Sicherheitsbericht muss bis morgen eingereicht werden.",
+        "en": "The safety report must be submitted by tomorrow."
+      }
+    ],
+    "questions": [
+      {
+        "id": "gram-pass-1",
+        "prompt": "Alle Urlaubsanträge müssen zwei Wochen im Voraus ___.",
+        "translationEn": "All vacation requests must be approved two weeks in advance.",
+        "options": ["genehmigt werden", "genehmigen werden", "worden genehmigt", "genehmigt sein"],
+        "correctIndex": 0,
+        "explanationEn": "With a modal verb ('müssen'), the passive structure at the end of the clause is: Partizip II ('genehmigt') + 'werden'."
+      },
+      {
+        "id": "gram-pass-2",
+        "prompt": "Im letzten Quartal ___ drei neue Auszubildende eingestellt.",
+        "translationEn": "In the last quarter, three new trainees were hired.",
+        "options": ["wurden", "werden", "sind", "hatten"],
+        "correctIndex": 0,
+        "explanationEn": "Präteritum Passiv uses 'wurden' (plural) + Partizip II ('eingestellt') for completed past events."
+      }
+    ]
+  },
+  {
+    "id": "relativsaetze",
+    "title": "Relativsätze",
+    "germanSubtitle": "Relativpronomen im Nominativ, Akkusativ, Dativ & Genitiv",
+    "levelTag": "B2 Beruf",
+    "explanationEn": "Relative pronouns match the gender and number of the noun they refer to, while their case (Nominativ, Akkusativ, Dativ, Genitiv) depends on the verb or preposition inside the relative clause.",
+    "formula": "Nomen, [Präposition] + Relativpronomen + ... + Verb",
+    "examples": [
+      {
+        "de": "Das ist die Kollegin, mit der ich das neue Projekt plane.",
+        "en": "That is the colleague with whom I am planning the new project."
+      },
+      {
+        "de": "Der Kunde, dessen Bestellung verspätet ankam, hat sich beschwert.",
+        "en": "The customer whose order arrived late has complained."
+      }
+    ],
+    "questions": [
+      {
+        "id": "gram-rel-1",
+        "prompt": "Das ist der Vertrag, über ___ wir gestern im Meeting gesprochen haben.",
+        "translationEn": "That is the contract about which we spoke in the meeting yesterday.",
+        "options": ["den", "dem", "der", "dessen"],
+        "correctIndex": 0,
+        "explanationEn": "'sprechen über' takes Akkusativ. 'der Vertrag' is masculine, so masculine Akkusativ relative pronoun is 'den'."
+      },
+      {
+        "id": "gram-rel-2",
+        "prompt": "Die Firma, ___ Mitarbeiter weltweit arbeiten, sucht eine Projektleitung.",
+        "translationEn": "The company whose employees work worldwide is looking for a project lead.",
+        "options": ["deren", "dessen", "die", "der"],
+        "correctIndex": 0,
+        "explanationEn": "'die Firma' is feminine, so the Genitiv relative pronoun ('whose') is 'deren'."
+      }
+    ]
+  }
+]

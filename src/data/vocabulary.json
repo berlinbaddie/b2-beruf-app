@@ -1,0 +1,78 @@
+[
+  {
+    "id": "vocab-1",
+    "word": "Antrag",
+    "article": "der",
+    "plural": "die Anträge",
+    "partOfSpeech": "Nomen",
+    "meaning": "application, formal request",
+    "example": "Sie müssen den Antrag auf Weiterbildung bis Freitag bei der Personalabteilung einreichen.",
+    "exampleTranslation": "You must submit the application for further training to the HR department by Friday.",
+    "prepositionCase": "auf + Akkusativ",
+    "tip": "Classic B2 Beruf collocation: 'einen Antrag stellen' or 'einen Antrag einreichen' (to submit an application).",
+    "batchId": "Starter"
+  },
+  {
+    "id": "vocab-2",
+    "word": "einreichen",
+    "article": null,
+    "partOfSpeech": "Verb",
+    "meaning": "to submit, to hand in (officially)",
+    "example": "Bitte reichen Sie alle fehlenden Unterlagen bis zum Ende der Woche ein.",
+    "exampleTranslation": "Please submit all missing documents by the end of the week.",
+    "praeteritum": "reichte ein",
+    "perfekt": "hat eingereicht",
+    "tip": "Separable verb (ein|reichen). Used for official documents: 'einen Antrag / eine Bewerbung / Unterlagen einreichen'.",
+    "batchId": "Starter"
+  },
+  {
+    "id": "vocab-3",
+    "word": "Kündigungsfrist",
+    "article": "die",
+    "plural": "die Kündigungsfristen",
+    "partOfSpeech": "Nomen",
+    "meaning": "notice period (for termination)",
+    "example": "Laut meinem Arbeitsvertrag beträgt die Kündigungsfrist drei Monate zum Quartalsende.",
+    "exampleTranslation": "According to my employment contract, the notice period is three months to the end of the quarter.",
+    "tip": "Often paired with 'einhalten' (to observe/respect): 'die Kündigungsfrist einhalten'.",
+    "batchId": "Starter"
+  },
+  {
+    "id": "vocab-4",
+    "word": "Vorstellungsgespräch",
+    "article": "das",
+    "plural": "die Vorstellungsgespräche",
+    "partOfSpeech": "Nomen",
+    "meaning": "job interview",
+    "example": "Nach dem erfolgreichen Vorstellungsgespräch erhielt er ein schriftliches Vertragsangebot.",
+    "exampleTranslation": "After the successful job interview, he received a written contract offer.",
+    "tip": "Compound noun: Vorstellung + s + Gespräch. Remember: 'zum Vorstellungsgespräch einladen'.",
+    "batchId": "Starter"
+  },
+  {
+    "id": "vocab-5",
+    "word": "sich weiterbilden",
+    "article": null,
+    "partOfSpeech": "Verb",
+    "meaning": "to pursue further training / upskill",
+    "example": "Im Bereich Projektmanagement möchte ich mich gezielt weiterbilden.",
+    "exampleTranslation": "I would like to specifically upskill in the area of project management.",
+    "praeteritum": "bildete sich weiter",
+    "perfekt": "hat sich weitergebildet",
+    "prepositionCase": "in + Dativ / im Bereich + Genitiv",
+    "tip": "Reflexive & separable verb: 'Ich bilde mich weiter.' Great for Sprechen Teil 2 & 3.",
+    "batchId": "Kapitel 1 - 2026-12-19"
+  },
+  {
+    "id": "vocab-6",
+    "word": "Arbeitszeugnis",
+    "article": "das",
+    "plural": "die Arbeitszeugnisse",
+    "partOfSpeech": "Nomen",
+    "meaning": "employment reference / work certificate",
+    "example": "Bei einem Arbeitgeberwechsel hat jeder Arbeitnehmer Anspruch auf ein qualifiziertes Arbeitszeugnis.",
+    "exampleTranslation": "When changing employers, every employee is entitled to a qualified work reference.",
+    "tip": "Notice the B2 phrase 'Anspruch haben auf + Akk.' (to be entitled to).",
+    "batchId": "Kapitel 1 - 2026-12-19"
+  }
+]

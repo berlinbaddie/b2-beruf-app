@@ -1,0 +1,62 @@
+[
+  {
+    "id": "vp-1",
+    "verb": "sich bewerben",
+    "meaningEn": "to apply for (a position)",
+    "preposition": "um",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": ["für", "an", "über"],
+    "sentenceWithBlank": "Ich bewerbe mich ___ eine Stelle als Kundenberaterin.",
+    "fullSentence": "Ich bewerbe mich um eine Stelle als Kundenberaterin.",
+    "translationEn": "I am applying for a position as a customer advisor.",
+    "tipEn": "Always 'sich bewerben um + Akkusativ' for the job/position (and 'bei + Dativ' for the company)."
+  },
+  {
+    "id": "vp-2",
+    "verb": "teilnehmen",
+    "meaningEn": "to participate in / attend",
+    "preposition": "an",
+    "grammaticalCase": "Dativ",
+    "distractorPrepositions": ["in", "auf", "mit"],
+    "sentenceWithBlank": "Alle neuen Mitarbeitenden nehmen ___ der Sicherheitsschulung teil.",
+    "fullSentence": "Alle neuen Mitarbeitenden nehmen an der Sicherheitsschulung teil.",
+    "translationEn": "All new employees participate in the safety training.",
+    "tipEn": "'teilnehmen an + Dativ' — notice feminine Dativ 'der Sicherheitsschulung'."
+  },
+  {
+    "id": "vp-3",
+    "verb": "sich beschweren",
+    "meaningEn": "to complain about",
+    "preposition": "über",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": ["von", "für", "an"],
+    "sentenceWithBlank": "Der Kunde hat sich ___ die verspätete Lieferung beschwert.",
+    "fullSentence": "Der Kunde hat sich über die verspätete Lieferung beschwert.",
+    "translationEn": "The customer complained about the delayed delivery.",
+    "tipEn": "'sich beschweren über + Akkusativ' (about a problem) and 'bei + Dativ' (to a person/department)."
+  },
+  {
+    "id": "vp-4",
+    "verb": "achten",
+    "meaningEn": "to pay attention to / ensure",
+    "preposition": "auf",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": ["an", "über", "zu"],
+    "sentenceWithBlank": "Bitte achten Sie im Labor immer ___ die geltenden Hygienevorschriften.",
+    "fullSentence": "Bitte achten Sie im Labor immer auf die geltenden Hygienevorschriften.",
+    "translationEn": "Please always pay attention to the applicable hygiene regulations in the lab.",
+    "tipEn": "'achten auf + Akkusativ' is very common in workplace rules and safety briefings."
+  },
+  {
+    "id": "vp-5",
+    "verb": "sich kümmern",
+    "meaningEn": "to take care of / handle",
+    "preposition": "um",
+    "grammaticalCase": "Akkusativ",
+    "distractorPrepositions": ["für", "mit", "von"],
+    "sentenceWithBlank": "Ich kümmere mich heute Nachmittag ___ die Organisation des Workshops.",
+    "fullSentence": "Ich kümmere mich heute Nachmittag um die Organisation des Workshops.",
+    "translationEn": "I will take care of organizing the workshop this afternoon.",
+    "tipEn": "'sich kümmern um + Akkusativ' is essential for delegating tasks in Sprechen Teil 3."
+  }
+]

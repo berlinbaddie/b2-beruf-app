@@ -1,0 +1,66 @@
+[
+  {
+    "id": "syn-1",
+    "mode": "synonym",
+    "wordA": "einreichen",
+    "wordB": "abgeben",
+    "meaningEn": "to submit / hand in (documents or applications)",
+    "exampleDe": "Bitte reichen Sie den Antrag ein / geben Sie den Antrag ab."
+  },
+  {
+    "id": "syn-2",
+    "mode": "synonym",
+    "wordA": "die Aufgabe",
+    "wordB": "die Tätigkeit",
+    "meaningEn": "task / duty / activity at work",
+    "exampleDe": "Zu meinen Aufgaben / Tätigkeiten gehört die Kundenbetreuung."
+  },
+  {
+    "id": "syn-3",
+    "mode": "synonym",
+    "wordA": "vereinbaren",
+    "wordB": "abmachen",
+    "meaningEn": "to arrange / agree upon (an appointment or rule)",
+    "exampleDe": "Wir haben einen Termin vereinbart / abgemacht."
+  },
+  {
+    "id": "syn-4",
+    "mode": "synonym",
+    "wordA": "überprüfen",
+    "wordB": "kontrollieren",
+    "meaningEn": "to check / verify / inspect",
+    "exampleDe": "Die Qualität wird regelmäßig überprüft / kontrolliert."
+  },
+  {
+    "id": "ant-1",
+    "mode": "antonym",
+    "wordA": "pünktlich",
+    "wordB": "verspätet",
+    "meaningEn": "punctual / on time ↔ delayed / late",
+    "exampleDe": "Die Lieferung kam nicht pünktlich, sondern verspätet an."
+  },
+  {
+    "id": "ant-2",
+    "mode": "antonym",
+    "wordA": "genehmigen",
+    "wordB": "ablehnen",
+    "meaningEn": "to approve ↔ to reject / decline",
+    "exampleDe": "Der Urlaubsantrag wurde genehmigt, nicht abgelehnt."
+  },
+  {
+    "id": "ant-3",
+    "mode": "antonym",
+    "wordA": "befristet",
+    "wordB": "unbefristet",
+    "meaningEn": "fixed-term (contract) ↔ permanent / open-ended",
+    "exampleDe": "Nach einem Jahr wurde der befristete Vertrag unbefristet verlängert."
+  },
+  {
+    "id": "ant-4",
+    "mode": "antonym",
+    "wordA": "einstellen",
+    "wordB": "entlassen",
+    "meaningEn": "to hire / employ ↔ to dismiss / lay off",
+    "exampleDe": "Das Unternehmen möchte neues Personal einstellen, nicht entlassen."
+  }
+]
