@@ -3,6 +3,7 @@ import seedGrammar from '../data/grammar.json';
 import seedRedemittel from '../data/redemittel.json';
 import seedVerbsPrepositions from '../data/verbsPrepositions.json';
 import seedSynonymsAntonyms from '../data/synonymsAntonyms.json';
+import { ALL_CHAPTER_NUMBERS } from '../data/chapters';
 import type {
   ArticleType,
   GrammarTopic,
@@ -18,6 +19,9 @@ import type {
 
 const CUSTOM_CONTENT_KEY = 'b2_beruf_custom_content_v1';
 const PROGRESS_KEY = 'b2_beruf_progress_v1';
+const SELECTED_CHAPTERS_KEY = 'b2_beruf_selected_chapters_v1';
+
+export const DEFAULT_SELECTED_CHAPTERS: number[] = [1, 2, 3];
 
 export const EMPTY_CONTENT: StudyContent = {
   vocabulary: [],
@@ -44,6 +48,60 @@ export function getSeedContent(): StudyContent {
     redemittel: seedRedemittel as RedemittelCategory[],
     verbsPrepositions: seedVerbsPrepositions as VerbPrepositionItem[],
     synonymsAntonyms: seedSynonymsAntonyms as SynonymAntonymPair[],
+  };
+}
+
+export function loadSelectedChapters(): number[] {
+  try {
+    const raw = localStorage.getItem(SELECTED_CHAPTERS_KEY);
+    if (!raw) return [...DEFAULT_SELECTED_CHAPTERS];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [...DEFAULT_SELECTED_CHAPTERS];
+    const valid = parsed
+      .filter((n): n is number => typeof n === 'number' && ALL_CHAPTER_NUMBERS.includes(n))
+      .sort((a, b) => a - b);
+    return valid.length > 0 ? Array.from(new Set(valid)) : [...DEFAULT_SELECTED_CHAPTERS];
+  } catch {
+    return [...DEFAULT_SELECTED_CHAPTERS];
+  }
+}
+
+export function saveSelectedChapters(chapters: number[]): void {
+  localStorage.setItem(SELECTED_CHAPTERS_KEY, JSON.stringify(chapters));
+}
+
+export function filterContentByChapters(
+  content: StudyContent,
+  selectedChapters: number[]
+): StudyContent {
+  const allowed = new Set(selectedChapters);
+  const matchesChapter = (chapter?: number) =>
+    chapter === undefined || chapter === null || allowed.has(chapter);
+
+  return {
+    vocabulary: content.vocabulary.filter((v) => matchesChapter(v.chapter)),
+    grammar: content.grammar
+      .filter((t) => matchesChapter(t.chapter))
+      .map((t) => ({
+        ...t,
+        questions: t.questions.filter((q) =>
+          matchesChapter(q.chapter ?? t.chapter)
+        ),
+      }))
+      .filter((t) => t.questions.length > 0),
+    redemittel: content.redemittel
+      .map((c) => ({
+        ...c,
+        exercises: c.exercises.filter((e) => matchesChapter(e.chapter)),
+        dialogues: c.dialogues.filter((d) => matchesChapter(d.chapter)),
+      }))
+      .filter((c) => c.exercises.length > 0 || c.dialogues.length > 0),
+    verbsPrepositions: content.verbsPrepositions.filter((v) =>
+      matchesChapter(v.chapter)
+    ),
+    synonymsAntonyms: content.synonymsAntonyms.filter((p) =>
+      matchesChapter(p.chapter)
+    ),
   };
 }
 
@@ -109,6 +167,13 @@ export function normalizeGermanKey(text: string): string {
 
 function makeId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function parseChapterNumber(value: unknown): number | undefined {
+  if (typeof value === 'number' && value >= 1 && value <= 10) {
+    return Math.floor(value);
+  }
+  return undefined;
 }
 
 function normalizeVocabularyInput(
@@ -179,6 +244,7 @@ function normalizeVocabularyInput(
       typeof raw.prepositionCase === 'string' ? raw.prepositionCase.trim() : undefined,
     tip: typeof raw.tip === 'string' ? raw.tip.trim() : undefined,
     batchId,
+    chapter: parseChapterNumber(raw.chapter),
   };
 }
 
@@ -186,7 +252,6 @@ export function mergeStudyContent(
   seed: StudyContent,
   custom: StudyContent
 ): StudyContent {
-  // Merge vocabulary (dedup by normalized German word)
   const vocabMap = new Map<string, VocabularyItem>();
   for (const item of [...seed.vocabulary, ...custom.vocabulary]) {
     const key = normalizeGermanKey(item.word);
@@ -195,7 +260,6 @@ export function mergeStudyContent(
     }
   }
 
-  // Merge grammar topics by id or lowercase title
   const grammarList: GrammarTopic[] = seed.grammar.map((t) => ({
     ...t,
     examples: [...t.examples],
@@ -233,7 +297,6 @@ export function mergeStudyContent(
     }
   }
 
-  // Merge Redemittel categories by id or lowercase title
   const redemittelList: RedemittelCategory[] = seed.redemittel.map((c) => ({
     ...c,
     exercises: [...c.exercises],
@@ -275,7 +338,6 @@ export function mergeStudyContent(
     }
   }
 
-  // Merge verbs & prepositions
   const verbMap = new Map<string, VerbPrepositionItem>();
   for (const item of [...seed.verbsPrepositions, ...custom.verbsPrepositions]) {
     const key = `${item.verb.trim().toLowerCase()}|${item.preposition.trim().toLowerCase()}`;
@@ -284,7 +346,6 @@ export function mergeStudyContent(
     }
   }
 
-  // Merge synonyms & antonyms
   const synMap = new Map<string, SynonymAntonymPair>();
   for (const pair of [...seed.synonymsAntonyms, ...custom.synonymsAntonyms]) {
     const words = [
@@ -312,7 +373,14 @@ export function importJsonBatch(
   currentCustom: StudyContent,
   defaultBatchId: string
 ): { nextCustom: StudyContent; summary: ImportSummary } {
-  const parsed: unknown = JSON.parse(jsonText);
+  // Strip optional markdown ```json fences if pasted straight from Gemini
+  const cleanedText = jsonText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  const parsed: unknown = JSON.parse(cleanedText);
   const mergedBefore = mergeStudyContent(currentSeed, currentCustom);
 
   const summary: ImportSummary = {
@@ -344,14 +412,12 @@ export function importJsonBatch(
     synonymsAntonyms: [...currentCustom.synonymsAntonyms],
   };
 
-  // Accept either a top-level array (assumed vocabulary) or a structured object
   const payload: Record<string, unknown> = Array.isArray(parsed)
     ? { vocabulary: parsed }
     : typeof parsed === 'object' && parsed !== null
       ? (parsed as Record<string, unknown>)
       : {};
 
-  // 1. Vocabulary
   if (Array.isArray(payload.vocabulary)) {
     const existingKeys = new Set(
       mergedBefore.vocabulary.map((v) => normalizeGermanKey(v.word))
@@ -374,7 +440,6 @@ export function importJsonBatch(
     }
   }
 
-  // 2. Grammar
   if (Array.isArray(payload.grammar)) {
     const existingQuestionKeys = new Set(
       mergedBefore.grammar.flatMap((t) =>
@@ -401,6 +466,7 @@ export function importJsonBatch(
             options: q.options,
             correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : 0,
             explanationEn: q.explanationEn?.trim() || '',
+            chapter: parseChapterNumber(q.chapter ?? t.chapter),
           });
           summary.grammarAdded += 1;
         }
@@ -419,6 +485,7 @@ export function importJsonBatch(
             title: t.title.trim(),
             germanSubtitle: t.germanSubtitle?.trim() || 'B2 Beruf Grammatik',
             levelTag: t.levelTag?.trim() || 'B2 Beruf',
+            chapter: parseChapterNumber(t.chapter),
             explanationEn: t.explanationEn?.trim() || '',
             formula: t.formula?.trim(),
             examples: Array.isArray(t.examples) ? t.examples : [],
@@ -429,7 +496,6 @@ export function importJsonBatch(
     }
   }
 
-  // 3. Redemittel
   if (Array.isArray(payload.redemittel)) {
     const existingExKeys = new Set(
       mergedBefore.redemittel.flatMap((c) =>
@@ -466,6 +532,7 @@ export function importJsonBatch(
             options: ex.options,
             correctIndex: typeof ex.correctIndex === 'number' ? ex.correctIndex : 0,
             tipEn: ex.tipEn?.trim() || '',
+            chapter: parseChapterNumber(ex.chapter),
           });
           summary.redemittelAdded += 1;
         }
@@ -483,6 +550,7 @@ export function importJsonBatch(
             id: dial.id || makeId('rede-dial'),
             title: dial.title.trim(),
             contextEn: dial.contextEn?.trim() || '',
+            chapter: parseChapterNumber(dial.chapter),
             lines: dial.lines,
           });
           summary.redemittelAdded += 1;
@@ -511,7 +579,6 @@ export function importJsonBatch(
     }
   }
 
-  // 4. Verbs & Prepositions
   if (Array.isArray(payload.verbsPrepositions)) {
     const existingKeys = new Set(
       mergedBefore.verbsPrepositions.map(
@@ -541,13 +608,13 @@ export function importJsonBatch(
           fullSentence: v.fullSentence?.trim() || `${v.verb} ${v.preposition} ...`,
           translationEn: v.translationEn?.trim() || '',
           tipEn: v.tipEn?.trim(),
+          chapter: parseChapterNumber(v.chapter),
         });
         summary.verbsAdded += 1;
       }
     }
   }
 
-  // 5. Synonyms & Antonyms
   if (Array.isArray(payload.synonymsAntonyms)) {
     const existingKeys = new Set(
       mergedBefore.synonymsAntonyms.map((p) => {
@@ -579,6 +646,7 @@ export function importJsonBatch(
           wordB: p.wordB.trim(),
           meaningEn: p.meaningEn?.trim() || '',
           exampleDe: p.exampleDe?.trim(),
+          chapter: parseChapterNumber(p.chapter),
         });
         summary.synonymsAdded += 1;
       }
@@ -593,17 +661,20 @@ export interface BackupPayload {
   exportedAt: string;
   progress: StudyProgress;
   customContent: StudyContent;
+  selectedChapters?: number[];
 }
 
 export function createBackupPayload(
   progress: StudyProgress,
-  customContent: StudyContent
+  customContent: StudyContent,
+  selectedChapters: number[]
 ): BackupPayload {
   return {
     version: 1,
     exportedAt: new Date().toISOString(),
     progress,
     customContent,
+    selectedChapters,
   };
 }
 
@@ -625,6 +696,9 @@ export function parseBackupPayload(jsonText: string): BackupPayload {
       ...EMPTY_CONTENT,
       ...parsed.customContent,
     },
+    selectedChapters: Array.isArray(parsed.selectedChapters)
+      ? parsed.selectedChapters
+      : undefined,
   };
 }
 
@@ -639,22 +713,7 @@ export const GEMINI_JSON_TEMPLATE = `{
       "example": "In der Hochsaison müssen wir manchmal Überstunden abbauen oder auszahlen lassen.",
       "exampleTranslation": "During peak season we sometimes have to take time off for overtime or get paid for it.",
       "tip": "Collocations: 'Überstunden machen / leisten / abbauen'.",
-      "batchId": "Kapitel 2 - 2026-12-19"
-    }
-  ],
-  "grammar": [
-    {
-      "id": "konnektoren",
-      "title": "Konnektoren",
-      "questions": [
-        {
-          "prompt": "___ der engen Frist hat das Team hervorragende Arbeit geleistet.",
-          "translationEn": "Despite the tight deadline, the team did outstanding work.",
-          "options": ["Trotz", "Obwohl", "Weil", "Deshalb"],
-          "correctIndex": 0,
-          "explanationEn": "'Trotz' is a preposition taking Genitiv ('der engen Frist')."
-        }
-      ]
+      "batchId": "Kapitel 3 - Meine Notizen"
     }
   ],
   "verbsPrepositions": [
@@ -678,3 +737,51 @@ export const GEMINI_JSON_TEMPLATE = `{
     }
   ]
 }`;
+
+export const GEMINI_PHOTO_PROMPT = `Extract the key German B2 Beruf vocabulary, grammar quiz items, verbs with prepositions, and synonym/antonym pairs from the attached photo(s) of my class notes or worksheet.
+
+Return ONLY valid JSON (no extra commentary) matching this exact schema:
+{
+  "vocabulary": [
+    {
+      "word": "Antrag",
+      "article": "der",
+      "plural": "die Anträge",
+      "partOfSpeech": "Nomen",
+      "meaning": "application, formal request",
+      "example": "Simple original B1-B2 German workplace sentence.",
+      "exampleTranslation": "English translation of the example sentence.",
+      "praeteritum": "(for verbs only, e.g. reichte ein)",
+      "perfekt": "(for verbs only, e.g. hat eingereicht)",
+      "prepositionCase": "(if relevant, e.g. auf + Akkusativ)",
+      "tip": "Short English tip for tricky collocations.",
+      "batchId": "My Class Notes - YYYY-MM-DD"
+    }
+  ],
+  "verbsPrepositions": [
+    {
+      "verb": "sich bewerben",
+      "meaningEn": "to apply for",
+      "preposition": "um",
+      "grammaticalCase": "Akkusativ",
+      "distractorPrepositions": ["für", "an", "über"],
+      "sentenceWithBlank": "Ich bewerbe mich ___ eine Stelle.",
+      "fullSentence": "Ich bewerbe mich um eine Stelle.",
+      "translationEn": "I am applying for a position.",
+      "tipEn": "Short grammar note in English."
+    }
+  ],
+  "synonymsAntonyms": [
+    {
+      "mode": "synonym",
+      "wordA": "einreichen",
+      "wordB": "abgeben",
+      "meaningEn": "to submit / hand in"
+    }
+  ]
+}
+
+Rules:
+- For nouns, ALWAYS put the article ("der", "die", "das", or "die (Pl.)") in "article" and omit it from "word".
+- Keep all meanings, tips, and translations in clear English.
+- Omit any top-level array if the image has no items for that category.`;

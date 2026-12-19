@@ -2,59 +2,124 @@
   {
     "id": "formal-email",
     "title": "Formal Email",
-    "germanTitle": "Formelle E-Mail (z. B. Beschwerde / Anfrage)",
-    "descriptionEn": "Polite, professional phrasing for writing to HR, clients, suppliers, or managers in the B2 Beruf Schreiben exam.",
+    "germanTitle": "Formelle E-Mail (Anfrage, Termin, Beschwerde, Kündigung)",
+    "descriptionEn": "Polite, exam-ready business email phrasing across all Aspekte Beruf B2 chapters.",
     "exercises": [
       {
-        "id": "rede-email-1",
-        "situationEn": "You want to refer back to a previous telephone conversation at the start of a formal email.",
-        "promptDe": "Welcher Einstieg passt am besten für eine formelle E-Mail?",
+        "id": "rede-email-k1",
+        "chapter": 1,
+        "situationEn": "You want to politely ask an official agency for information regarding the recognition of your degree.",
+        "promptDe": "Welche höfliche Anfrage passt für eine formelle E-Mail an eine Behörde?",
         "options": [
-          "Vielen Dank für das freundliche Telefonat von heute Vormittag.",
-          "Danke fürs Quatschen vorhin am Telefon!",
-          "Ich schreibe dir wegen dem Telefon.",
-          "Hallo nochmal, wie besprochen am Handy."
+          "Ich wäre Ihnen sehr dankbar, wenn Sie mir mitteilen könnten, welche Unterlagen für die Anerkennung erforderlich sind.",
+          "Schicken Sie mir einfach alle Infos über meinen Abschluss!",
+          "Hi, kannst du mir sagen, was ich fürs Amt brauche?",
+          "Ich brauche sofort meine Anerkennung, bitte schnell antworten."
         ],
         "correctIndex": 0,
-        "tipEn": "'Vielen Dank für das freundliche Telefonat...' is natural, polite, and scores high for Register (Angemessenheit)."
+        "tipEn": "'Ich wäre Ihnen sehr dankbar, wenn Sie mir mitteilen könnten, ...' is top-level formal register for Kapitel 1."
       },
       {
-        "id": "rede-email-2",
-        "situationEn": "You need to politely ask a supplier to resolve a delayed delivery by Friday.",
-        "promptDe": "Welche Formulierung ist höflich, aber verbindlich?",
+        "id": "rede-email-k2",
+        "chapter": 2,
+        "situationEn": "You need to politely ask HR to reschedule your job interview to another day.",
+        "promptDe": "Wie bitten Sie professionell um eine Terminverschiebung?",
         "options": [
-          "Ich bitte Sie darum, die Lieferung bis spätestens Freitag sicherzustellen.",
-          "Schicken Sie mir die Sachen sofort bis Freitag!",
-          "Es wäre vielleicht irgendwie nett, wenn es mal kommt.",
-          "Ihr müsst das Paket bis Freitag liefern."
+          "Leider bin ich am Dienstag verhindert. Wäre es möglich, das Vorstellungsgespräch auf Donnerstag zu verschieben?",
+          "Dienstag passt mir gar nicht, machen wir Donnerstag.",
+          "Ich kann am Dienstag nicht kommen, tschüss.",
+          "Verschieben Sie bitte einfach den Termin."
         ],
         "correctIndex": 0,
-        "tipEn": "Use 'Ich bitte Sie darum, ... zu + Infinitiv' to set clear, polite deadlines in formal complaints."
+        "tipEn": "'Leider bin ich verhindert' + 'Wäre es möglich, ... auf [Tag] zu verschieben?' is the gold standard in Kapitel 2."
+      },
+      {
+        "id": "rede-email-k7",
+        "chapter": 7,
+        "situationEn": "A supplier's delivery arrived damaged and you want to request a replacement or discount by Friday.",
+        "promptDe": "Welche Formulierung ist in einer Reklamation höflich, aber verbindlich?",
+        "options": [
+          "Wir bitten Sie darum, uns bis spätestens Freitag eine einwandfreie Ersatzlieferung zukommen zu lassen.",
+          "Eure Ware ist kaputt, schickt sofort neue Sachen!",
+          "Es wäre irgendwie nett, wenn irgendwann Ersatz kommt.",
+          "Ich will mein Geld jetzt sofort zurück haben!"
+        ],
+        "correctIndex": 0,
+        "tipEn": "'Wir bitten Sie darum, ... bis spätestens [Frist] ... zu + Infinitiv' sets a firm, professional deadline (Kapitel 7)."
+      },
+      {
+        "id": "rede-email-k9",
+        "chapter": 9,
+        "situationEn": "You are writing a formal resignation letter and want to end professionally while requesting a work reference.",
+        "promptDe": "Welcher Schlusssatz passt in eine schriftliche Kündigung?",
+        "options": [
+          "Ich danke Ihnen für die gute Zusammenarbeit und bitte um die Ausstellung eines qualifizierten Arbeitszeugnisses.",
+          "Danke für alles, ich gehe dann mal und brauche noch ein Zeugnis.",
+          "Ich kündige sofort, geben Sie mir meine Papiere.",
+          "Es hat mir nicht mehr gefallen, schicken Sie das Zeugnis."
+        ],
+        "correctIndex": 0,
+        "tipEn": "Always request 'eine schriftliche Kündigungsbestätigung' and 'ein qualifiziertes Arbeitszeugnis' (Kapitel 9)."
+      },
+      {
+        "id": "rede-email-k10",
+        "chapter": 10,
+        "situationEn": "You want to formally file an objection (Widerspruch) against an administrative notice.",
+        "promptDe": "Wie leiten Sie einen formellen Widerspruch gegen einen Bescheid ein?",
+        "options": [
+          "Hiermit lege ich fristgerecht Widerspruch gegen Ihren Bescheid vom 12. Mai ein.",
+          "Ihr Bescheid gefällt mir nicht, ich bin dagegen.",
+          "Hallo Amt, das stimmt so nicht, bitte ändern.",
+          "Ich will das nicht akzeptieren, machen Sie es neu."
+        ],
+        "correctIndex": 0,
+        "tipEn": "'Hiermit lege ich fristgerecht Widerspruch gegen Ihren Bescheid vom [Datum] ein' is exact official German (Kapitel 10)."
       }
     ],
     "dialogues": [
       {
-        "id": "rede-email-dial-1",
-        "title": "Terminverschiebung (Rescheduling an Appointment)",
-        "contextEn": "Short formal email exchange between a project coordinator and a client.",
+        "id": "rede-email-dial-k2",
+        "chapter": 2,
+        "title": "K2: Terminverschiebung beim Vorstellungsgespräch",
+        "contextEn": "Polite email exchange rescheduling an interview with HR.",
         "lines": [
           {
-            "speaker": "Absender",
-            "de": "Sehr geehrte Frau Weber, leider muss ich unseren Termin am Donnerstag aus dringenden betrieblichen Gründen verschieben.",
-            "en": "Dear Ms. Weber, unfortunately I have to reschedule our appointment on Thursday due to urgent operational reasons.",
-            "highlightPhrase": "aus dringenden betrieblichen Gründen verschieben"
+            "speaker": "Bewerberin",
+            "de": "Sehr geehrte Frau Weber, vielen Dank für die freundliche Einladung zum Vorstellungsgespräch.",
+            "en": "Dear Ms. Weber, thank you very much for the kind invitation to the job interview.",
+            "highlightPhrase": "vielen Dank für die freundliche Einladung"
           },
           {
-            "speaker": "Absender",
-            "de": "Wäre es Ihnen möglich, das Gespräch stattdessen am Montag um 10:00 Uhr zu führen?",
-            "en": "Would it be possible for you to hold the meeting on Monday at 10:00 AM instead?",
-            "highlightPhrase": "Wäre es Ihnen möglich, ... zu führen?"
+            "speaker": "Bewerberin",
+            "de": "Leider bin ich am Donnerstag aus dringenden beruflichen Gründen verhindert. Wäre es Ihnen möglich, das Gespräch auf Montagvormittag zu verschieben?",
+            "en": "Unfortunately I am unavailable on Thursday for urgent work reasons. Would it be possible for you to reschedule the meeting to Monday morning?",
+            "highlightPhrase": "Wäre es Ihnen möglich, ... zu verschieben?"
           },
           {
-            "speaker": "Antwort",
-            "de": "Vielen Dank für Ihre rechtzeitige Nachricht. Der Alternativtermin am Montag passt mir sehr gut.",
-            "en": "Thank you for your timely message. The alternative appointment on Monday works very well for me.",
+            "speaker": "Personalabteilung",
+            "de": "Vielen Dank für Ihre rechtzeitige Nachricht. Der Alternativtermin am Montag um 10:00 Uhr passt uns sehr gut.",
+            "en": "Thank you for your timely message. The alternative appointment on Monday at 10:00 AM works very well for us.",
             "highlightPhrase": "Vielen Dank für Ihre rechtzeitige Nachricht."
+          }
+        ]
+      },
+      {
+        "id": "rede-email-dial-k7",
+        "chapter": 7,
+        "title": "K7: Reklamation & kulante Lösung",
+        "contextEn": "Customer complaining about delayed goods and receiving a professional response.",
+        "lines": [
+          {
+            "speaker": "Kunde",
+            "de": "Sehr geehrte Damen und Herren, leider mussten wir feststellen, dass zwei Pakete unserer Bestellung vom 3. März beschädigt eingetroffen sind.",
+            "en": "Dear Sir or Madam, unfortunately we had to note that two parcels from our order of March 3 arrived damaged.",
+            "highlightPhrase": "leider mussten wir feststellen, dass ..."
+          },
+          {
+            "speaker": "Lieferant",
+            "de": "Wir bitten um Entschuldigung für die entstandenen Unannehmlichkeiten und veranlassen umgehend eine kostenlose Ersatzlieferung.",
+            "en": "We apologize for the inconvenience caused and are immediately arranging a free replacement delivery.",
+            "highlightPhrase": "für die entstandenen Unannehmlichkeiten"
           }
         ]
       }
@@ -63,53 +128,104 @@
   {
     "id": "forum-post",
     "title": "Forum Post",
-    "germanTitle": "Forumsbeitrag (Intranet / Mitarbeiterforum)",
-    "descriptionEn": "Constructive, semi-formal tone for company intranet posts: giving opinions, weighing pros/cons, and making suggestions.",
+    "germanTitle": "Forumsbeitrag (Betriebsforum / Intranet)",
+    "descriptionEn": "Constructive semi-formal posts for company intranet discussions, weighing pros/cons and proposing practical ideas.",
     "exercises": [
       {
-        "id": "rede-forum-1",
-        "situationEn": "You want to introduce a practical suggestion in a company intranet discussion about flexible working hours.",
-        "promptDe": "Wie leiten Sie einen konstruktiven Vorschlag ein?",
+        "id": "rede-forum-k1",
+        "chapter": 1,
+        "situationEn": "In your company intranet forum about commuting vs. relocating, you want to express a balanced view.",
+        "promptDe": "Welche Übergangsphrase passt am besten in einen Forumsbeitrag?",
         "options": [
-          "Aus meiner Sicht wäre es sinnvoll, eine dreimonatige Testphase einzuführen.",
-          "Man muss das jetzt einfach sofort ändern.",
-          "Ich habe keine Ahnung, aber macht mal Homeoffice.",
-          "Das ist total blöd, wir brauchen neue Regeln."
+          "Einerseits spart man durch das Pendeln hohe Mietkosten, andererseits kostet der lange Arbeitsweg viel Energie.",
+          "Pendeln ist einfach doof, zieht halt alle um.",
+          "Mir ist es egal, wie andere zur Arbeit kommen.",
+          "Ich habe keine Meinung dazu."
         ],
         "correctIndex": 0,
-        "tipEn": "'Aus meiner Sicht wäre es sinnvoll, ... zu + Infinitiv' combines opinion + Konjunktiv II constructively."
+        "tipEn": "'Einerseits ..., andererseits ...' shows balanced B2 argumentation (Kapitel 1: Pendeln oder umziehen?)."
       },
       {
-        "id": "rede-forum-2",
-        "situationEn": "You want to acknowledge another colleague's point before adding a limitation.",
-        "promptDe": "Welche Übergangsphrase passt in einen Forumsbeitrag?",
+        "id": "rede-forum-k3",
+        "chapter": 3,
+        "situationEn": "You want to suggest a mentoring buddy program for new employees during probation in the company forum.",
+        "promptDe": "Wie formulieren Sie einen konstruktiven Vorschlag im Intranet?",
         "options": [
-          "Einerseits stimme ich dem Vorschlag zu, andererseits sollten wir die Erreichbarkeit für Kunden bedenken.",
-          "Du hast unrecht, weil Kunden anrufen.",
-          "Mir ist das eigentlich egal, Hauptsache ich habe frei.",
-          "Das stimmt überhaupt nicht."
+          "Aus meiner Sicht wäre es sinnvoll, für alle neuen Kolleginnen und Kollegen eine Patenschaft während der Einarbeitung einzuführen.",
+          "Die Firma muss das ab morgen sofort so machen.",
+          "Neue Leute kapieren hier sowieso nichts ohne Hilfe.",
+          "Ich schlage nichts vor, schaut einfach selbst."
         ],
         "correctIndex": 0,
-        "tipEn": "'Einerseits ..., andererseits ...' is a gold-standard B2 structure for balanced argumentation."
+        "tipEn": "'Aus meiner Sicht wäre es sinnvoll, ... einzuführen' combines opinion + Konjunktiv II constructively (Kapitel 3)."
+      },
+      {
+        "id": "rede-forum-k6",
+        "chapter": 6,
+        "situationEn": "In a forum thread about teambuilding events, you want to agree with a colleague and add a practical addition.",
+        "promptDe": "Wie knüpfen Sie höflich an einen vorherigen Beitrag an?",
+        "options": [
+          "Da stimme ich dir vollkommen zu. Ergänzend möchte ich anregen, das Event innerhalb der regulären Arbeitszeit stattfinden zu lassen.",
+          "Du hast recht, aber ich will am Wochenende nicht kommen!",
+          "Das ist eine gute Idee, egal wann.",
+          "Niemand hat Lust auf Teambuilding nach Feierabend."
+        ],
+        "correctIndex": 0,
+        "tipEn": "'Ergänzend möchte ich anregen, ...' is an elegant B2 way to build on another colleague's point (Kapitel 6)."
+      },
+      {
+        "id": "rede-forum-k9",
+        "chapter": 9,
+        "situationEn": "You are posting a suggestion to the Betriebsrat about workplace health promotion (Gesundheitsförderung).",
+        "promptDe": "Welcher Satz passt für einen konstruktiven Beitrag zur Gesundheitsförderung?",
+        "options": [
+          "Meiner Erfahrung nach würden höhenverstellbare Schreibtische Rückenschmerzen deutlich vorbeugen.",
+          "Unsere Stühle sind schrecklich, kauft sofort neue!",
+          "Gesundheit ist mir am Arbeitsplatz nicht wichtig.",
+          "Alle haben hier Rückenschmerzen, das geht so nicht."
+        ],
+        "correctIndex": 0,
+        "tipEn": "'Meiner Erfahrung nach würden ... vorbeugen' grounds your proposal in real workplace experience (Kapitel 9)."
       }
     ],
     "dialogues": [
       {
-        "id": "rede-forum-dial-1",
-        "title": "Mitarbeiterforum: Homeoffice-Regelung",
-        "contextEn": "Two colleagues exchanging views on a company intranet thread.",
+        "id": "rede-forum-dial-k1",
+        "chapter": 1,
+        "title": "K1: Betriebsforum — Pendeln oder Homeoffice?",
+        "contextEn": "Two colleagues exchanging constructive views in the company intranet.",
         "lines": [
           {
             "speaker": "Beitrag 1",
-            "de": "Meiner Erfahrung nach steigert mobiles Arbeiten die Konzentration, sofern klare Kommunikationszeiten vereinbart werden.",
-            "en": "In my experience, remote work increases concentration, provided clear communication hours are agreed upon.",
-            "highlightPhrase": "Meiner Erfahrung nach ... sofern"
+            "de": "Meiner Erfahrung nach entlasten zwei Homeoffice-Tage pro Woche vor allem Mitarbeitende mit langem Arbeitsweg.",
+            "en": "In my experience, two remote work days per week particularly relieve employees with a long commute.",
+            "highlightPhrase": "Meiner Erfahrung nach entlasten ..."
           },
           {
             "speaker": "Kommentar",
-            "de": "Da gebe ich dir vollkommen recht. Ergänzend möchte ich vorschlagen, einmal pro Woche einen gemeinsamen Teamtag im Büro einzuplanen.",
-            "en": "I completely agree with you on that. In addition, I would like to suggest scheduling one shared team day in the office per week.",
-            "highlightPhrase": "Ergänzend möchte ich vorschlagen, ..."
+            "de": "Da gebe ich dir recht. Gleichzeitig sollten wir darauf achten, dass an mindestens zwei Tagen das gesamte Team vor Ort ist.",
+            "en": "I agree with you on that. At the same time, we should make sure the entire team is on-site on at least two days.",
+            "highlightPhrase": "Gleichzeitig sollten wir darauf achten, dass ..."
+          }
+        ]
+      },
+      {
+        "id": "rede-forum-dial-k9",
+        "chapter": 9,
+        "title": "K9: Intranet — Betriebliche Gesundheitsförderung",
+        "contextEn": "Proposing health measures to colleagues and the works council.",
+        "lines": [
+          {
+            "speaker": "Kollegin A",
+            "de": "Ich würde es sehr begrüßen, wenn unser Betrieb einmal wöchentlich einen kurzen Rückenkurs in der Mittagspause anbieten könnte.",
+            "en": "I would greatly welcome it if our company could offer a short back-exercise class once a week during the lunch break.",
+            "highlightPhrase": "Ich würde es sehr begrüßen, wenn ..."
+          },
+          {
+            "speaker": "Betriebsrat",
+            "de": "Vielen Dank für die wertvolle Anregung! Wir nehmen diesen Punkt gern auf die Tagesordnung unserer nächsten Sitzung auf.",
+            "en": "Thank you for the valuable suggestion! We will gladly add this item to the agenda of our next meeting.",
+            "highlightPhrase": "Wir nehmen diesen Punkt gern auf die Tagesordnung auf."
           }
         ]
       }
@@ -118,53 +234,104 @@
   {
     "id": "discussion",
     "title": "Discussion",
-    "germanTitle": "Diskussion & Lösungsfindung im Team",
-    "descriptionEn": "Agreeing, politely disagreeing, asking for clarification, and reaching compromises in workplace meetings.",
+    "germanTitle": "Diskussion, Meetings & Konfliktgespräche",
+    "descriptionEn": "Agreeing, politely disagreeing, handling technical issues in calls, and reaching compromises in team meetings.",
     "exercises": [
       {
-        "id": "rede-disc-1",
-        "situationEn": "You want to politely disagree with a colleague's proposal during a team discussion.",
-        "promptDe": "Wie widersprechen Sie höflich und professionell?",
+        "id": "rede-disc-k3",
+        "chapter": 3,
+        "situationEn": "During onboarding on your first week, a colleague explains a process quickly and you want to clarify politely.",
+        "promptDe": "Wie sichern Sie im Gespräch höflich Ihr Verständnis?",
         "options": [
-          "Ich verstehe deinen Ansatz, habe aber Bedenken bezüglich der zusätzlichen Kosten.",
-          "Das ist eine schlechte Idee und funktioniert nie.",
+          "Wenn ich Sie richtig verstanden habe, trage ich die Daten zuerst im System ein und informiere dann die Buchhaltung – stimmt das?",
+          "Ich habe überhaupt nichts verstanden, reden Sie langsamer!",
+          "Keine Ahnung, was Sie meinen.",
+          "Wiederholen Sie das einfach nochmal."
+        ],
+        "correctIndex": 0,
+        "tipEn": "'Wenn ich Sie richtig verstanden habe, ... – stimmt das?' is a polite B2 comprehension check (Kapitel 3)."
+      },
+      {
+        "id": "rede-disc-k4",
+        "chapter": 4,
+        "situationEn": "You want to politely disagree with a colleague's suggestion during a team meeting.",
+        "promptDe": "Wie widersprechen Sie sachlich und professionell?",
+        "options": [
+          "Ich verstehe deinen Ansatz, habe aber Bedenken bezüglich des engen Zeitplans.",
+          "Das ist eine total schlechte Idee und klappt nie.",
           "Nein, das machen wir auf keinen Fall so.",
           "Hast du überhaupt nachgedacht?"
         ],
         "correctIndex": 0,
-        "tipEn": "'Ich verstehe deinen Ansatz, habe aber Bedenken bezüglich + Genitiv' validates the speaker first before raising an objection."
+        "tipEn": "Validate first ('Ich verstehe deinen Ansatz'), then raise your objection neutrally ('habe aber Bedenken bezüglich + Genitiv') (Kapitel 4)."
       },
       {
-        "id": "rede-disc-2",
-        "situationEn": "You want to propose a compromise so the team can agree.",
-        "promptDe": "Welcher Satz hilft bei der Einigung?",
+        "id": "rede-disc-k6",
+        "chapter": 6,
+        "situationEn": "During an online video conference, your colleague's audio cuts out.",
+        "promptDe": "Wie weisen Sie höflich auf ein technisches Problem in einer Online-Konferenz hin?",
         "options": [
-          "Als Kompromiss könnten wir beide Ideen kombinieren und nächste Woche auswerten.",
-          "Wir machen es einfach so, wie ich es sage.",
-          "Dann diskutieren wir halt gar nicht mehr.",
-          "Ich will keinen Kompromiss."
+          "Entschuldigung, die Verbindung war gerade kurz unterbrochen. Könnten Sie den letzten Satz bitte noch einmal wiederholen?",
+          "Hallo?! Man hört gar nichts, dein Mikro ist kaputt!",
+          "Ich verstehe kein Wort, mach mal Internet an.",
+          "Das nervt, wir brechen das Meeting ab."
         ],
         "correctIndex": 0,
-        "tipEn": "'Als Kompromiss könnten wir ...' signals teamwork and moves the discussion toward a decision."
+        "tipEn": "Exact Kapitel 6 Kommunikation im Beruf phrase: 'die Verbindung war kurz unterbrochen'."
+      },
+      {
+        "id": "rede-disc-k8",
+        "chapter": 8,
+        "situationEn": "You need to ask a colleague if they can swap shifts with you on the duty roster (Dienstplan).",
+        "promptDe": "Wie fragen Sie kollegial nach einem Schichttausch?",
+        "options": [
+          "Wäre es dir eventuell möglich, am Freitag meine Spätschicht zu übernehmen? Im Gegenzug springe ich nächste Woche gern für dich ein.",
+          "Mach du am Freitag meine Schicht, ich habe keine Zeit.",
+          "Ich komme am Freitag nicht, trag dich ein.",
+          "Tausch mal bitte sofort mit mir."
+        ],
+        "correctIndex": 0,
+        "tipEn": "Offering reciprocity ('Im Gegenzug springe ich gern für dich ein') makes shift-swap dialogues sound natural and cooperative (Kapitel 8)."
       }
     ],
     "dialogues": [
       {
-        "id": "rede-disc-dial-1",
-        "title": "Meeting: Weiterbildungsbudget",
-        "contextEn": "Negotiating between an online course and an in-person workshop.",
+        "id": "rede-disc-dial-k4",
+        "chapter": 4,
+        "title": "K4: Kompromissfindung im Meeting",
+        "contextEn": "Two colleagues resolving a disagreement over a project timeline.",
         "lines": [
           {
             "speaker": "Kollege A",
-            "de": "Ich bin der Ansicht, dass ein Präsenzseminar den Austausch im Team deutlich stärker fördert.",
-            "en": "I am of the opinion that an in-person seminar promotes exchange within the team much more strongly.",
+            "de": "Ich bin der Ansicht, dass wir die neue Software erst nach einer ausführlichen Schulung einführen sollten.",
+            "en": "I am of the opinion that we should only launch the new software after thorough training.",
             "highlightPhrase": "Ich bin der Ansicht, dass ..."
           },
           {
             "speaker": "Kollegin B",
-            "de": "Das ist ein wichtiger Punkt. Allerdings sparen wir mit einem Online-Kurs Reisekosten. Könnten wir uns auf ein hybrides Format einigen?",
-            "en": "That is an important point. However, we save travel costs with an online course. Could we agree on a hybrid format?",
-            "highlightPhrase": "Könnten wir uns auf ... einigen?"
+            "de": "Das ist ein wichtiger Punkt. Als Kompromiss könnten wir nächste Woche mit einer kleinen Pilotgruppe starten und parallel die Schulung planen.",
+            "en": "That is an important point. As a compromise, we could start next week with a small pilot group and plan the training in parallel.",
+            "highlightPhrase": "Als Kompromiss könnten wir ..."
+          }
+        ]
+      },
+      {
+        "id": "rede-disc-dial-k6",
+        "chapter": 6,
+        "title": "K6: Technische Störung im Online-Meeting",
+        "contextEn": "Handling a frozen screen and audio drop professionally.",
+        "lines": [
+          {
+            "speaker": "Teilnehmerin",
+            "de": "Darf ich kurz unterbrechen? Ihr Bild ist eingefroren und der Ton kommt leider abgehackt an.",
+            "en": "May I briefly interrupt? Your video has frozen and the audio is unfortunately coming through choppy.",
+            "highlightPhrase": "Darf ich kurz unterbrechen? Ihr Bild ist eingefroren"
+          },
+          {
+            "speaker": "Moderator",
+            "de": "Vielen Dank für den Hinweis! Ich schalte kurz meine Kamera aus, damit die Tonqualität stabil bleibt.",
+            "en": "Thank you for pointing that out! I will briefly turn off my camera so the audio quality stays stable.",
+            "highlightPhrase": "Vielen Dank für den Hinweis!"
           }
         ]
       }
@@ -173,59 +340,110 @@
   {
     "id": "sprechen-2-3",
     "title": "Sprechen Teil 2/3",
-    "germanTitle": "Sprechen Teil 2 (Vortrag) & Teil 3 (Lösungsgespräch)",
-    "descriptionEn": "Exam-ready transition phrases for presenting a work topic clearly (Teil 2) and solving a workplace problem together (Teil 3).",
+    "germanTitle": "Sprechen Teil 2 (Kurzvortrag) & Teil 3 (Lösungsgespräch)",
+    "descriptionEn": "Structured exam transitions for presenting a work topic (Teil 2) and solving a workplace problem together (Teil 3).",
     "exercises": [
       {
-        "id": "rede-sp-1",
-        "situationEn": "You are starting your short workplace presentation in Sprechen Teil 2 and want to outline your structure.",
-        "promptDe": "Welche Formulierung strukturiert Ihren Vortrag professionell?",
+        "id": "rede-sp-k2",
+        "chapter": 2,
+        "situationEn": "You are starting your short workplace presentation in Sprechen Teil 2 and want to outline your structure clearly.",
+        "promptDe": "Welche Einleitung strukturiert Ihren Kurzvortrag professionell?",
         "options": [
-          "Zunächst möchte ich kurz das Thema vorstellen, anschließend gehe ich auf meine eigenen Erfahrungen ein.",
-          "Ich rede jetzt einfach über Arbeit und dann bin ich fertig.",
+          "Zunächst möchte ich das Thema kurz vorstellen, anschließend gehe ich auf meine eigenen Erfahrungen ein und ziehe abschließend ein Fazit.",
+          "Ich rede jetzt einfach über meinen Beruf und dann bin ich fertig.",
           "Also, keine Ahnung, ich fange mal irgendwo an.",
-          "Das Thema ist langweilig, aber ich erkläre es."
+          "Ich habe mich nicht vorbereitet, aber ich sage etwas."
         ],
         "correctIndex": 0,
-        "tipEn": "Signposting with 'Zunächst ... anschließend ... abschließend' gives examiners instant clarity in Sprechen Teil 2."
+        "tipEn": "Signposting with 'Zunächst ... anschließend ... abschließend' scores high for coherence in Sprechen Teil 2."
       },
       {
-        "id": "rede-sp-2",
-        "situationEn": "In Sprechen Teil 3, you want to summarize the agreed solution at the end of the conversation.",
-        "promptDe": "Wie fassen Sie das Ergebnis am Ende zusammen?",
+        "id": "rede-sp-k5",
+        "chapter": 5,
+        "situationEn": "During a product presentation (Kapitel 5 / Sprechen Teil 2), you want to highlight the biggest benefit for customers.",
+        "promptDe": "Wie heben Sie einen entscheidenden Vorteil in einer Präsentation hervor?",
         "options": [
-          "Fassen wir kurz zusammen: Wir teilen die Aufgaben auf und informieren die Teamleitung heute Nachmittag.",
-          "Okay, tschüss, alles klar.",
-          "Gut, dann mach du mal alles allein.",
-          "Ich glaube, wir sind fertig oder so."
+          "Ein besonders großer Vorteil dieses Produkts liegt darin, dass es den Arbeitsaufwand um die Hälfte reduziert.",
+          "Das Produkt ist halt irgendwie ganz okay.",
+          "Kaufen Sie es einfach, weil es neu ist.",
+          "Ich weiß nicht genau, was der Vorteil ist."
         ],
         "correctIndex": 0,
-        "tipEn": "'Fassen wir kurz zusammen: ...' creates a crisp, confident finish for Sprechen Teil 3."
+        "tipEn": "'Ein besonders großer Vorteil liegt darin, dass ...' sounds polished and persuasive (Kapitel 5)."
+      },
+      {
+        "id": "rede-sp-k8",
+        "chapter": 8,
+        "situationEn": "In Sprechen Teil 3, you want to summarize the agreed solution and divide tasks cleanly at the end.",
+        "promptDe": "Wie fassen Sie das vereinbarte Ergebnis am Ende zusammen?",
+        "options": [
+          "Fassen wir kurz zusammen: Ich übernehme die Kundeninformation und du stimmst den neuen Dienstplan mit der Leitung ab. Passt das für dich?",
+          "Okay, tschüss, alles klar.",
+          "Gut, dann mach du mal alles allein.",
+          "Wir sind glaube ich fertig oder so."
+        ],
+        "correctIndex": 0,
+        "tipEn": "'Fassen wir kurz zusammen: ... Passt das für dich?' ensures a confident, collaborative finish in Sprechen Teil 3."
+      },
+      {
+        "id": "rede-sp-k10",
+        "chapter": 10,
+        "situationEn": "At the end of a presentation about future careers and further training (Kapitel 10), you want to conclude and invite questions.",
+        "promptDe": "Welcher Abschluss rundet Ihren Vortrag optimal ab?",
+        "options": [
+          "Zusammenfassend lässt sich sagen, dass lebenslanges Lernen unverzichtbar ist. Vielen Dank für Ihre Aufmerksamkeit – haben Sie noch Fragen?",
+          "Das war's, ich bin jetzt fertig.",
+          "Mehr weiß ich leider nicht mehr.",
+          "Okay, Ende, danke."
+        ],
+        "correctIndex": 0,
+        "tipEn": "'Zusammenfassend lässt sich sagen, dass ...' combines a clean conclusion with a B2 Passiversatzform!"
       }
     ],
     "dialogues": [
       {
-        "id": "rede-sp-dial-1",
-        "title": "Sprechen Teil 3: Ausfall eines Kollegen lösen",
-        "contextEn": "Two colleagues dividing tasks after a team member calls in sick before a client presentation.",
+        "id": "rede-sp-dial-k3",
+        "chapter": 3,
+        "title": "K3 / Sprechen Teil 3: Ausfall eines Kollegen lösen",
+        "contextEn": "Two colleagues dividing tasks after a team member calls in sick before an onboarding session.",
         "lines": [
           {
             "speaker": "Prüfling A",
-            "de": "Wie du weißt, ist Herr Klein heute erkrankt. Lass uns überlegen, wie wir die Kundenpräsentation trotzdem gut vorbereiten können.",
-            "en": "As you know, Mr. Klein is sick today. Let's think about how we can still prepare the client presentation well.",
-            "highlightPhrase": "Lass uns überlegen, wie wir ..."
+            "de": "Wie du weißt, ist Herr Klein heute erkrankt. Lass uns kurz überlegen, wie wir die Einarbeitung der neuen Praktikantin trotzdem gut organisieren können.",
+            "en": "As you know, Mr. Klein is sick today. Let's briefly think about how we can still organize the new intern's onboarding well.",
+            "highlightPhrase": "Lass uns kurz überlegen, wie wir ..."
           },
           {
             "speaker": "Prüfling B",
-            "de": "Ich schlage vor, dass ich die Folien aktualisiere, während du die Zahlen mit dem Vertrieb abstimmst. Passt dir das?",
-            "en": "I suggest that I update the slides while you coordinate the numbers with sales. Does that work for you?",
+            "de": "Ich schlage vor, dass ich ihr heute Vormittag die Abteilungen zeige, während du die Zugangsdaten mit der IT klärst. Passt dir das?",
+            "en": "I suggest that I show her the departments this morning while you sort out the login credentials with IT. Does that work for you?",
             "highlightPhrase": "Ich schlage vor, dass ... Passt dir das?"
           },
           {
             "speaker": "Prüfling A",
-            "de": "Einverstanden! Dann halten wir fest, dass wir uns um 14 Uhr noch einmal kurz absprechen.",
-            "en": "Agreed! Then let's record/note that we will briefly touch base again at 2 PM.",
+            "de": "Einverstanden! Dann halten wir fest, dass wir um 13 Uhr ein kurzes Update austauschen.",
+            "en": "Agreed! Then let's note that we will exchange a quick update at 1 PM.",
             "highlightPhrase": "Dann halten wir fest, dass ..."
+          }
+        ]
+      },
+      {
+        "id": "rede-sp-dial-k5",
+        "chapter": 5,
+        "title": "K5 / Sprechen Teil 2: Kurze Produktpräsentation",
+        "contextEn": "Presenting a workplace tool clearly with structured transitions.",
+        "lines": [
+          {
+            "speaker": "Vortragende",
+            "de": "Heute möchte ich Ihnen unsere neue digitale Dienstplan-App vorstellen, die sich besonders für mittelständische Teams eignet.",
+            "en": "Today I would like to present our new digital shift-planning app, which is especially suited for mid-sized teams.",
+            "highlightPhrase": "Heute möchte ich Ihnen ... vorstellen"
+          },
+          {
+            "speaker": "Vortragende",
+            "de": "Der entscheidende Vorteil besteht darin, dass Schichttausche direkt am Smartphone genehmigt werden können.",
+            "en": "The decisive advantage is that shift swaps can be approved directly on a smartphone.",
+            "highlightPhrase": "Der entscheidende Vorteil besteht darin, dass ..."
           }
         ]
       }

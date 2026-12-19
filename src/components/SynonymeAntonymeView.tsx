@@ -38,6 +38,7 @@ export function SynonymeAntonymeView({
 }: SynonymeAntonymeViewProps) {
   const [mode, setMode] = useState<'synonym' | 'antonym'>('synonym');
   const [shuffleSeed, setShuffleSeed] = useState(1);
+  const [roundIndex, setRoundIndex] = useState(0);
   const [selectedLeftId, setSelectedLeftId] = useState<string | null>(null);
   const [selectedRightId, setSelectedRightId] = useState<string | null>(null);
   const [wrongPair, setWrongPair] = useState<{ left: string; right: string } | null>(
@@ -59,13 +60,21 @@ export function SynonymeAntonymeView({
   const accuracyPercent =
     attempts > 0 ? Math.round((hits / attempts) * 100) : 100;
 
+  const ROUND_SIZE = 6;
+  const totalRounds = Math.max(1, Math.ceil(modePairs.length / ROUND_SIZE));
+  const safeRound = Math.min(roundIndex, totalRounds - 1);
+  const currentRoundPairs = useMemo(() => {
+    const start = safeRound * ROUND_SIZE;
+    return modePairs.slice(start, start + ROUND_SIZE);
+  }, [modePairs, safeRound]);
+
   const leftItems = useMemo(
-    () => deterministicShuffle(modePairs, shuffleSeed),
-    [modePairs, shuffleSeed]
+    () => deterministicShuffle(currentRoundPairs, shuffleSeed),
+    [currentRoundPairs, shuffleSeed]
   );
   const rightItems = useMemo(
-    () => deterministicShuffle(modePairs, shuffleSeed + 41),
-    [modePairs, shuffleSeed]
+    () => deterministicShuffle(currentRoundPairs, shuffleSeed + 41),
+    [currentRoundPairs, shuffleSeed]
   );
 
   const evaluateSelection = (leftId: string, rightId: string) => {
@@ -110,6 +119,7 @@ export function SynonymeAntonymeView({
 
   const handleModeSwitch = (nextMode: 'synonym' | 'antonym') => {
     setMode(nextMode);
+    setRoundIndex(0);
     setSelectedLeftId(null);
     setSelectedRightId(null);
     setWrongPair(null);
@@ -279,7 +289,35 @@ export function SynonymeAntonymeView({
       )}
 
       {/* Pair-Matching Board */}
-      <section className="rounded-3xl bg-white border-2 border-slate-200 p-4 sm:p-5 shadow-xs">
+      <section className="rounded-3xl bg-white border-2 border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+        {totalRounds > 1 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <span className="text-xs font-bold text-slate-500">
+              Showing {currentRoundPairs.length} pairs per board to keep it calm:
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {Array.from({ length: totalRounds }).map((_, rIdx) => (
+                <button
+                  key={rIdx}
+                  type="button"
+                  onClick={() => {
+                    setRoundIndex(rIdx);
+                    setSelectedLeftId(null);
+                    setSelectedRightId(null);
+                    setWrongPair(null);
+                  }}
+                  className={`px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                    safeRound === rIdx
+                      ? 'bg-cyan-600 text-white border-cyan-600'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-300'
+                  }`}
+                >
+                  Set {rIdx + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {/* Left Column */}
           <div className="space-y-2.5">

@@ -11,6 +11,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { AppView, StudyContent, StudyProgress } from '../types';
+import { ChapterPickerCard } from './ChapterPicker';
+import { formatSelectedChaptersLabel } from '../data/chapters';
 
 export type ResettableCategory =
   | 'wortkarten'
@@ -22,6 +24,8 @@ export type ResettableCategory =
 interface HomeDashboardProps {
   content: StudyContent;
   progress: StudyProgress;
+  selectedChapters: number[];
+  onChangeChapters: (next: number[]) => void;
   onNavigate: (view: AppView) => void;
   onResetCategory: (category: ResettableCategory) => void;
   onOpenSettings: () => void;
@@ -46,6 +50,8 @@ interface DashboardCardConfig {
 export function HomeDashboard({
   content,
   progress,
+  selectedChapters,
+  onChangeChapters,
   onNavigate,
   onResetCategory,
   onOpenSettings,
@@ -131,7 +137,7 @@ export function HomeDashboard({
       resetKey: 'grammatik',
       title: 'Grammatik-Lab',
       subtitle: 'Konnektoren, Konjunktiv II, Passiv, Relativsätze',
-      badgeText: `${content.grammar.length} Topics`,
+      badgeText: `${content.grammar.length} ${content.grammar.length === 1 ? 'Topic' : 'Topics'}`,
       solved: grammarSolvedCount,
       total: allGrammarQuestions.length,
       unitLabel: 'solved',
@@ -146,7 +152,7 @@ export function HomeDashboard({
       resetKey: 'redemittel',
       title: 'Redemittel-Lab',
       subtitle: 'Formal Email, Forum, Discussion & Sprechen 2/3',
-      badgeText: `${content.redemittel.length} Areas`,
+      badgeText: `${content.redemittel.length} ${content.redemittel.length === 1 ? 'Area' : 'Areas'}`,
       solved: redemittelSolvedCount,
       total: allRedemittelExercises.length,
       unitLabel: 'solved',
@@ -229,7 +235,9 @@ export function HomeDashboard({
         {/* Overall Progress Bar */}
         <div className="mt-5 pt-4 border-t border-slate-100">
           <div className="flex items-center justify-between text-sm font-semibold mb-2">
-            <span className="text-slate-700">Overall Study Progress</span>
+            <span className="text-slate-700">
+              Progress ({formatSelectedChaptersLabel(selectedChapters)})
+            </span>
             <span className="text-blue-700 font-bold">
               {overallPercent}% ({totalAllSolved}/{totalAllItems})
             </span>
@@ -242,6 +250,12 @@ export function HomeDashboard({
           </div>
         </div>
       </section>
+
+      {/* Calm Active Chapters Picker */}
+      <ChapterPickerCard
+        selectedChapters={selectedChapters}
+        onChangeChapters={onChangeChapters}
+      />
 
       {/* 6 Colorful Category Navigation Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -9,10 +9,12 @@ import {
   Sparkles,
   RefreshCw,
   Trash2,
+  Camera,
 } from 'lucide-react';
 import type { ImportSummary, StudyContent, StudyProgress } from '../types';
 import {
   GEMINI_JSON_TEMPLATE,
+  GEMINI_PHOTO_PROMPT,
   createBackupPayload,
   importJsonBatch,
   parseBackupPayload,
@@ -24,8 +26,13 @@ interface SettingsModalProps {
   seedContent: StudyContent;
   customContent: StudyContent;
   progress: StudyProgress;
+  selectedChapters: number[];
   onApplyCustomContent: (nextCustom: StudyContent) => void;
-  onRestoreBackup: (nextProgress: StudyProgress, nextCustom: StudyContent) => void;
+  onRestoreBackup: (
+    nextProgress: StudyProgress,
+    nextCustom: StudyContent,
+    nextChapters?: number[]
+  ) => void;
   onClearCustomContent: () => void;
   onResetAllProgress: () => void;
 }
@@ -36,6 +43,7 @@ export function SettingsModal({
   seedContent,
   customContent,
   progress,
+  selectedChapters,
   onApplyCustomContent,
   onRestoreBackup,
   onClearCustomContent,
@@ -43,11 +51,12 @@ export function SettingsModal({
 }: SettingsModalProps) {
   const [activeTab, setActiveTab] = useState<'import' | 'backup'>('import');
   const today = new Date().toISOString().slice(0, 10);
-  const [defaultBatchId, setDefaultBatchId] = useState(`Batch - ${today}`);
+  const [defaultBatchId, setDefaultBatchId] = useState(`Meine Notizen - ${today}`);
   const [jsonInput, setJsonInput] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const [importSummary, setImportSummary] = useState<ImportSummary | null>(null);
   const [copiedTemplate, setCopiedTemplate] = useState(false);
+  const [copiedPhotoPrompt, setCopiedPhotoPrompt] = useState(false);
 
   const [backupPaste, setBackupPaste] = useState('');
   const [backupMessage, setBackupMessage] = useState<{
@@ -98,8 +107,18 @@ export function SettingsModal({
     }
   };
 
+  const handleCopyPhotoPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(GEMINI_PHOTO_PROMPT);
+      setCopiedPhotoPrompt(true);
+      setTimeout(() => setCopiedPhotoPrompt(false), 2500);
+    } catch {
+      setJsonInput(GEMINI_PHOTO_PROMPT);
+    }
+  };
+
   const handleDownloadBackup = () => {
-    const payload = createBackupPayload(progress, customContent);
+    const payload = createBackupPayload(progress, customContent, selectedChapters);
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
     });
@@ -121,7 +140,11 @@ export function SettingsModal({
     setBackupMessage(null);
     try {
       const parsed = parseBackupPayload(text);
-      onRestoreBackup(parsed.progress, parsed.customContent);
+      onRestoreBackup(
+        parsed.progress,
+        parsed.customContent,
+        parsed.selectedChapters
+      );
       setBackupPaste('');
       setBackupMessage({
         type: 'success',
@@ -235,33 +258,52 @@ export function SettingsModal({
         <div className="p-5 overflow-y-auto space-y-4">
           {activeTab === 'import' ? (
             <>
-              <div className="rounded-2xl bg-blue-50 border border-blue-200 p-3.5 text-sm text-blue-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span>
-                  Paste a JSON object with any of:{' '}
-                  <code className="font-bold">vocabulary</code>,{' '}
-                  <code className="font-bold">grammar</code>,{' '}
-                  <code className="font-bold">redemittel</code>,{' '}
-                  <code className="font-bold">verbsPrepositions</code>,{' '}
-                  <code className="font-bold">synonymsAntonyms</code>. Duplicates
-                  are skipped automatically.
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopyTemplate}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-blue-300 text-blue-800 font-bold text-xs shrink-0 hover:bg-blue-100 cursor-pointer"
-                >
-                  {copiedTemplate ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      Copied Schema!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      Copy JSON Template
-                    </>
-                  )}
-                </button>
+              <div className="rounded-2xl bg-indigo-50 border-2 border-indigo-200 p-4 space-y-2.5 text-sm text-indigo-950">
+                <div className="font-extrabold flex items-center gap-2 text-indigo-900">
+                  <Camera className="w-4 h-4 text-indigo-600" />
+                  Importing from a Photo of Your Notes / Worksheet?
+                </div>
+                <ol className="text-xs sm:text-sm space-y-1 list-decimal list-inside text-indigo-900">
+                  <li>Tap <strong>Copy Photo-to-JSON Prompt</strong> below.</li>
+                  <li>Open the free <strong>Gemini</strong> app, attach your photo, and paste the prompt.</li>
+                  <li>Copy Gemini&apos;s JSON reply and paste it into the box below!</li>
+                </ol>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={handleCopyPhotoPrompt}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer"
+                  >
+                    {copiedPhotoPrompt ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        Copied Photo Prompt!
+                      </>
+                    ) : (
+                      <>
+                        <Camera className="w-3.5 h-3.5" />
+                        Copy Photo-to-JSON Prompt
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyTemplate}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-indigo-300 text-indigo-800 font-bold text-xs hover:bg-indigo-100 cursor-pointer"
+                  >
+                    {copiedTemplate ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        Copied Schema!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy JSON Schema
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div>

@@ -10,13 +10,21 @@ import {
 import type { VocabularyItem } from '../types';
 import { ArticleWord } from './ArticleBadge';
 import { speakGerman } from '../utils/speech';
+import { formatSelectedChaptersLabel } from '../data/chapters';
 
 interface WortlisteViewProps {
   vocabulary: VocabularyItem[];
+  allVocabulary: VocabularyItem[];
+  selectedChapters: number[];
   masteredIds: string[];
 }
 
-export function WortlisteView({ vocabulary, masteredIds }: WortlisteViewProps) {
+export function WortlisteView({
+  vocabulary,
+  allVocabulary,
+  selectedChapters,
+  masteredIds,
+}: WortlisteViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBatch, setSelectedBatch] = useState<string>('ALL');
   const [exportingKey, setExportingKey] = useState<string | null>(null);
@@ -37,16 +45,16 @@ export function WortlisteView({ vocabulary, masteredIds }: WortlisteViewProps) {
     }));
   }, [vocabulary]);
 
-  const olderBatchItems = useMemo(
-    () =>
-      vocabulary.filter((v) => (v.batchId || 'Starter').toLowerCase() === 'starter'),
-    [vocabulary]
+  const activeChaptersLabel = formatSelectedChaptersLabel(selectedChapters);
+
+  const customAddedItems = useMemo(
+    () => allVocabulary.filter((v) => !v.batchId.startsWith('Kapitel ')),
+    [allVocabulary]
   );
 
-  const newlyAddedBatchItems = useMemo(
-    () =>
-      vocabulary.filter((v) => (v.batchId || 'Starter').toLowerCase() !== 'starter'),
-    [vocabulary]
+  const olderBatchItems = useMemo(
+    () => allVocabulary.filter((v) => v.batchId.startsWith('Kapitel ')),
+    [allVocabulary]
   );
 
   const filteredWords = useMemo(() => {
@@ -107,52 +115,69 @@ export function WortlisteView({ vocabulary, masteredIds }: WortlisteViewProps) {
             type="button"
             disabled={vocabulary.length === 0 || exportingKey !== null}
             onClick={() =>
-              triggerExport('all', vocabulary, 'Alle Wörter', 'all-words')
+              triggerExport(
+                'active',
+                vocabulary,
+                activeChaptersLabel,
+                activeChaptersLabel
+              )
             }
             className="min-h-[50px] px-4 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer"
           >
             <FileDown className="w-4 h-4 shrink-0" />
-            {exportingKey === 'all'
+            {exportingKey === 'active'
               ? 'Generating...'
-              : `All Words (${vocabulary.length})`}
+              : `${activeChaptersLabel} (${vocabulary.length})`}
           </button>
 
           <button
             type="button"
-            disabled={olderBatchItems.length === 0 || exportingKey !== null}
+            disabled={allVocabulary.length === 0 || exportingKey !== null}
             onClick={() =>
               triggerExport(
-                'older',
-                olderBatchItems,
-                'Starter / Older Batch',
-                'starter-older'
+                'all',
+                allVocabulary,
+                'Alle Kapitel (Gesamt)',
+                'all-chapters'
               )
             }
             className="min-h-[50px] px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-800 font-bold text-sm border-2 border-slate-300 flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
           >
             <FolderArchive className="w-4 h-4 text-slate-600 shrink-0" />
-            {exportingKey === 'older'
+            {exportingKey === 'all'
               ? 'Generating...'
-              : `Older / Starter (${olderBatchItems.length})`}
+              : `All Chapters (${allVocabulary.length})`}
           </button>
 
           <button
             type="button"
-            disabled={newlyAddedBatchItems.length === 0 || exportingKey !== null}
+            disabled={
+              (customAddedItems.length === 0 && olderBatchItems.length === 0) ||
+              exportingKey !== null
+            }
             onClick={() =>
-              triggerExport(
-                'new',
-                newlyAddedBatchItems,
-                'Newly Added Batches',
-                'newly-added'
-              )
+              customAddedItems.length > 0
+                ? triggerExport(
+                    'custom',
+                    customAddedItems,
+                    'Newly Imported Batches',
+                    'imported-batches'
+                  )
+                : triggerExport(
+                    'book',
+                    olderBatchItems,
+                    'Aspekte Beruf Buch-Kapitel',
+                    'aspekte-chapters'
+                  )
             }
             className="min-h-[50px] px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 disabled:opacity-40 text-emerald-900 font-bold text-sm border-2 border-emerald-300 flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-emerald-700 shrink-0" />
-            {exportingKey === 'new'
+            {exportingKey === 'custom' || exportingKey === 'book'
               ? 'Generating...'
-              : `Newly Added (${newlyAddedBatchItems.length})`}
+              : customAddedItems.length > 0
+                ? `Newly Added (${customAddedItems.length})`
+                : `Book Words (${olderBatchItems.length})`}
           </button>
         </div>
 

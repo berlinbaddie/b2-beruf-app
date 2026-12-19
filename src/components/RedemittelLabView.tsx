@@ -185,7 +185,8 @@ export function RedemittelLabView({
       </div>
 
       {/* Tab Content */}
-      {subTab === 'quiz' && activeExercise ? (
+      {subTab === 'quiz' ? (
+        activeExercise ? (
         <section className="rounded-3xl bg-white border-2 border-amber-300 p-5 sm:p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700">
@@ -308,6 +309,15 @@ export function RedemittelLabView({
             </div>
           )}
         </section>
+        ) : (
+          <div className="rounded-3xl bg-white border-2 border-slate-200 p-6 text-center text-sm text-slate-600 font-semibold">
+            No phrase-matching exercises in this category for your currently selected chapters. Switch to Example Dialogues or include more chapters!
+          </div>
+        )
+      ) : activeCategory.dialogues.length === 0 ? (
+        <div className="rounded-3xl bg-white border-2 border-slate-200 p-6 text-center text-sm text-slate-600 font-semibold">
+          No example dialogues in this category for your currently selected chapters yet. Try Phrase Matching or include more chapters!
+        </div>
       ) : (
         /* Example Dialogues / Templates */
         <div className="space-y-4">

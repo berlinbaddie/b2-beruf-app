@@ -22,6 +22,7 @@ export interface VocabularyItem {
   prepositionCase?: string;
   tip?: string;
   batchId: string;
+  chapter?: number;
 }
 
 export interface GrammarExample {
@@ -36,6 +37,7 @@ export interface GrammarQuestion {
   options: string[];
   correctIndex: number;
   explanationEn: string;
+  chapter?: number;
 }
 
 export interface GrammarTopic {
@@ -43,6 +45,7 @@ export interface GrammarTopic {
   title: string;
   germanSubtitle: string;
   levelTag: string;
+  chapter?: number;
   explanationEn: string;
   formula?: string;
   examples: GrammarExample[];
@@ -56,6 +59,7 @@ export interface RedemittelExercise {
   options: string[];
   correctIndex: number;
   tipEn: string;
+  chapter?: number;
 }
 
 export interface RedemittelDialogueLine {
@@ -69,6 +73,7 @@ export interface RedemittelDialogue {
   id: string;
   title: string;
   contextEn: string;
+  chapter?: number;
   lines: RedemittelDialogueLine[];
 }
 
@@ -92,6 +97,7 @@ export interface VerbPrepositionItem {
   fullSentence: string;
   translationEn: string;
   tipEn?: string;
+  chapter?: number;
 }
 
 export interface SynonymAntonymPair {
@@ -101,6 +107,7 @@ export interface SynonymAntonymPair {
   wordB: string;
   meaningEn: string;
   exampleDe?: string;
+  chapter?: number;
 }
 
 export interface StudyContent {
