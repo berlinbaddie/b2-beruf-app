@@ -24,6 +24,33 @@ const CUSTOM_CONTENT_KEY = 'b2_beruf_custom_content_v1';
 const PROGRESS_KEY = 'b2_beruf_progress_v1';
 const SELECTED_CHAPTERS_KEY = 'b2_beruf_selected_chapters_v1';
 const HABIT_KEY = 'b2_beruf_habit_v1';
+const SESSION_PREFS_KEY = 'b2_beruf_session_prefs_v1';
+
+export interface SessionPrefs {
+  sessionSize: number;
+  unlockAll: boolean;
+}
+
+export function loadSessionPrefs(): SessionPrefs {
+  try {
+    const raw = localStorage.getItem(SESSION_PREFS_KEY);
+    if (!raw) return { sessionSize: 10, unlockAll: false };
+    const parsed = JSON.parse(raw) as Partial<SessionPrefs>;
+    return {
+      sessionSize:
+        typeof parsed.sessionSize === 'number' && parsed.sessionSize >= 1
+          ? Math.floor(parsed.sessionSize)
+          : 10,
+      unlockAll: Boolean(parsed.unlockAll),
+    };
+  } catch {
+    return { sessionSize: 10, unlockAll: false };
+  }
+}
+
+export function saveSessionPrefs(prefs: SessionPrefs): void {
+  localStorage.setItem(SESSION_PREFS_KEY, JSON.stringify(prefs));
+}
 
 export const DEFAULT_SELECTED_CHAPTERS: number[] = [1, 2, 3];
 
@@ -80,7 +107,7 @@ export function loadHabitData(): HabitData {
         parsed.days && typeof parsed.days === 'object' ? { ...parsed.days } : {},
       dailyWordGoal:
         typeof parsed.dailyWordGoal === 'number' && parsed.dailyWordGoal >= 1
-          ? Math.min(200, Math.floor(parsed.dailyWordGoal))
+          ? Math.floor(parsed.dailyWordGoal)
           : 10,
     };
   } catch {
@@ -876,6 +903,75 @@ export function importJsonBatch(
   }
 
   return { nextCustom, summary };
+}
+
+export function importBulkPlainTextWords(
+  plainText: string,
+  currentSeed: StudyContent,
+  currentCustom: StudyContent,
+  defaultBatchId: string,
+  defaultChapter?: number
+): { nextCustom: StudyContent; added: number; skipped: number } {
+  const mergedBefore = mergeStudyContent(currentSeed, currentCustom);
+  const existingKeys = new Set(
+    mergedBefore.vocabulary.map((v) => normalizeGermanKey(v.word))
+  );
+  const nextVocab = [...currentCustom.vocabulary];
+  let added = 0;
+  let skipped = 0;
+
+  const lines = plainText
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !l.startsWith('#'));
+
+  for (const line of lines) {
+    // Supports: "word | meaning | example", "word\tmeaning\texample", or "word - meaning"
+    let parts: string[];
+    if (line.includes('|')) {
+      parts = line.split('|').map((p) => p.trim());
+    } else if (line.includes('\t')) {
+      parts = line.split('\t').map((p) => p.trim());
+    } else if (line.includes(' - ')) {
+      parts = line.split(' - ').map((p) => p.trim());
+    } else if (line.includes(' = ')) {
+      parts = line.split(' = ').map((p) => p.trim());
+    } else {
+      parts = [line, '(Add English meaning)'];
+    }
+
+    const rawWord = parts[0] || '';
+    const meaning = parts[1] || '(Add English meaning)';
+    const example = parts[2] || '';
+    if (!rawWord) continue;
+
+    const normalized = normalizeVocabularyInput(
+      {
+        word: rawWord,
+        meaning,
+        example: example || `${rawWord}.`,
+        batchId: defaultBatchId,
+        chapter: defaultChapter,
+      },
+      defaultBatchId
+    );
+    if (!normalized) continue;
+
+    const key = normalizeGermanKey(normalized.word);
+    if (existingKeys.has(key)) {
+      skipped += 1;
+    } else {
+      existingKeys.add(key);
+      nextVocab.push(normalized);
+      added += 1;
+    }
+  }
+
+  return {
+    nextCustom: { ...currentCustom, vocabulary: nextVocab },
+    added,
+    skipped,
+  };
 }
 
 export interface BackupPayload {

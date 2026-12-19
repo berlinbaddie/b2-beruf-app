@@ -9,11 +9,16 @@ import {
 } from 'lucide-react';
 import type { SynonymAntonymPair } from '../types';
 import { speakGerman } from '../utils/speech';
+import { SessionSetBar, buildSessionSlices } from './SessionSetBar';
 
 interface SynonymeAntonymeViewProps {
   pairs: SynonymAntonymPair[];
   solvedSynonymIds: string[];
   solvedAntonymIds: string[];
+  sessionSize: number;
+  unlockAll: boolean;
+  onChangeSessionSize: (size: number) => void;
+  onToggleUnlockAll: () => void;
   onSolvePair: (mode: 'synonym' | 'antonym', pairId: string) => void;
   onResetProgress: (mode?: 'synonym' | 'antonym') => void;
 }
@@ -33,6 +38,10 @@ export function SynonymeAntonymeView({
   pairs,
   solvedSynonymIds,
   solvedAntonymIds,
+  sessionSize,
+  unlockAll,
+  onChangeSessionSize,
+  onToggleUnlockAll,
   onSolvePair,
   onResetProgress,
 }: SynonymeAntonymeViewProps) {
@@ -60,13 +69,14 @@ export function SynonymeAntonymeView({
   const accuracyPercent =
     attempts > 0 ? Math.round((hits / attempts) * 100) : 100;
 
-  const ROUND_SIZE = 6;
-  const totalRounds = Math.max(1, Math.ceil(modePairs.length / ROUND_SIZE));
-  const safeRound = Math.min(roundIndex, totalRounds - 1);
-  const currentRoundPairs = useMemo(() => {
-    const start = safeRound * ROUND_SIZE;
-    return modePairs.slice(start, start + ROUND_SIZE);
-  }, [modePairs, safeRound]);
+  const boardSize = Math.min(sessionSize, 10);
+  const pairSlices = useMemo(
+    () => buildSessionSlices(modePairs, solvedIds, boardSize, unlockAll),
+    [modePairs, solvedIds, boardSize, unlockAll]
+  );
+  const safeRound =
+    pairSlices.length > 0 ? Math.min(roundIndex, pairSlices.length - 1) : 0;
+  const currentRoundPairs = pairSlices[safeRound]?.items || [];
 
   const leftItems = useMemo(
     () => deterministicShuffle(currentRoundPairs, shuffleSeed),
@@ -288,36 +298,32 @@ export function SynonymeAntonymeView({
         </div>
       )}
 
+      {/* Progressive Session Sets Bar */}
+      <SessionSetBar
+        slices={pairSlices}
+        activeSetIndex={safeRound}
+        sessionSize={boardSize}
+        sizeOptions={[5, 6, 8, 10]}
+        unlockAll={unlockAll}
+        accentColor="cyan"
+        onSelectSet={(idx) => {
+          setRoundIndex(idx);
+          setSelectedLeftId(null);
+          setSelectedRightId(null);
+          setWrongPair(null);
+        }}
+        onChangeSessionSize={(sz) => {
+          onChangeSessionSize(sz);
+          setRoundIndex(0);
+          setSelectedLeftId(null);
+          setSelectedRightId(null);
+          setWrongPair(null);
+        }}
+        onToggleUnlockAll={onToggleUnlockAll}
+      />
+
       {/* Pair-Matching Board */}
       <section className="rounded-3xl bg-white border-2 border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
-        {totalRounds > 1 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-            <span className="text-xs font-bold text-slate-500">
-              Showing {currentRoundPairs.length} pairs per board to keep it calm:
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {Array.from({ length: totalRounds }).map((_, rIdx) => (
-                <button
-                  key={rIdx}
-                  type="button"
-                  onClick={() => {
-                    setRoundIndex(rIdx);
-                    setSelectedLeftId(null);
-                    setSelectedRightId(null);
-                    setWrongPair(null);
-                  }}
-                  className={`px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${
-                    safeRound === rIdx
-                      ? 'bg-cyan-600 text-white border-cyan-600'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-300'
-                  }`}
-                >
-                  Set {rIdx + 1}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {/* Left Column */}
           <div className="space-y-2.5">

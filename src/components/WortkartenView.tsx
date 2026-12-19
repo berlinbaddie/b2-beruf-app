@@ -14,11 +14,16 @@ import {
 import type { VocabularyItem } from '../types';
 import { ArticleWord, getArticleStyles } from './ArticleBadge';
 import { speakGerman } from '../utils/speech';
+import { SessionSetBar, buildSessionSlices } from './SessionSetBar';
 
 interface WortkartenViewProps {
   vocabulary: VocabularyItem[];
   masteredIds: string[];
   needsReviewIds: string[];
+  sessionSize: number;
+  unlockAll: boolean;
+  onChangeSessionSize: (size: number) => void;
+  onToggleUnlockAll: () => void;
   onMarkKnown: (id: string) => void;
   onMarkUnknown: (id: string) => void;
   onResetProgress: () => void;
@@ -28,6 +33,10 @@ export function WortkartenView({
   vocabulary,
   masteredIds,
   needsReviewIds,
+  sessionSize,
+  unlockAll,
+  onChangeSessionSize,
+  onToggleUnlockAll,
   onMarkKnown,
   onMarkUnknown,
   onResetProgress,
@@ -35,6 +44,7 @@ export function WortkartenView({
   const [viewMode, setViewMode] = useState<'cards' | 'list'>('cards');
   const [statusFilter, setStatusFilter] = useState<'all' | 'practice' | 'mastered'>('all');
   const [batchFilter, setBatchFilter] = useState<string>('ALL');
+  const [activeSetIndex, setActiveSetIndex] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -43,14 +53,30 @@ export function WortkartenView({
     [vocabulary]
   );
 
+  const batchScopedWords = useMemo(() => {
+    return vocabulary.filter((item) =>
+      batchFilter === 'ALL' ? true : item.batchId === batchFilter
+    );
+  }, [vocabulary, batchFilter]);
+
+  const sessionSlices = useMemo(
+    () => buildSessionSlices(batchScopedWords, masteredIds, sessionSize, unlockAll),
+    [batchScopedWords, masteredIds, sessionSize, unlockAll]
+  );
+
+  const safeSetIndex =
+    sessionSlices.length > 0
+      ? Math.min(activeSetIndex, sessionSlices.length - 1)
+      : 0;
+  const activeSetItems = sessionSlices[safeSetIndex]?.items || [];
+
   const filteredWords = useMemo(() => {
-    return vocabulary.filter((item) => {
-      if (batchFilter !== 'ALL' && item.batchId !== batchFilter) return false;
+    return activeSetItems.filter((item) => {
       if (statusFilter === 'mastered') return masteredIds.includes(item.id);
       if (statusFilter === 'practice') return !masteredIds.includes(item.id);
       return true;
     });
-  }, [vocabulary, batchFilter, statusFilter, masteredIds]);
+  }, [activeSetItems, statusFilter, masteredIds]);
 
   const safeIndex =
     filteredWords.length > 0 ? Math.min(currentIndex, filteredWords.length - 1) : 0;
@@ -150,12 +176,15 @@ export function WortkartenView({
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                { key: 'all', label: `All (${vocabulary.length})` },
+                { key: 'all', label: `Set Words (${activeSetItems.length})` },
                 {
                   key: 'practice',
-                  label: `To Practice (${vocabulary.length - masteredCount})`,
+                  label: `To Practice (${activeSetItems.filter((w) => !masteredIds.includes(w.id)).length})`,
                 },
-                { key: 'mastered', label: `Mastered (${masteredCount})` },
+                {
+                  key: 'mastered',
+                  label: `Mastered (${activeSetItems.filter((w) => masteredIds.includes(w.id)).length})`,
+                },
               ] as const
             ).map((f) => (
               <button
@@ -183,6 +212,7 @@ export function WortkartenView({
               value={batchFilter}
               onChange={(e) => {
                 setBatchFilter(e.target.value);
+                setActiveSetIndex(0);
                 setCurrentIndex(0);
                 setIsFlipped(false);
               }}
@@ -208,6 +238,29 @@ export function WortkartenView({
           </div>
         </div>
       </div>
+
+      {/* Progressive Session Sets Bar */}
+      <SessionSetBar
+        slices={sessionSlices}
+        activeSetIndex={safeSetIndex}
+        sessionSize={sessionSize}
+        sizeOptions={[5, 10, 15, 20]}
+        unlockAll={unlockAll}
+        accentColor="emerald"
+        onSelectSet={(idx) => {
+          setActiveSetIndex(idx);
+          setCurrentIndex(0);
+          setIsFlipped(false);
+          setStatusFilter('all');
+        }}
+        onChangeSessionSize={(sz) => {
+          onChangeSessionSize(sz);
+          setActiveSetIndex(0);
+          setCurrentIndex(0);
+          setIsFlipped(false);
+        }}
+        onToggleUnlockAll={onToggleUnlockAll}
+      />
 
       {/* Article Color Legend */}
       <div className="flex flex-wrap items-center gap-2 text-xs font-bold px-1">

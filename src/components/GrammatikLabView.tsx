@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   XCircle,
@@ -9,10 +9,15 @@ import {
 } from 'lucide-react';
 import type { GrammarTopic } from '../types';
 import { speakGerman } from '../utils/speech';
+import { SessionSetBar, buildSessionSlices } from './SessionSetBar';
 
 interface GrammatikLabViewProps {
   topics: GrammarTopic[];
   solvedIds: string[];
+  sessionSize: number;
+  unlockAll: boolean;
+  onChangeSessionSize: (size: number) => void;
+  onToggleUnlockAll: () => void;
   onSolveQuestion: (questionId: string) => void;
   onResetProgress: () => void;
 }
@@ -20,12 +25,17 @@ interface GrammatikLabViewProps {
 export function GrammatikLabView({
   topics,
   solvedIds,
+  sessionSize,
+  unlockAll,
+  onChangeSessionSize,
+  onToggleUnlockAll,
   onSolveQuestion,
   onResetProgress,
 }: GrammatikLabViewProps) {
   const [selectedTopicId, setSelectedTopicId] = useState<string>(
     topics[0]?.id || ''
   );
+  const [activeSetIndex, setActiveSetIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
 
@@ -39,6 +49,18 @@ export function GrammatikLabView({
       ? Math.round((totalSolved / allQuestions.length) * 100)
       : 0;
 
+  const quizSize = Math.min(sessionSize, 15);
+  const questionSlices = useMemo(
+    () =>
+      buildSessionSlices(
+        activeTopic ? activeTopic.questions : [],
+        solvedIds,
+        quizSize,
+        unlockAll
+      ),
+    [activeTopic, solvedIds, quizSize, unlockAll]
+  );
+
   if (!activeTopic) {
     return (
       <div className="rounded-3xl bg-white border-2 border-slate-200 p-8 text-center">
@@ -47,14 +69,21 @@ export function GrammatikLabView({
     );
   }
 
-  const safeQIndex =
-    activeTopic.questions.length > 0
-      ? Math.min(questionIndex, activeTopic.questions.length - 1)
+  const safeSetIdx =
+    questionSlices.length > 0
+      ? Math.min(activeSetIndex, questionSlices.length - 1)
       : 0;
-  const activeQuestion = activeTopic.questions[safeQIndex];
+  const currentSetQuestions = questionSlices[safeSetIdx]?.items || [];
+
+  const safeQIndex =
+    currentSetQuestions.length > 0
+      ? Math.min(questionIndex, currentSetQuestions.length - 1)
+      : 0;
+  const activeQuestion = currentSetQuestions[safeQIndex];
 
   const handleSelectTopic = (topicId: string) => {
     setSelectedTopicId(topicId);
+    setActiveSetIndex(0);
     setQuestionIndex(0);
     setSelectedOption(null);
   };
@@ -68,9 +97,9 @@ export function GrammatikLabView({
   };
 
   const handleNextQuestion = () => {
-    if (activeTopic.questions.length === 0) return;
+    if (currentSetQuestions.length === 0) return;
     setSelectedOption(null);
-    setQuestionIndex((prev) => (prev + 1) % activeTopic.questions.length);
+    setQuestionIndex((prev) => (prev + 1) % currentSetQuestions.length);
   };
 
   const isCorrect =
@@ -204,12 +233,35 @@ export function GrammatikLabView({
         )}
       </section>
 
+      {/* Progressive Session Sets for Quiz */}
+      <SessionSetBar
+        slices={questionSlices}
+        activeSetIndex={safeSetIdx}
+        sessionSize={quizSize}
+        sizeOptions={[3, 5, 6, 10]}
+        unlockAll={unlockAll}
+        accentColor="violet"
+        onSelectSet={(idx) => {
+          setActiveSetIndex(idx);
+          setQuestionIndex(0);
+          setSelectedOption(null);
+        }}
+        onChangeSessionSize={(sz) => {
+          onChangeSessionSize(sz);
+          setActiveSetIndex(0);
+          setQuestionIndex(0);
+          setSelectedOption(null);
+        }}
+        onToggleUnlockAll={onToggleUnlockAll}
+      />
+
       {/* Interactive Quiz Card */}
       {activeQuestion && (
         <section className="rounded-3xl bg-white border-2 border-violet-300 p-5 sm:p-6 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase tracking-wider text-violet-700">
-              Quiz Question {safeQIndex + 1} / {activeTopic.questions.length}
+              Set {safeSetIdx + 1} · Question {safeQIndex + 1} /{' '}
+              {currentSetQuestions.length}
             </span>
             {solvedIds.includes(activeQuestion.id) && (
               <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">

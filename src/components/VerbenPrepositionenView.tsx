@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { VerbPrepositionItem } from '../types';
 import { speakGerman } from '../utils/speech';
+import { SessionSetBar, buildSessionSlices } from './SessionSetBar';
 
 const FALLBACK_PREPOSITIONS = [
   'um',
@@ -26,6 +27,10 @@ const FALLBACK_PREPOSITIONS = [
 interface VerbenPrepositionenViewProps {
   items: VerbPrepositionItem[];
   solvedIds: string[];
+  sessionSize: number;
+  unlockAll: boolean;
+  onChangeSessionSize: (size: number) => void;
+  onToggleUnlockAll: () => void;
   onSolveItem: (id: string) => void;
   onResetProgress: () => void;
 }
@@ -33,9 +38,14 @@ interface VerbenPrepositionenViewProps {
 export function VerbenPrepositionenView({
   items,
   solvedIds,
+  sessionSize,
+  unlockAll,
+  onChangeSessionSize,
+  onToggleUnlockAll,
   onSolveItem,
   onResetProgress,
 }: VerbenPrepositionenViewProps) {
+  const [activeSetIndex, setActiveSetIndex] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedPrep, setSelectedPrep] = useState<string | null>(null);
   const [selectedCase, setSelectedCase] = useState<'Akkusativ' | 'Dativ' | null>(
@@ -43,9 +53,20 @@ export function VerbenPrepositionenView({
   );
   const [checked, setChecked] = useState(false);
 
+  const slices = useMemo(
+    () => buildSessionSlices(items, solvedIds, sessionSize, unlockAll),
+    [items, solvedIds, sessionSize, unlockAll]
+  );
+
+  const safeSetIdx =
+    slices.length > 0 ? Math.min(activeSetIndex, slices.length - 1) : 0;
+  const currentSetItems = slices[safeSetIdx]?.items || [];
+
   const safeIndex =
-    items.length > 0 ? Math.min(currentIndex, items.length - 1) : 0;
-  const activeItem = items[safeIndex];
+    currentSetItems.length > 0
+      ? Math.min(currentIndex, currentSetItems.length - 1)
+      : 0;
+  const activeItem = currentSetItems[safeIndex];
 
   const solvedCount = items.filter((i) => solvedIds.includes(i.id)).length;
   const percent =
@@ -91,7 +112,7 @@ export function VerbenPrepositionenView({
     setSelectedPrep(null);
     setSelectedCase(null);
     setChecked(false);
-    setCurrentIndex((prev) => (prev + 1) % items.length);
+    setCurrentIndex((prev) => (prev + 1) % currentSetItems.length);
   };
 
   const handleRetry = () => {
@@ -134,9 +155,9 @@ export function VerbenPrepositionenView({
           />
         </div>
 
-        {/* Quick Verb Selector Dots / Pills */}
+        {/* Quick Verb Selector Dots / Pills for current set */}
         <div className="flex flex-wrap gap-1.5">
-          {items.map((item, idx) => {
+          {currentSetItems.map((item, idx) => {
             const solved = solvedIds.includes(item.id);
             const active = idx === safeIndex;
             return (
@@ -163,12 +184,35 @@ export function VerbenPrepositionenView({
         </div>
       </section>
 
+      {/* Progressive Session Sets Bar */}
+      <SessionSetBar
+        slices={slices}
+        activeSetIndex={safeSetIdx}
+        sessionSize={sessionSize}
+        sizeOptions={[5, 10, 15, 20]}
+        unlockAll={unlockAll}
+        accentColor="rose"
+        onSelectSet={(idx) => {
+          setActiveSetIndex(idx);
+          setCurrentIndex(0);
+          handleRetry();
+        }}
+        onChangeSessionSize={(sz) => {
+          onChangeSessionSize(sz);
+          setActiveSetIndex(0);
+          setCurrentIndex(0);
+          handleRetry();
+        }}
+        onToggleUnlockAll={onToggleUnlockAll}
+      />
+
       {/* Interactive Mini-Game Card */}
       <section className="rounded-3xl bg-white border-2 border-rose-300 p-5 sm:p-6 shadow-sm space-y-5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
-              Verb {safeIndex + 1} / {items.length}
+              Set {safeSetIdx + 1} · Verb {safeIndex + 1} /{' '}
+              {currentSetItems.length}
             </span>
             {activeItem.chapter && (
               <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 text-xs font-extrabold">

@@ -10,6 +10,7 @@ import {
   RefreshCw,
   Trash2,
   Camera,
+  FileText,
 } from 'lucide-react';
 import type {
   HabitData,
@@ -21,9 +22,11 @@ import {
   GEMINI_JSON_TEMPLATE,
   GEMINI_PHOTO_PROMPT,
   createBackupPayload,
+  importBulkPlainTextWords,
   importJsonBatch,
   parseBackupPayload,
 } from '../utils/storage';
+import { ASPEKTE_CHAPTERS } from '../data/chapters';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -57,7 +60,7 @@ export function SettingsModal({
   onClearCustomContent,
   onResetAllProgress,
 }: SettingsModalProps) {
-  const [activeTab, setActiveTab] = useState<'import' | 'backup'>('import');
+  const [activeTab, setActiveTab] = useState<'import' | 'bulk' | 'backup'>('import');
   const today = new Date().toISOString().slice(0, 10);
   const [defaultBatchId, setDefaultBatchId] = useState(`Meine Notizen - ${today}`);
   const [jsonInput, setJsonInput] = useState('');
@@ -65,6 +68,12 @@ export function SettingsModal({
   const [importSummary, setImportSummary] = useState<ImportSummary | null>(null);
   const [copiedTemplate, setCopiedTemplate] = useState(false);
   const [copiedPhotoPrompt, setCopiedPhotoPrompt] = useState(false);
+
+  const [bulkText, setBulkText] = useState('');
+  const [bulkChapter, setBulkChapter] = useState<string>('');
+  const [bulkResult, setBulkResult] = useState<{ added: number; skipped: number } | null>(
+    null
+  );
 
   const [backupPaste, setBackupPaste] = useState('');
   const [backupMessage, setBackupMessage] = useState<{
@@ -113,6 +122,25 @@ export function SettingsModal({
     } catch {
       setJsonInput(GEMINI_JSON_TEMPLATE);
     }
+  };
+
+  const handleBulkImport = () => {
+    if (!bulkText.trim()) return;
+    const chNum = bulkChapter ? Number(bulkChapter) : undefined;
+    const batchLabel =
+      chNum !== undefined
+        ? `Kapitel ${chNum}: ${ASPEKTE_CHAPTERS.find((c) => c.number === chNum)?.title || 'Notizen'}`
+        : defaultBatchId.trim() || `Meine Notizen - ${today}`;
+    const { nextCustom, added, skipped } = importBulkPlainTextWords(
+      bulkText,
+      seedContent,
+      customContent,
+      batchLabel,
+      chNum
+    );
+    onApplyCustomContent(nextCustom);
+    setBulkResult({ added, skipped });
+    setBulkText('');
   };
 
   const handleCopyPhotoPrompt = async () => {
@@ -244,30 +272,42 @@ export function SettingsModal({
         </div>
 
         {/* Tabs */}
-        <div className="grid grid-cols-2 gap-2 p-3 bg-slate-50 border-b border-slate-200">
+        <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 border-b border-slate-200">
           <button
             type="button"
             onClick={() => setActiveTab('import')}
-            className={`py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'import'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
             }`}
           >
-            <Sparkles className="w-4 h-4" />
-            Import JSON Batch
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>JSON Batch</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('bulk')}
+            className={`py-2.5 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              activeTab === 'bulk'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            <FileText className="w-4 h-4 shrink-0" />
+            <span>Bulk Words</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('backup')}
-            className={`py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'backup'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
             }`}
           >
-            <RefreshCw className="w-4 h-4" />
-            Export / Restore Backup
+            <RefreshCw className="w-4 h-4 shrink-0" />
+            <span>Backup</span>
           </button>
         </div>
 
@@ -417,6 +457,85 @@ export function SettingsModal({
               >
                 <Upload className="w-5 h-5" />
                 Merge Batch Into App
+              </button>
+            </>
+          ) : activeTab === 'bulk' ? (
+            <>
+              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-950 space-y-1.5">
+                <div className="font-extrabold text-emerald-900">
+                  Unlimited Bulk Word Import (No Caps — Paste 50 or 1,400+ Words)
+                </div>
+                <p>
+                  Paste one word per line in any of these formats (articles{' '}
+                  <code>der/die/das</code> are automatically color-coded and
+                  duplicates skipped):
+                </p>
+                <div className="font-mono text-xs bg-white rounded-xl p-2.5 border border-emerald-200 text-slate-800 space-y-0.5">
+                  <div>der Lebenslauf | CV, résumé | Mein Lebenslauf ist aktuell.</div>
+                  <div>die Frist - deadline</div>
+                  <div>beantragen | to apply for</div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Assign to Chapter (optional)
+                  </label>
+                  <select
+                    value={bulkChapter}
+                    onChange={(e) => setBulkChapter(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold bg-white focus:border-blue-500 focus:outline-none"
+                  >
+                    <option value="">All chapters (always visible)</option>
+                    {ASPEKTE_CHAPTERS.map((c) => (
+                      <option key={c.number} value={c.number}>
+                        Kapitel {c.number}: {c.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Custom Batch Name (if no chapter selected)
+                  </label>
+                  <input
+                    type="text"
+                    value={defaultBatchId}
+                    onChange={(e) => setDefaultBatchId(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-medium focus:border-blue-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <textarea
+                rows={8}
+                value={bulkText}
+                onChange={(e) => setBulkText(e.target.value)}
+                placeholder={'der Bescheid | official notice | Ich habe den Bescheid erhalten.\ndie Überstunde | overtime hour'}
+                className="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-mono text-xs sm:text-sm bg-slate-50"
+              />
+
+              {bulkResult && (
+                <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-3.5 text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                  <Check className="w-5 h-5 text-emerald-600 shrink-0" />
+                  Added {bulkResult.added} new{' '}
+                  {bulkResult.added === 1 ? 'word' : 'words'}
+                  {bulkResult.skipped > 0
+                    ? ` (${bulkResult.skipped} duplicate${bulkResult.skipped === 1 ? '' : 's'} skipped)`
+                    : ''}
+                  !
+                </div>
+              )}
+
+              <button
+                type="button"
+                disabled={!bulkText.trim()}
+                onClick={handleBulkImport}
+                className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-extrabold text-base flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              >
+                <Upload className="w-5 h-5" />
+                Import Bulk Word List
               </button>
             </>
           ) : (

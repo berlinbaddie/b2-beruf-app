@@ -13,6 +13,7 @@ import {
 import type { NomenVerbItem } from '../types';
 import { speakGerman } from '../utils/speech';
 import { formatSelectedChaptersLabel } from '../data/chapters';
+import { SessionSetBar, buildSessionSlices } from './SessionSetBar';
 
 const FALLBACK_VERBS = [
   'stellen',
@@ -32,6 +33,10 @@ interface NomenVerbViewProps {
   allItems: NomenVerbItem[];
   selectedChapters: number[];
   solvedIds: string[];
+  sessionSize: number;
+  unlockAll: boolean;
+  onChangeSessionSize: (size: number) => void;
+  onToggleUnlockAll: () => void;
   onSolveItem: (id: string) => void;
   onUnsolveItem: (id: string) => void;
   onResetProgress: () => void;
@@ -42,6 +47,10 @@ export function NomenVerbView({
   allItems,
   selectedChapters,
   solvedIds,
+  sessionSize,
+  unlockAll,
+  onChangeSessionSize,
+  onToggleUnlockAll,
   onSolveItem,
   onUnsolveItem,
   onResetProgress,
@@ -50,15 +59,26 @@ export function NomenVerbView({
   const [scope, setScope] = useState<'active' | 'all'>('active');
   const [statusFilter, setStatusFilter] = useState<'all' | 'todo' | 'done'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeSetIndex, setActiveSetIndex] = useState(0);
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedVerb, setSelectedVerb] = useState<string | null>(null);
 
   const scopedItems = scope === 'all' ? allItems : items;
   const activeLabel = formatSelectedChaptersLabel(selectedChapters);
 
+  const nvvSlices = useMemo(
+    () => buildSessionSlices(scopedItems, solvedIds, sessionSize, unlockAll),
+    [scopedItems, solvedIds, sessionSize, unlockAll]
+  );
+  const safeSetIdx =
+    nvvSlices.length > 0 ? Math.min(activeSetIndex, nvvSlices.length - 1) : 0;
+  const currentSetItems = nvvSlices[safeSetIdx]?.items || [];
+
+  // When searching, search across the entire scoped list; otherwise show the active Session Set!
   const visibleItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return scopedItems.filter((item) => {
+    const base = q ? scopedItems : currentSetItems;
+    return base.filter((item) => {
       const done = solvedIds.includes(item.id);
       if (statusFilter === 'done' && !done) return false;
       if (statusFilter === 'todo' && done) return false;
@@ -69,13 +89,13 @@ export function NomenVerbView({
         item.simpleEquivalent.toLowerCase().includes(q)
       );
     });
-  }, [scopedItems, statusFilter, searchQuery, solvedIds]);
+  }, [scopedItems, currentSetItems, statusFilter, searchQuery, solvedIds]);
 
   const solvedCount = scopedItems.filter((i) => solvedIds.includes(i.id)).length;
   const percent =
     scopedItems.length > 0 ? Math.round((solvedCount / scopedItems.length) * 100) : 0;
 
-  const quizPool = visibleItems.length > 0 ? visibleItems : scopedItems;
+  const quizPool = currentSetItems.length > 0 ? currentSetItems : scopedItems;
   const safeQuizIdx =
     quizPool.length > 0 ? Math.min(quizIndex, quizPool.length - 1) : 0;
   const activeQuizItem = quizPool[safeQuizIdx];
@@ -234,6 +254,28 @@ export function NomenVerbView({
         </div>
       </section>
 
+      {/* Progressive Session Sets Bar */}
+      <SessionSetBar
+        slices={nvvSlices}
+        activeSetIndex={safeSetIdx}
+        sessionSize={sessionSize}
+        sizeOptions={[5, 10, 15, 20]}
+        unlockAll={unlockAll}
+        accentColor="teal"
+        onSelectSet={(idx) => {
+          setActiveSetIndex(idx);
+          setQuizIndex(0);
+          setSelectedVerb(null);
+        }}
+        onChangeSessionSize={(sz) => {
+          onChangeSessionSize(sz);
+          setActiveSetIndex(0);
+          setQuizIndex(0);
+          setSelectedVerb(null);
+        }}
+        onToggleUnlockAll={onToggleUnlockAll}
+      />
+
       {/* Search bar */}
       {mode === 'study' && (
         <div className="relative">
@@ -368,7 +410,7 @@ export function NomenVerbView({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                  Item {safeQuizIdx + 1} / {quizPool.length}
+                  Set {safeSetIdx + 1} · Item {safeQuizIdx + 1} / {quizPool.length}
                 </span>
                 {activeQuizItem.chapter && (
                   <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold">

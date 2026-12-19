@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   XCircle,
@@ -11,10 +11,15 @@ import {
 } from 'lucide-react';
 import type { RedemittelCategory } from '../types';
 import { speakGerman } from '../utils/speech';
+import { SessionSetBar, buildSessionSlices } from './SessionSetBar';
 
 interface RedemittelLabViewProps {
   categories: RedemittelCategory[];
   solvedIds: string[];
+  sessionSize: number;
+  unlockAll: boolean;
+  onChangeSessionSize: (size: number) => void;
+  onToggleUnlockAll: () => void;
   onSolveExercise: (exerciseId: string) => void;
   onResetProgress: () => void;
 }
@@ -22,6 +27,10 @@ interface RedemittelLabViewProps {
 export function RedemittelLabView({
   categories,
   solvedIds,
+  sessionSize,
+  unlockAll,
+  onChangeSessionSize,
+  onToggleUnlockAll,
   onSolveExercise,
   onResetProgress,
 }: RedemittelLabViewProps) {
@@ -29,6 +38,7 @@ export function RedemittelLabView({
     categories[0]?.id || ''
   );
   const [subTab, setSubTab] = useState<'quiz' | 'dialogues'>('quiz');
+  const [activeSetIndex, setActiveSetIndex] = useState(0);
   const [exerciseIdx, setExerciseIdx] = useState(0);
   const [pickedOption, setPickedOption] = useState<number | null>(null);
 
@@ -42,6 +52,18 @@ export function RedemittelLabView({
       ? Math.round((totalSolved / allExercises.length) * 100)
       : 0;
 
+  const exSize = Math.min(sessionSize, 15);
+  const exerciseSlices = useMemo(
+    () =>
+      buildSessionSlices(
+        activeCategory ? activeCategory.exercises : [],
+        solvedIds,
+        exSize,
+        unlockAll
+      ),
+    [activeCategory, solvedIds, exSize, unlockAll]
+  );
+
   if (!activeCategory) {
     return (
       <div className="rounded-3xl bg-white border-2 border-slate-200 p-8 text-center">
@@ -50,14 +72,21 @@ export function RedemittelLabView({
     );
   }
 
-  const safeExIdx =
-    activeCategory.exercises.length > 0
-      ? Math.min(exerciseIdx, activeCategory.exercises.length - 1)
+  const safeSetIdx =
+    exerciseSlices.length > 0
+      ? Math.min(activeSetIndex, exerciseSlices.length - 1)
       : 0;
-  const activeExercise = activeCategory.exercises[safeExIdx];
+  const currentSetExercises = exerciseSlices[safeSetIdx]?.items || [];
+
+  const safeExIdx =
+    currentSetExercises.length > 0
+      ? Math.min(exerciseIdx, currentSetExercises.length - 1)
+      : 0;
+  const activeExercise = currentSetExercises[safeExIdx];
 
   const handleCategoryChange = (catId: string) => {
     setSelectedCatId(catId);
+    setActiveSetIndex(0);
     setExerciseIdx(0);
     setPickedOption(null);
   };
@@ -186,12 +215,34 @@ export function RedemittelLabView({
 
       {/* Tab Content */}
       {subTab === 'quiz' ? (
-        activeExercise ? (
+        <div className="space-y-4">
+          <SessionSetBar
+            slices={exerciseSlices}
+            activeSetIndex={safeSetIdx}
+            sessionSize={exSize}
+            sizeOptions={[2, 4, 5, 10]}
+            unlockAll={unlockAll}
+            accentColor="amber"
+            onSelectSet={(idx) => {
+              setActiveSetIndex(idx);
+              setExerciseIdx(0);
+              setPickedOption(null);
+            }}
+            onChangeSessionSize={(sz) => {
+              onChangeSessionSize(sz);
+              setActiveSetIndex(0);
+              setExerciseIdx(0);
+              setPickedOption(null);
+            }}
+            onToggleUnlockAll={onToggleUnlockAll}
+          />
+          {activeExercise ? (
         <section className="rounded-3xl bg-white border-2 border-amber-300 p-5 sm:p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700">
-                Exercise {safeExIdx + 1} / {activeCategory.exercises.length}
+                Set {safeSetIdx + 1} · Exercise {safeExIdx + 1} /{' '}
+                {currentSetExercises.length}
               </span>
               {activeExercise.chapter && (
                 <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">
@@ -304,7 +355,7 @@ export function RedemittelLabView({
                   onClick={() => {
                     setPickedOption(null);
                     setExerciseIdx(
-                      (prev) => (prev + 1) % activeCategory.exercises.length
+                      (prev) => (prev + 1) % currentSetExercises.length
                     );
                   }}
                   className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
@@ -320,7 +371,8 @@ export function RedemittelLabView({
           <div className="rounded-3xl bg-white border-2 border-slate-200 p-6 text-center text-sm text-slate-600 font-semibold">
             No phrase-matching exercises in this category for your currently selected chapters. Switch to Example Dialogues or include more chapters!
           </div>
-        )
+        )}
+        </div>
       ) : activeCategory.dialogues.length === 0 ? (
         <div className="rounded-3xl bg-white border-2 border-slate-200 p-6 text-center text-sm text-slate-600 font-semibold">
           No example dialogues in this category for your currently selected chapters yet. Try Phrase Matching or include more chapters!

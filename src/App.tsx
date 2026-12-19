@@ -11,6 +11,7 @@ import {
   loadHabitData,
   loadProgress,
   loadSelectedChapters,
+  loadSessionPrefs,
   mergeStudyContent,
   recordAppOpened,
   recordPracticeActivity,
@@ -18,6 +19,8 @@ import {
   saveHabitData,
   saveProgress,
   saveSelectedChapters,
+  saveSessionPrefs,
+  type SessionPrefs,
 } from './utils/storage';
 import { formatSelectedChaptersLabel } from './data/chapters';
 import { HomeDashboard, type ResettableCategory } from './components/HomeDashboard';
@@ -53,6 +56,9 @@ export function App() {
   );
   const [habit, setHabit] = useState<HabitData>(() =>
     recordAppOpened(loadHabitData())
+  );
+  const [sessionPrefs, setSessionPrefs] = useState<SessionPrefs>(() =>
+    loadSessionPrefs()
   );
   const [view, setView] = useState<AppView>('home');
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -93,6 +99,18 @@ export function App() {
   useEffect(() => {
     saveHabitData(habit);
   }, [habit]);
+
+  useEffect(() => {
+    saveSessionPrefs(sessionPrefs);
+  }, [sessionPrefs]);
+
+  const handleChangeSessionSize = (size: number) => {
+    setSessionPrefs((prev) => ({ ...prev, sessionSize: size }));
+  };
+
+  const handleToggleUnlockAll = () => {
+    setSessionPrefs((prev) => ({ ...prev, unlockAll: !prev.unlockAll }));
+  };
 
   const logPractice = (isWordAction = false) => {
     setHabit((prev) => recordPracticeActivity(prev, isWordAction));
@@ -321,6 +339,10 @@ export function App() {
             vocabulary={activeContent.vocabulary}
             masteredIds={progress.vocabMastered}
             needsReviewIds={progress.vocabNeedsReview}
+            sessionSize={sessionPrefs.sessionSize}
+            unlockAll={sessionPrefs.unlockAll}
+            onChangeSessionSize={handleChangeSessionSize}
+            onToggleUnlockAll={handleToggleUnlockAll}
             onMarkKnown={handleMarkVocabKnown}
             onMarkUnknown={handleMarkVocabUnknown}
             onResetProgress={() => handleResetCategory('wortkarten')}
@@ -346,6 +368,10 @@ export function App() {
           <GrammatikLabView
             topics={activeContent.grammar}
             solvedIds={progress.grammarSolved}
+            sessionSize={sessionPrefs.sessionSize}
+            unlockAll={sessionPrefs.unlockAll}
+            onChangeSessionSize={handleChangeSessionSize}
+            onToggleUnlockAll={handleToggleUnlockAll}
             onSolveQuestion={handleSolveGrammar}
             onResetProgress={() => handleResetCategory('grammatik')}
           />
@@ -355,6 +381,10 @@ export function App() {
           <RedemittelLabView
             categories={activeContent.redemittel}
             solvedIds={progress.redemittelSolved}
+            sessionSize={sessionPrefs.sessionSize}
+            unlockAll={sessionPrefs.unlockAll}
+            onChangeSessionSize={handleChangeSessionSize}
+            onToggleUnlockAll={handleToggleUnlockAll}
             onSolveExercise={handleSolveRedemittel}
             onResetProgress={() => handleResetCategory('redemittel')}
           />
@@ -364,6 +394,10 @@ export function App() {
           <VerbenPrepositionenView
             items={activeContent.verbsPrepositions}
             solvedIds={progress.verbsSolved}
+            sessionSize={sessionPrefs.sessionSize}
+            unlockAll={sessionPrefs.unlockAll}
+            onChangeSessionSize={handleChangeSessionSize}
+            onToggleUnlockAll={handleToggleUnlockAll}
             onSolveItem={handleSolveVerb}
             onResetProgress={() => handleResetCategory('verben')}
           />
@@ -374,6 +408,10 @@ export function App() {
             pairs={activeContent.synonymsAntonyms}
             solvedSynonymIds={progress.synonymsSolved}
             solvedAntonymIds={progress.antonymsSolved}
+            sessionSize={sessionPrefs.sessionSize}
+            unlockAll={sessionPrefs.unlockAll}
+            onChangeSessionSize={handleChangeSessionSize}
+            onToggleUnlockAll={handleToggleUnlockAll}
             onSolvePair={handleSolveSynonymAntonym}
             onResetProgress={handleResetSynAntMode}
           />
@@ -385,6 +423,10 @@ export function App() {
             allItems={fullContent.nomenVerbVerbindungen}
             selectedChapters={selectedChapters}
             solvedIds={progress.nvvSolved}
+            sessionSize={sessionPrefs.sessionSize}
+            unlockAll={sessionPrefs.unlockAll}
+            onChangeSessionSize={handleChangeSessionSize}
+            onToggleUnlockAll={handleToggleUnlockAll}
             onSolveItem={handleSolveNvv}
             onUnsolveItem={handleUnsolveNvv}
             onResetProgress={() => handleResetCategory('nvv')}
